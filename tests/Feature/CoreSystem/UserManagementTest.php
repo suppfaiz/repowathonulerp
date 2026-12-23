@@ -226,16 +226,16 @@ class UserManagementTest extends TestCase
         $admin = $this->createUserWithRole('administrator-pondok');
         $user = $this->createUserWithRole('guru-ustaz');
         $this->app->detectEnvironment(fn () => 'production');
-        config(['app.debug' => false]);
+        config(['app.debug' => false, 'app.url' => 'https://pondok.test']);
         $this->withSession(['_token' => 'test-session-token'])->withHeader('X-CSRF-TOKEN', 'test-session-token');
 
-        $this->actingAs($admin)->from('/system/users/create')
-            ->post('/system/users', ['username' => $admin->username, 'password' => 'Invalid'])
-            ->assertRedirect('/system/users/create')
+        $this->actingAs($admin)->from('https://pondok.test/system/users/create')
+            ->post('https://pondok.test/system/users', ['username' => $admin->username, 'password' => 'Invalid'])
+            ->assertRedirect('https://pondok.test/system/users/create')
             ->assertSessionHasErrors(['username', 'password', 'role_ids'])
             ->assertSessionMissing('_old_input.password');
 
-        $this->post("/system/users/{$user->public_id}/reset-password", ['temporary_password' => 'short'])
+        $this->post("https://pondok.test/system/users/{$user->public_id}/reset-password", ['temporary_password' => 'short'])
             ->assertSessionHasErrors('temporary_password')
             ->assertSessionMissing('_old_input.temporary_password');
     }

@@ -4,7 +4,7 @@ Dokumen ini menjelaskan cara menjalankan proyek **ERP Pondok Pesantren** secara 
 
 ## 1. Prasyarat Sistem
 
-- **PHP**: `8.2` atau lebih baru (`8.3+` direkomendasikan) dengan ekstensi `pdo_mysql` / `pdo_sqlite`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `zip`, `gd` (atau `imagick`), `fileinfo` (wajib untuk OpenSpout `.xlsx`, DomPDF gambar/PDF, dan validasi MIME berkas privat)
+- **PHP**: `8.4.1+` (8.4 atau 8.5) dengan ekstensi `pdo_mysql` / `pdo_sqlite`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `zip`, `gd` (atau `imagick`), `fileinfo` (wajib untuk OpenSpout `.xlsx`, DomPDF gambar/PDF, dan validasi MIME berkas privat)
 - **Composer**: `2.x`
 - **Node.js & NPM**: Node `20+` (hanya dipakai saat *development* untuk kompilasi asset Tailwind CSS & Vite — **tidak** dibutuhkan di server produksi cPanel)
 - **Database**: MySQL `8.0+` / MariaDB `10.6+`, atau SQLite `3.x` untuk pengembangan cepat

@@ -32,14 +32,21 @@ class InitialAdminSeeder extends Seeder
             return;
         }
 
+        $email = env('SEED_ADMIN_EMAIL', 'superadmin@pesantren.test');
+        if (app()->isProduction() && (strlen($password) < 12 || ! filter_var(env('SEED_ADMIN_EMAIL'), FILTER_VALIDATE_EMAIL))) {
+            $this->command?->error('Isi SEED_ADMIN_EMAIL yang valid dan SEED_ADMIN_PASSWORD minimal 12 karakter, lalu jalankan kembali InitialAdminSeeder.');
+
+            return;
+        }
+
         $admin = User::query()->create([
             'name' => 'Super Administrator',
             'username' => 'superadmin',
-            'email' => env('SEED_ADMIN_EMAIL', 'superadmin@pesantren.test'),
+            'email' => $email,
             'password' => Hash::make($password),
             'is_active' => true,
             'email_verified_at' => now(),
-            'must_change_password' => false,
+            'must_change_password' => app()->isProduction(),
         ]);
 
         $admin->roles()->attach($superAdminRole->id, ['created_at' => now()]);

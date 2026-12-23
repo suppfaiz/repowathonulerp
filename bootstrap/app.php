@@ -3,6 +3,7 @@
 use App\Modules\CoreSystem\Http\Middleware\EnsureAccountIsActive;
 use App\Modules\CoreSystem\Http\Middleware\EnsureMfaVerified;
 use App\Modules\CoreSystem\Http\Middleware\EnsurePasswordChanged;
+use App\Modules\CoreSystem\Http\Middleware\RequireProductionOrigin;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -19,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->append(RequireProductionOrigin::class);
         $middleware->alias([
             'verified.active' => EnsureAccountIsActive::class,
             'mfa.verified' => EnsureMfaVerified::class,
@@ -40,7 +42,7 @@ return Application::configure(basePath: dirname(__DIR__))
             logger()->error("Unhandled exception [{$reference}]: {$e->getMessage()}", [
                 'reference' => $reference,
                 'exception' => get_class($e),
-                'url' => $request->fullUrl(),
+                'route' => $request->route()?->getName(),
             ]);
 
             if ($request->expectsJson()) {

@@ -24,6 +24,16 @@ class StudentImportServiceTest extends TestCase
         $this->seed(DatabaseSeeder::class);
     }
 
+    public function test_unreadable_xlsx_does_not_create_any_students(): void
+    {
+        $file = UploadedFile::fake()->createWithContent('broken.xlsx', 'invalid spreadsheet');
+        $result = app(StudentImportService::class)->import($file, User::factory()->create());
+
+        $this->assertFalse($result['ok']);
+        $this->assertNotEmpty($result['errors']);
+        $this->assertDatabaseCount('students', 0);
+    }
+
     public function test_import_rejects_entire_batch_atomically_when_any_row_has_errors(): void
     {
         $actor = User::factory()->create();

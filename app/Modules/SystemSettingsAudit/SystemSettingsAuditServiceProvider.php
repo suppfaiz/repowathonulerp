@@ -2,6 +2,7 @@
 
 namespace App\Modules\SystemSettingsAudit;
 
+use App\Modules\SystemSettingsAudit\Console\Commands\CheckProductionCommand;
 use App\Modules\SystemSettingsAudit\Console\Commands\RunBackupCommand;
 use App\Modules\SystemSettingsAudit\Models\AuditLog;
 use App\Modules\SystemSettingsAudit\Models\BackupLog;
@@ -25,7 +26,7 @@ class SystemSettingsAuditServiceProvider extends ServiceProvider
         Gate::policy(BackupLog::class, BackupLogPolicy::class);
 
         if ($this->app->runningInConsole() && class_exists(RunBackupCommand::class)) {
-            $this->commands([RunBackupCommand::class]);
+            $this->commands([RunBackupCommand::class, CheckProductionCommand::class]);
         }
 
         if (file_exists(__DIR__.'/routes.php')) {

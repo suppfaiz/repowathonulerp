@@ -46,7 +46,10 @@ class BackupService
             $archiveName = sprintf('backups/backup-%s-%s.zip', now()->format('Ymd-His'), strtolower((string) Str::ulid()));
             $archiveFullPath = Storage::disk('local')->path($archiveName);
 
-            $tempSqlPath = sys_get_temp_dir().'/erp-db-'.Str::ulid().'.sql';
+            $tempSqlPath = tempnam(dirname($archiveFullPath), 'erp-db-');
+            if ($tempSqlPath === false) {
+                throw new RuntimeException('Gagal membuat berkas sementara backup.');
+            }
             $this->exportDatabaseToSqlFile($tempSqlPath);
 
             $zip = new ZipArchive();
@@ -54,11 +57,19 @@ class BackupService
                 throw new RuntimeException('Gagal membuat arsip ZIP backup.');
             }
 
-            $zip->addFile($tempSqlPath, 'database.sql');
+            if (! $zip->addFile($tempSqlPath, 'database.sql')) {
+                throw new RuntimeException('Gagal mengarsipkan database.');
+            }
             $this->addPrivateFilesToZip($zip);
-            $zip->close();
+            if (! $zip->close() || ! chmod($archiveFullPath, 0600)) {
+                throw new RuntimeException('Gagal menyelesaikan arsip privat.');
+            }
 
             $size = is_file($archiveFullPath) ? (int) filesize($archiveFullPath) : 0;
+
+            if ($size === 0) {
+                throw new RuntimeException('Arsip backup kosong.');
+            }
 
             $backupLog->update([
                 'file_path' => $archiveName,
@@ -95,7 +106,7 @@ class BackupService
                 newValues: ['error' => Str::limit($e->getMessage(), 300, '')],
             );
         } finally {
-            if ($tempSqlPath !== null && is_file($tempSqlPath)) {
+            if (is_string($tempSqlPath) && is_file($tempSqlPath)) {
                 @unlink($tempSqlPath);
             }
         }
@@ -124,6 +135,14 @@ class BackupService
         return $count;
     }
 
+    /** @param resource $handle */
+    private function writeSql($handle, string $sql): void
+    {
+        if (fwrite($handle, $sql) !== strlen($sql)) {
+            throw new RuntimeException('Penulisan backup SQL tidak lengkap.');
+        }
+    }
+
     private function exportDatabaseToSqlFile(string $sqlFilePath): void
     {
         $connection = DB::connection();
@@ -136,26 +155,28 @@ class BackupService
         }
 
         try {
-            fwrite($handle, "-- ERP Pondok Pesantren Database Backup\n");
-            fwrite($handle, '-- Generated at: '.now()->toIso8601String()."\n");
-            fwrite($handle, "-- Driver: {$driver}\n\n");
+            $this->writeSql($handle, "-- ERP Pondok Pesantren Database Backup\n");
+            $this->writeSql($handle, '-- Generated at: '.now()->toIso8601String()."\n");
+            $this->writeSql($handle, "-- Driver: {$driver}\n\n");
 
             if ($driver === 'mysql') {
-                fwrite($handle, "SET FOREIGN_KEY_CHECKS=0;\n\n");
+                $timeZone = $pdo->quote((string) $connection->scalar('SELECT @@session.time_zone'));
+                $this->writeSql($handle, "SET @erp_previous_tz = @@session.time_zone;\nSET time_zone={$timeZone};\n");
+                $this->writeSql($handle, "SET FOREIGN_KEY_CHECKS=0;\n\n");
                 $tables = $pdo->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
 
                 foreach ($tables as $table) {
                     $quotedTable = '`'.str_replace('`', '``', (string) $table).'`';
                     $createRow = $pdo->query("SHOW CREATE TABLE {$quotedTable}")->fetch(PDO::FETCH_NUM);
                     if (isset($createRow[1])) {
-                        fwrite($handle, "DROP TABLE IF EXISTS {$quotedTable};\n");
-                        fwrite($handle, $createRow[1].";\n\n");
+                        $this->writeSql($handle, "DROP TABLE IF EXISTS {$quotedTable};\n");
+                        $this->writeSql($handle, $createRow[1].";\n\n");
                     }
 
                     $this->streamTableRows($pdo, $handle, (string) $table, $quotedTable);
                 }
 
-                fwrite($handle, "SET FOREIGN_KEY_CHECKS=1;\n");
+                $this->writeSql($handle, "SET FOREIGN_KEY_CHECKS=1;\nSET time_zone=@erp_previous_tz;\n");
             } elseif ($driver === 'sqlite') {
                 $tables = $pdo->query("SELECT name, sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name")
                     ->fetchAll(PDO::FETCH_ASSOC);
@@ -163,8 +184,8 @@ class BackupService
                 foreach ($tables as $tableMeta) {
                     $tableName = (string) $tableMeta['name'];
                     $quotedTable = '"'.str_replace('"', '""', $tableName).'"';
-                    fwrite($handle, "DROP TABLE IF EXISTS {$quotedTable};\n");
-                    fwrite($handle, $tableMeta['sql'].";\n\n");
+                    $this->writeSql($handle, "DROP TABLE IF EXISTS {$quotedTable};\n");
+                    $this->writeSql($handle, $tableMeta['sql'].";\n\n");
                     $this->streamTableRows($pdo, $handle, $tableName, $quotedTable);
                 }
             } else {
@@ -200,16 +221,16 @@ class BackupService
 
             $batch[] = '('.implode(', ', $values).')';
             if (count($batch) >= 100) {
-                fwrite($handle, "INSERT INTO {$quotedTable} VALUES ".implode(",\n", $batch).";\n");
+                $this->writeSql($handle, "INSERT INTO {$quotedTable} VALUES ".implode(",\n", $batch).";\n");
                 $batch = [];
             }
         }
 
         if ($batch !== []) {
-            fwrite($handle, "INSERT INTO {$quotedTable} VALUES ".implode(",\n", $batch).";\n");
+            $this->writeSql($handle, "INSERT INTO {$quotedTable} VALUES ".implode(",\n", $batch).";\n");
         }
 
-        fwrite($handle, "\n");
+        $this->writeSql($handle, "\n");
     }
 
     private function addPrivateFilesToZip(ZipArchive $zip): void
@@ -224,7 +245,7 @@ class BackupService
         );
 
         foreach ($iterator as $fileInfo) {
-            if (! $fileInfo->isFile()) {
+            if ($fileInfo->isLink() || ! $fileInfo->isFile()) {
                 continue;
             }
 
@@ -235,7 +256,9 @@ class BackupService
                 continue;
             }
 
-            $zip->addFile($fullPath, 'private-files/'.$relative);
+            if (! $zip->addFile($fullPath, 'private-files/'.$relative)) {
+                throw new RuntimeException('Gagal menambahkan berkas privat ke arsip.');
+            }
         }
     }
 }
