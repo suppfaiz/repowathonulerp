@@ -24,6 +24,7 @@ class AuditLogService
         'secret',
         'token',
         'code_hash',
+        'email_code',
     ];
 
     /**

@@ -5,6 +5,7 @@ namespace App\Modules\CoreSystem\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Modules\CoreSystem\Models\User;
 use App\Modules\CoreSystem\Services\AuthService;
+use App\Modules\CoreSystem\Services\EmailCodeService;
 use App\Modules\CoreSystem\Services\MfaService;
 use App\Modules\SystemSettingsAudit\Services\AuditLogService;
 use Illuminate\Http\RedirectResponse;
@@ -43,8 +44,9 @@ class MfaChallengeController extends Controller
 
         $user = User::query()->find($request->session()->get('mfa_pending_user_id'));
 
-        if ($user === null || ! $user->is_active || ! $user->hasMfaEnabled()) {
-            $request->session()->forget(['mfa_pending_user_id', 'mfa_pending_remember', 'mfa_pending_expires_at']);
+        if ($user === null || ! $user->is_active || ! $user->hasMfaEnabled()
+            || ! hash_equals((string) $request->session()->get('mfa_pending_fingerprint'), EmailCodeService::fingerprint($user))) {
+            $request->session()->forget(['mfa_pending_user_id', 'mfa_pending_remember', 'mfa_pending_expires_at', 'mfa_pending_fingerprint']);
 
             return redirect()->route('login')
                 ->with('error', 'Akun tidak valid untuk verifikasi MFA.');
@@ -76,9 +78,12 @@ class MfaChallengeController extends Controller
         }
 
         $remember = (bool) $request->session()->pull('mfa_pending_remember', false);
-        $request->session()->forget(['mfa_pending_user_id', 'mfa_pending_expires_at']);
+        $request->session()->forget(['mfa_pending_user_id', 'mfa_pending_expires_at', 'mfa_pending_fingerprint']);
 
-        $this->authService->completeLogin($user, $remember, $request);
+        $result = $this->authService->continueLogin($user, $remember, $request);
+        if ($result['status'] === 'email_required') {
+            return redirect()->route('login.email');
+        }
 
         return redirect()->intended(route('dashboard'));
     }

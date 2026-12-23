@@ -21,11 +21,12 @@ class AuthService
 
     public function __construct(
         private readonly AuditLogService $auditLogService,
+        private readonly EmailCodeService $emailCodes,
     ) {
     }
 
     /**
-     * Attempt credential verification; returns ['status' => 'authenticated'|'mfa_required', 'user' => User].
+     * Attempt credential verification; returns ['status' => 'authenticated'|'mfa_required'|'email_required', 'user' => User].
      *
      * @return array{status: string, user: User}
      *
@@ -93,14 +94,35 @@ class AuthService
 
         RateLimiter::clear($throttleKey);
 
+        $request->session()->regenerate(true);
+        $request->session()->forget(['email_code', 'mfa_pending_user_id', 'mfa_pending_remember', 'mfa_pending_expires_at', 'mfa_pending_fingerprint']);
+
         if ($user->hasMfaEnabled()) {
             $request->session()->put([
                 'mfa_pending_user_id' => $user->id,
+                'mfa_pending_fingerprint' => EmailCodeService::fingerprint($user),
                 'mfa_pending_remember' => $remember,
                 'mfa_pending_expires_at' => now()->addMinutes(10)->timestamp,
             ]);
 
             return ['status' => 'mfa_required', 'user' => $user];
+        }
+
+        return $this->continueLogin($user, $remember, $request);
+    }
+
+    /** @return array{status: string, user: User} */
+    public function continueLogin(User $user, bool $remember, Request $request): array
+    {
+        if (EmailCodeService::enabled()) {
+            try {
+                $this->emailCodes->send($request, $user, EmailCodeService::LOGIN);
+            } catch (ValidationException $error) {
+                throw ValidationException::withMessages(['login' => $error->errors()['email_code']])
+                    ->redirectTo(route('login'));
+            }
+
+            return ['status' => 'email_required', 'user' => $user];
         }
 
         $this->completeLogin($user, $remember, $request);

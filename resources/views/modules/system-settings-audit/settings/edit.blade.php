@@ -5,6 +5,8 @@
     </div>
 
     <x-ui.form-errors />
+    @include('modules.system-settings-audit.settings.email-verification')
+
     <form method="POST" action="{{ route('system.settings.update') }}" enctype="multipart/form-data" class="space-y-6">
         @csrf
         @method('PUT')

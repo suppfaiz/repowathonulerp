@@ -26,14 +26,22 @@
                     </x-ui.form-field>
 
                     <div class="grid gap-4 sm:grid-cols-2">
-                        <x-ui.form-field label="Email" name="email">
-                            <input id="email" name="email" type="email" value="{{ old('email', $user->email) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-sm focus:border-[#142B4B] focus:outline-none">
+                        @php($emailRequired = \App\Modules\CoreSystem\Services\EmailCodeService::enabled())
+                        <x-ui.form-field label="Email" name="email" :required="$emailRequired">
+                            <input id="email" name="email" type="email" @required($emailRequired) value="{{ old('email', $user->email) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-sm focus:border-[#142B4B] focus:outline-none">
                         </x-ui.form-field>
 
                         <x-ui.form-field label="Nomor Telepon / WhatsApp" name="phone">
                             <input id="phone" name="phone" type="text" value="{{ old('phone', $user->phone) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-sm focus:border-[#142B4B] focus:outline-none">
                         </x-ui.form-field>
                     </div>
+
+                    @if ($emailRequired)
+                        <x-ui.form-field label="Kata sandi saat ini" name="current_password" hint="Isi hanya jika Anda mengubah email untuk verifikasi masuk.">
+                            <input id="current_password" name="current_password" type="password" autocomplete="current-password"
+                                class="w-full rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-sm">
+                        </x-ui.form-field>
+                    @endif
 
                     <div class="flex justify-end">
                         <x-ui.button type="submit">Simpan Perubahan</x-ui.button>

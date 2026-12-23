@@ -3,6 +3,7 @@
 namespace App\Modules\CoreSystem\Http\Requests\User;
 
 use App\Modules\CoreSystem\Models\User;
+use App\Modules\CoreSystem\Services\EmailCodeService;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -26,7 +27,7 @@ abstract class UserProfileRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:150'],
             'username' => ['required', 'string', 'max:60', 'regex:/^[a-z0-9._-]+$/', Rule::unique('users', 'username')->ignore($id)],
-            'email' => ['nullable', 'email:rfc', 'max:190', Rule::unique('users', 'email')->ignore($id)],
+            'email' => [EmailCodeService::enabled() ? 'required' : 'nullable', 'email:rfc', 'max:190', Rule::unique('users', 'email')->ignore($id)],
             'phone' => ['nullable', 'string', 'max:30'],
             'role_ids' => ['required', 'array', 'min:1'],
             'role_ids.*' => ['integer', 'exists:roles,id'],
@@ -40,6 +41,7 @@ abstract class UserProfileRequest extends FormRequest
             'username.required' => 'Isi username baru.',
             'username.regex' => 'Username hanya boleh berisi huruf, angka, titik, garis bawah, atau tanda hubung.',
             'username.unique' => 'Username sudah digunakan. Pilih username lain.',
+            'email.required' => 'Alamat email wajib diisi untuk verifikasi masuk.',
             'email.email' => 'Masukkan alamat email yang valid.',
             'email.unique' => 'Email sudah digunakan oleh akun lain.',
             'role_ids.required' => 'Pilih minimal satu peran untuk pengguna.',

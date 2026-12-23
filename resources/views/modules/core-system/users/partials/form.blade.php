@@ -27,8 +27,9 @@
                         <input id="username" name="username" type="text" value="{{ old('username', $targetUser?->username) }}" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="60" placeholder="Contoh: ahmad.fauzan">
                     </x-ui.form-field>
                 </div>
-                <x-ui.form-field label="Email" name="email">
-                    <input id="email" name="email" type="email" maxlength="190" value="{{ old('email', $targetUser?->email) }}" placeholder="Opsional">
+                @php($emailRequired = \App\Modules\CoreSystem\Services\EmailCodeService::enabled())
+                <x-ui.form-field label="Email" name="email" :required="$emailRequired">
+                    <input id="email" name="email" type="email" @required($emailRequired) maxlength="190" value="{{ old('email', $targetUser?->email) }}" placeholder="{{ $emailRequired ? 'nama@contoh.id' : 'Opsional' }}">
                 </x-ui.form-field>
                 <x-ui.form-field label="Nomor telepon" name="phone">
                     <input id="phone" name="phone" type="tel" maxlength="30" value="{{ old('phone', $targetUser?->phone) }}" placeholder="Opsional">

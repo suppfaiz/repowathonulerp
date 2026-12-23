@@ -38,7 +38,7 @@ class ProfileController extends Controller
         $user = $request->user();
         $oldValues = $user->only(['name', 'email', 'phone']);
 
-        $user->update($request->validated());
+        $user->update($request->safe()->only(['name', 'email', 'phone']));
 
         $this->auditLogService->record(
             event: 'profile.updated',
