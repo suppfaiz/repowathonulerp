@@ -47,7 +47,17 @@
     @if ($hasFavicon)
         <link rel="icon" href="{{ route('branding.asset', 'favicon') }}">
     @endif
-    @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/css/mobile.css', 'resources/js/mobile.js'])
+    @if (public_path() !== base_path('public'))
+        {{-- On split cPanel installations the public copy can lag behind the Git release.
+             Load these two small, import-free modules from the same release as the templates. --}}
+        @vite(['resources/css/app.css', 'resources/css/mobile.css'])
+        @unless (request()->hasHeader('X-Livewire-Navigate'))
+            <script type="module">{!! file_get_contents(resource_path('js/app.js')) !!}</script>
+            <script type="module">{!! file_get_contents(resource_path('js/mobile.js')) !!}</script>
+        @endunless
+    @else
+        @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/css/mobile.css', 'resources/js/mobile.js'])
+    @endif
     @livewireStyles
 </head>
 <body class="erp-app min-h-screen bg-[#F8FAFC] text-[#111827] antialiased">
@@ -64,7 +74,7 @@
                 <div class="flex min-w-0 items-center gap-3">
                     {{-- Breadcrumbs --}}
                     <nav aria-label="Breadcrumb" class="flex min-w-0 items-center gap-1.5 text-xs sm:text-sm">
-                        <a href="{{ route('dashboard') }}" class="font-medium text-[#64748B] hover:text-[#142B4B]">Beranda</a>
+                        <a wire:navigate href="{{ route('dashboard') }}" class="font-medium text-[#64748B] hover:text-[#142B4B]">Beranda</a>
                         @foreach ($breadcrumbs as $crumb)
                             <x-icon name="chevron-right" class="h-4 w-4 shrink-0 text-[#64748B]" />
                             @if (!empty($crumb['url']))
@@ -103,7 +113,7 @@
                                 <p class="truncate text-[11px] text-[#64748B]">{{ $user?->email ?? $user?->username }}</p>
                                 <p class="mt-1 text-xs text-slate-600">{{ $user?->roles->pluck('name')->join(', ') ?: $primaryRoleName }}</p>
                             </div>
-                            <a href="{{ route('profile.edit') }}" class="flex items-center gap-2 px-4 py-2 text-sm text-[#111827] hover:bg-[#F8FAFC]">
+                            <a wire:navigate href="{{ route('profile.edit') }}" class="flex items-center gap-2 px-4 py-2 text-sm text-[#111827] hover:bg-[#F8FAFC]">
                                 <x-icon name="user" class="h-4 w-4 text-[#64748B]" />
                                 Profil Saya
                             </a>

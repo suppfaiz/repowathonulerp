@@ -107,7 +107,7 @@ class DashboardService
         }
 
         if (class_exists(Classroom::class) && $user->can('classrooms.view') && ! $user->hasRole('santri') && ! $user->hasRole('wali-santri')) {
-            $activeYearId = class_exists(AcademicYear::class) ? AcademicYear::query()->active()->value('id') : null;
+            $activeYearId = $activeYear->id ?? (class_exists(AcademicYear::class) ? AcademicYear::query()->active()->value('id') : null);
             $classroomCount = Classroom::query()
                 ->where('is_active', true)
                 ->when($activeYearId, fn ($q) => $q->where('academic_year_id', $activeYearId))
@@ -196,7 +196,7 @@ class DashboardService
         }
 
         if (class_exists(ReportCard::class) && $user->can('report-cards.view') && ! $user->hasRole('santri') && ! $user->hasRole('wali-santri')) {
-            $activeSemesterId = class_exists(Semester::class) ? Semester::query()->active()->value('id') : null;
+            $activeSemesterId = $activeSemester->id ?? (class_exists(Semester::class) ? Semester::query()->active()->value('id') : null);
             $pendingVerification = ReportCard::query()
                 ->when($activeSemesterId, fn ($q) => $q->where('semester_id', $activeSemesterId))
                 ->whereIn('status', [ReportCard::STATUS_DRAFT, ReportCard::STATUS_VERIFIED, ReportCard::STATUS_APPROVED])

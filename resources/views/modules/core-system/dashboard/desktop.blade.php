@@ -58,7 +58,7 @@
                 <x-icon :name="$canAudit ? 'history' : 'megaphone'" />
                 {{ $canAudit ? 'Aktivitas audit terbaru' : 'Pengumuman' }}
             </h2>
-            <a href="{{ route($canAudit ? 'system.audit-logs.index' : 'cms.public.announcements') }}">
+            <a @if($canAudit) wire:navigate @endif href="{{ route($canAudit ? 'system.audit-logs.index' : 'cms.public.announcements') }}">
                 Lihat semua <x-icon name="arrow-right" class="size-4" />
             </a>
         </div>

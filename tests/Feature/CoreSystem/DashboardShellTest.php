@@ -12,6 +12,7 @@ use Database\Seeders\PondokSettingSeeder;
 use Database\Seeders\ReportCardPermissionSeeder;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class DashboardShellTest extends TestCase
@@ -150,6 +151,29 @@ class DashboardShellTest extends TestCase
             ->assertDontSee('Pengumuman besok')
             ->assertDontSee('data-open="app-edit"', false)
             ->assertSee('id="app-account"', false);
+    }
+
+    public function test_portal_navigation_reuses_access_checks_with_database_cache(): void
+    {
+        $this->seed([MasterDataPermissionSeeder::class, OperationalErpPermissionSeeder::class]);
+        $guardian = $this->createUserWithRole('wali-santri');
+        config(['cache.default' => 'database']);
+
+        DB::enableQueryLog();
+        $this->actingAs($guardian)->get('/dashboard')->assertOk()
+            ->assertSee('wire:navigate href="'.route('portal.billing.index').'"', false)
+            ->assertDontSee('Manajemen Pengguna');
+        $table = DB::connection()->getQueryGrammar()->wrapTable(config('cache.stores.database.table'));
+        $reads = collect(DB::getQueryLog())->filter(fn ($entry) => str_contains($entry['query'], "from {$table}"));
+        DB::disableQueryLog();
+
+        // A cold cache may take a miss and a hit per key, regardless of menu count.
+        $this->assertGreaterThan(0, $reads->count());
+        $this->assertLessThanOrEqual(4, $reads->count());
+
+        $this->withHeader('X-Livewire-Navigate', '')->get('/portal/billing')->assertOk()
+            ->assertSee('wire:navigate href="'.route('dashboard').'"', false);
+        $this->get('/system/users')->assertForbidden();
     }
 
     private function createUserWithRole(string $slug): User

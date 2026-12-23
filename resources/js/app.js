@@ -1,7 +1,11 @@
 // Livewire 3 bundles Alpine.js automatically; avoid importing a duplicate Alpine instance.
 
-const account = document.querySelector('form[data-user-account]');
-if (account) {
+const initializedForms = new WeakSet();
+
+function setupAccount() {
+    const account = document.querySelector('form[data-user-account]');
+    if (!account || initializedForms.has(account)) return;
+    initializedForms.add(account);
     const roles = [...account.querySelectorAll('[name="role_ids[]"]')];
     const count = account.querySelector('[data-roles-count]');
     const { password, password_confirmation: confirmation, username } = account.elements;
@@ -21,5 +25,9 @@ if (account) {
     account.addEventListener('input', validateAccount);
     account.addEventListener('change', validateAccount);
     window.addEventListener('pageshow', validateAccount);
+    document.addEventListener('livewire:navigating', () => window.removeEventListener('pageshow', validateAccount), { once: true });
     validateAccount();
 }
+
+setupAccount();
+document.addEventListener('livewire:navigated', setupAccount);

@@ -27,7 +27,8 @@ class AccessControlService
     {
         $cacheKey = "rbac:scoped:user:{$user->id}:v{$user->permission_version}";
 
-        return Cache::remember($cacheKey, now()->addMinutes(60), function () use ($user): array {
+        // The menu and policy checks share one read per user/version in this request.
+        return Cache::memo()->remember($cacheKey, now()->addMinutes(60), function () use ($user): array {
             $roles = $user->roles()->with('permissions:id,slug')->get();
             $isSuperAdmin = $roles->contains('is_super_admin', true);
 
