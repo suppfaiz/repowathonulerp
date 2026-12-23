@@ -1,8 +1,8 @@
 <x-layouts.public title="Cek Status Pendaftaran PPDB" metaDescription="Pantau hasil verifikasi berkas dan status seleksi pendaftaran santri baru menggunakan Nomor Registrasi dan PIN.">
     <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8 space-y-6">
         <div>
-            <a href="{{ route('ppdb.public.landing') }}" class="text-xs font-semibold text-[#104c40] hover:underline">&larr; Kembali ke Portal PPDB</a>
-            <h1 class="mt-2 font-serif text-3xl font-semibold text-[#104c40]">Cek Status Pendaftaran PPDB</h1>
+            <a href="{{ route('ppdb.public.landing') }}" class="text-xs font-semibold site-link hover:underline">&larr; Kembali ke Portal PPDB</a>
+            <h1 class="mt-2 text-3xl font-semibold site-ink">Cek Status Pendaftaran PPDB</h1>
             <p class="mt-1 text-sm text-[#64748B]">Masukkan Nomor Registrasi dan Kode Pelacakan (PIN) yang Anda peroleh saat mendaftar.</p>
         </div>
 
@@ -33,7 +33,7 @@
                 <input type="password" id="tracking_pin" autocomplete="off" maxlength="6" name="tracking_pin" required placeholder="6 karakter PIN" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm uppercase" />
             </div>
             <div class="flex items-end">
-                <button type="submit" class="w-full rounded-lg bg-[#104c40] px-4 py-2 text-sm font-semibold text-white hover:bg-[#09392f]">Periksa Status</button>
+                <button type="submit" class="w-full rounded-lg solid px-4 py-2 text-sm font-semibold text-white">Periksa Status</button>
             </div>
         </form>
 
@@ -61,13 +61,13 @@
 
                 @if ($applicant->review_notes)
                     <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-xs text-[#111827]">
-                        <strong class="text-[#104c40]">Catatan Panitia PPDB:</strong>
+                        <strong class="site-ink">Catatan Panitia PPDB:</strong>
                         <p class="mt-1">{{ $applicant->review_notes }}</p>
                     </div>
                 @endif
 
                 <div class="space-y-2 text-xs">
-                    <p class="font-semibold text-[#104c40]">Status Berkas Persyaratan:</p>
+                    <p class="font-semibold site-ink">Status Berkas Persyaratan:</p>
                     @foreach ($applicant->documents as $doc)
                         <div class="flex items-center justify-between rounded-lg border border-[#E2E8F0] px-3 py-2">
                             <span>{{ $doc->title }}</span>
@@ -98,7 +98,7 @@
                                 <input type="file" accept="application/pdf,image/jpeg,image/png,image/webp" id="documents-ijazah" name="documents[ijazah]" class="w-full" />
                             </div>
                         </div>
-                        <button type="submit" class="rounded-lg bg-[#104c40] px-4 py-2 text-xs font-semibold text-white">Kirim Berkas Perbaikan</button>
+                        <button type="submit" class="rounded-lg solid px-4 py-2 text-xs font-semibold text-white">Kirim Berkas Perbaikan</button>
                     </form>
                 @endif
             </div>

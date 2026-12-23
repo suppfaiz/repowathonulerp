@@ -1,9 +1,9 @@
 <x-layouts.public :title="$post->meta_title ?: $post->title" :metaDescription="$post->meta_description ?: $post->summary" ogType="article">
     <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         <div class="mb-7">
-            <a href="{{ url('/berita') }}" class="text-sm font-semibold text-[#104c40] hover:underline">&larr; Kembali ke Berita</a>
+            <a href="{{ url('/berita') }}" class="text-sm font-semibold site-link hover:underline">&larr; Kembali ke Berita</a>
             <div class="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#64748B]">
-                <span class="text-[#966826]">{{ $post->category ?: 'Berita' }}</span>
+                <span class="site-accent">{{ $post->category ?: 'Berita' }}</span>
                 <span>&bull;</span>
                 <span>{{ $post->published_at?->format('d M Y H:i') }}</span>
                 @if ($post->author)
@@ -11,7 +11,7 @@
                     <span>Oleh {{ $post->author->name }}</span>
                 @endif
             </div>
-            <h1 class="mt-2 font-serif text-3xl font-bold text-[#104c40] sm:text-4xl leading-snug">{{ $post->title }}</h1>
+            <h1 class="mt-2 text-3xl font-bold site-ink sm:text-4xl leading-snug">{{ $post->title }}</h1>
             @if ($post->summary)
                 <p class="mt-3 text-base text-[#475569] leading-relaxed">{{ $post->summary }}</p>
             @endif

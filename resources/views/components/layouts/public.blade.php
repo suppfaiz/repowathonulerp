@@ -34,6 +34,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#122b4b">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title }} — {{ $pondokName }}</title>
     <meta name="description" content="{{ $resolvedDescription }}">
@@ -47,7 +48,14 @@
     @else
         <link rel="icon" href="{{ asset('images/pesantren/emblem.svg') }}">
     @endif
-    @vite(['resources/css/app.css', 'resources/css/public.css', 'resources/js/public.js'])
+    @if (public_path() !== base_path('public'))
+        {{-- The separate cPanel document root may still contain the previous public stylesheet. --}}
+        @vite(['resources/css/app.css', 'resources/js/public.js'])
+        <style>{!! file_get_contents(resource_path('css/public.css')) !!}</style>
+    @else
+        @vite(['resources/css/app.css', 'resources/css/public.css', 'resources/js/public.js'])
+    @endif
+    <style>.public-site { --site-sky: url("{{ Vite::asset('resources/images/dashboard-sky.svg') }}"); }</style>
 </head>
 <body class="public-site flex min-h-screen flex-col antialiased">
     <a href="#konten" class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-white focus:p-4">Lewati navigasi</a>
@@ -80,8 +88,8 @@
                         @foreach ($navItems as $item)
                             <a href="{{ $item['url'] }}" @if($item['active']) aria-current="page" @endif>{{ $item['label'] }}</a>
                         @endforeach
-                        <a href="{{ route('ppdb.public.landing') }}">PPDB Online</a>
-                        <a href="{{ route('ppdb.public.status') }}">Cek Status PPDB</a>
+                        <a href="{{ route('ppdb.public.landing') }}" @if(request()->is('ppdb')) aria-current="page" @endif>PPDB Online</a>
+                        <a href="{{ route('ppdb.public.status') }}" @if(request()->is('ppdb/cek-status')) aria-current="page" @endif>Cek Status PPDB</a>
                     </nav>
                 </details>
             </div>
@@ -92,10 +100,10 @@
         {{ $slot }}
     </main>
 
-    <footer class="bg-[#073b32] text-white">
+    <footer class="site-footer text-white">
         <div class="site-width grid gap-10 py-12 md:grid-cols-[1.5fr_1fr_1fr]">
             <div>
-                <h2 class="font-serif text-xl font-semibold">{{ $pondokName }}</h2>
+                <h2 class="text-xl font-semibold">{{ $pondokName }}</h2>
                 @if ($pondokAddress)
                     <p class="mt-3 text-sm text-white/80">{{ $pondokAddress }}</p>
                 @endif
