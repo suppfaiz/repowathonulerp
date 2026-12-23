@@ -28,7 +28,7 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->dontFlash(['temporary_password']);
+        $exceptions->dontFlash(['temporary_password', 'email_code']);
         $exceptions->render(function (Throwable $e, Request $request) {
             if (! app()->isProduction() || config('app.debug')) {
                 return null;

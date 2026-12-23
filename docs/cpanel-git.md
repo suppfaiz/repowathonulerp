@@ -21,6 +21,16 @@ Jika pembaruan ditolak, periksa apakah file kode pernah diedit langsung di hosti
 7. Di **Domains**, arahkan Document Root ke `/home/USER/pesantren-erp/public`. Hanya folder public yang boleh disajikan ke web. Hindari membuat salinan public terpisah karena salinan itu tidak ikut diperbarui saat pull. Aktifkan AutoSSL dan Force HTTPS Redirect agar domain sesuai APP_URL.
 8. Buka /login, masuk sebagai superadmin, ganti sandi, aktifkan MFA dan uji email. Tinjau data contoh, periode akademik, biaya serta PPDB. Atur rekening resmi melalui **Keuangan → Rekonsiliasi**. Untuk backup otomatis, ikuti petunjuk **Sistem → Backup & Pemulihan** di menu Cron Jobs cPanel.
 
+## Kode email saat masuk
+
+Fitur ini perlu diaktifkan satu kali oleh pengelola pengaturan. Pembaruan Git tidak langsung mengubah cara masuk.
+
+1. Pastikan akun admin dan pengguna aktif memiliki alamat email yang dapat diakses. Lengkapi alamat yang kosong di **Manajemen Pengguna**.
+2. Buka **Pengaturan Pondok → Verifikasi email saat masuk** dan klik **Kirim kode uji**. Jika pengiriman gagal, periksa pengaturan SMTP di `.env` lewat File Manager. Sesuaikan `MAIL_HOST`, `MAIL_USERNAME`, `MAIL_PASSWORD` dan `MAIL_FROM_ADDRESS` dengan akun email pengirim. Gunakan `MAIL_MAILER=smtp` serta pasangan `MAIL_SCHEME=smtp` dan `MAIL_PORT=587` untuk STARTTLS atau `MAIL_SCHEME=smtps` dan `MAIL_PORT=465` untuk TLS langsung sesuai layanan email.
+3. Masukkan kode yang diterima di email admin, lalu klik **Aktifkan untuk semua akun**. Pertahankan sesi admin dan coba masuk di jendela privat. Jika ada kendala, admin dapat menonaktifkan fitur dari menu yang sama dengan kata sandinya.
+
+Kode berlaku 5 menit, sekali pakai. Pengiriman ulang tersedia setelah 60 detik. Gunakan kode terbaru di browser yang meminta kode. Ketika aktif, pilihan **Ingat saya** dinonaktifkan dan akun tanpa email tidak bisa masuk. Akun yang sudah memakai autentikator tetap memerlukan langkah tersebut sebelum verifikasi email.
+
 ## Jika sebelumnya memakai ZIP
 
 Clone ke folder baru yang kosong. Sebelum beralih, buat backup, hentikan sementara perubahan data dan salin .env lama serta isi storage/app/private ke lokasi yang sama di folder baru. Pertahankan APP_KEY dan database lama, periksa kompatibilitas skema serta izin file. Jangan jalankan Mulai.html atau impor SQL awal. Pindahkan Document Root dan jalur cron setelah siap. Simpan instalasi lama untuk pemulihan.

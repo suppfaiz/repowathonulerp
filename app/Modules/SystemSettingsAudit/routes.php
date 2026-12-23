@@ -3,6 +3,7 @@
 use App\Modules\SystemSettingsAudit\Http\Controllers\AuditLogController;
 use App\Modules\SystemSettingsAudit\Http\Controllers\BackupController;
 use App\Modules\SystemSettingsAudit\Http\Controllers\BrandingAssetController;
+use App\Modules\SystemSettingsAudit\Http\Controllers\EmailVerificationSettingController;
 use App\Modules\SystemSettingsAudit\Http\Controllers\SettingController;
 use Illuminate\Support\Facades\Route;
 
@@ -13,6 +14,12 @@ Route::get('/branding/{asset}', [BrandingAssetController::class, 'show'])
 Route::middleware(['auth', 'verified.active', 'mfa.verified', 'force.password.change'])->group(function (): void {
     Route::get('/system/settings', [SettingController::class, 'edit'])->name('system.settings.edit');
     Route::put('/system/settings', [SettingController::class, 'update'])->name('system.settings.update');
+
+    Route::prefix('/system/settings/email-code')->name('system.settings.email.')->group(function (): void {
+        Route::post('/send', [EmailVerificationSettingController::class, 'send'])->name('send');
+        Route::post('/', [EmailVerificationSettingController::class, 'enable'])->name('enable');
+        Route::delete('/', [EmailVerificationSettingController::class, 'disable'])->middleware('throttle:5,15')->name('disable');
+    });
 
     Route::get('/system/audit-logs', [AuditLogController::class, 'index'])->name('system.audit-logs.index');
 

@@ -1,6 +1,7 @@
 <?php
 
 use App\Modules\CoreSystem\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Modules\CoreSystem\Http\Controllers\Auth\EmailChallengeController;
 use App\Modules\CoreSystem\Http\Controllers\Auth\MfaChallengeController;
 use App\Modules\CoreSystem\Http\Controllers\Auth\PasswordResetController;
 use App\Modules\CoreSystem\Http\Controllers\DashboardController;
@@ -12,6 +13,10 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
+
+    Route::get('/login/email', [EmailChallengeController::class, 'show'])->name('login.email');
+    Route::post('/login/email', [EmailChallengeController::class, 'verify'])->name('login.email.verify');
+    Route::post('/login/email/resend', [EmailChallengeController::class, 'resend'])->name('login.email.resend');
 
     Route::get('/forgot-password', [PasswordResetController::class, 'createRequest'])->name('password.request');
     Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLink'])

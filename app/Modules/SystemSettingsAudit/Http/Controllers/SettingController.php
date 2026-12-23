@@ -4,6 +4,7 @@ namespace App\Modules\SystemSettingsAudit\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Modules\CoreSystem\Models\User;
+use App\Modules\CoreSystem\Services\EmailCodeService;
 use App\Modules\SystemSettingsAudit\Http\Requests\UpdateSettingsRequest;
 use App\Modules\SystemSettingsAudit\Models\Setting;
 use App\Modules\SystemSettingsAudit\Services\SettingService;
@@ -19,11 +20,15 @@ class SettingController extends Controller
     ) {
     }
 
-    public function edit(): View
+    public function edit(EmailCodeService $codes): View
     {
         Gate::authorize('viewAny', Setting::class);
 
         return view('modules.system-settings-audit.settings.edit', [
+            'emailRequired' => EmailCodeService::enabled(),
+            'testingEmail' => $codes->pending(request(), EmailCodeService::ACTIVATION)?->is(request()->user()) ?? false,
+            'missingEmails' => User::query()->where('is_active', true)
+                ->where(fn ($query) => $query->whereNull('email')->orWhere('email', ''))->count(),
             'settings' => $this->settingService->all(),
             'latestUpdatedAt' => $this->settingService->getLatestUpdatedAt(),
             'canUpdate' => Gate::allows('update', Setting::class),

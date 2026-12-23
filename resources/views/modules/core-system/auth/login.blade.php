@@ -20,10 +20,14 @@
         <x-auth.password />
 
         <div class="guest-options">
-            <label>
-                <input type="checkbox" name="remember" value="1" @checked(old('remember'))>
-                Ingat saya
-            </label>
+            @if (app(\App\Modules\SystemSettingsAudit\Services\SettingService::class)->get('security.require_email_code'))
+                <span>Verifikasi email wajib</span>
+            @else
+                <label>
+                    <input type="checkbox" name="remember" value="1" @checked(old('remember'))>
+                    Ingat saya
+                </label>
+            @endif
             <a href="{{ route('password.request') }}">Lupa kata sandi?</a>
         </div>
         <x-ui.button type="submit" size="lg">

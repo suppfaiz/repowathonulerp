@@ -34,6 +34,10 @@ class AuthenticatedSessionController extends Controller
             return redirect()->route('mfa.challenge');
         }
 
+        if ($result['status'] === 'email_required') {
+            return redirect()->route('login.email');
+        }
+
         return redirect()->intended(route('dashboard'));
     }
 
