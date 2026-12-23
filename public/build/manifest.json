@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-g4R9v9Gw.css",
+    "file": "assets/app-C3qBXPNq.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -18,7 +18,7 @@
     ]
   },
   "resources/css/public.css": {
-    "file": "assets/public-4PcYgaIF.css",
+    "file": "assets/public-DFw8-QHO.css",
     "src": "resources/css/public.css",
     "isEntry": true,
     "name": "public",
@@ -29,18 +29,6 @@
   "resources/fonts/inter-latin-wght-normal.woff2": {
     "file": "assets/inter-latin-wght-normal-B-_oQOMI.woff2",
     "src": "resources/fonts/inter-latin-wght-normal.woff2"
-  },
-  "resources/fonts/lora-latin-wght-italic.woff2": {
-    "file": "assets/lora-latin-wght-italic-DBI-iqMr.woff2",
-    "src": "resources/fonts/lora-latin-wght-italic.woff2"
-  },
-  "resources/fonts/lora-latin-wght-normal.woff2": {
-    "file": "assets/lora-latin-wght-normal-BiLcIKcI.woff2",
-    "src": "resources/fonts/lora-latin-wght-normal.woff2"
-  },
-  "resources/fonts/plus-jakarta-sans-latin-wght-normal.woff2": {
-    "file": "assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2",
-    "src": "resources/fonts/plus-jakarta-sans-latin-wght-normal.woff2"
   },
   "resources/images/dashboard-sky.svg": {
     "file": "assets/dashboard-sky-CFSmBTCS.svg",

@@ -1,8 +1,8 @@
 <x-layouts.public title="Formulir Pendaftaran PPDB Online" metaDescription="Isi formulir pendaftaran calon santri baru beserta unggah berkas persyaratan.">
     <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 space-y-6">
         <div>
-            <a href="{{ route('ppdb.public.landing') }}" class="text-xs font-semibold text-[#104c40] hover:underline">&larr; Kembali ke Portal PPDB</a>
-            <h1 class="mt-2 font-serif text-3xl font-semibold text-[#104c40]">Formulir Pendaftaran Santri Baru</h1>
+            <a href="{{ route('ppdb.public.landing') }}" class="text-xs font-semibold site-link hover:underline">&larr; Kembali ke Portal PPDB</a>
+            <h1 class="mt-2 text-3xl font-semibold site-ink">Formulir Pendaftaran Santri Baru</h1>
             @if ($activeWave)
                 <p class="mt-1 text-sm text-[#64748B]">{{ $activeWave->name }} ({{ $activeWave->start_date?->locale('id')->translatedFormat('j M Y') }} – {{ $activeWave->end_date?->locale('id')->translatedFormat('j M Y') }})</p>
             @endif
@@ -34,7 +34,7 @@
                 </div>
 
                 <div>
-                    <h2 class="text-base font-bold text-[#104c40] border-b border-[#E2E8F0] pb-2">1. Pilihan Satuan Pendidikan &amp; Biodata Calon Santri</h2>
+                    <h2 class="text-base font-bold site-ink border-b border-[#E2E8F0] pb-2">1. Pilihan Satuan Pendidikan &amp; Biodata Calon Santri</h2>
                     <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div class="sm:col-span-2">
                             <label for="education_unit_id" class="mb-1 block text-xs font-semibold text-[#111827]">Unit Pendidikan Tujuan <span class="text-[#DC2626]">*</span></label>
@@ -102,7 +102,7 @@
                 </div>
 
                 <div>
-                    <h2 class="text-base font-bold text-[#104c40] border-b border-[#E2E8F0] pb-2">2. Data Orang Tua / Wali Santri</h2>
+                    <h2 class="text-base font-bold site-ink border-b border-[#E2E8F0] pb-2">2. Data Orang Tua / Wali Santri</h2>
                     <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <label for="guardian_name" class="mb-1 block text-xs font-semibold text-[#111827]">Nama Orang Tua / Wali <span class="text-[#DC2626]">*</span></label>
@@ -129,7 +129,7 @@
                 </div>
 
                 <div>
-                    <h2 class="text-base font-bold text-[#104c40] border-b border-[#E2E8F0] pb-2">3. Unggah Berkas Persyaratan</h2>
+                    <h2 class="text-base font-bold site-ink border-b border-[#E2E8F0] pb-2">3. Unggah Berkas Persyaratan</h2>
                     <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 text-xs">
                         <div>
                             <label for="documents-kk" class="mb-1 block font-semibold text-[#111827]">Kartu Keluarga (PDF/JPG/PNG/WebP, maks. 5 MB) <span class="text-[#DC2626]">*</span></label>
@@ -151,7 +151,7 @@
                 </div>
 
                 <div class="flex justify-end pt-2">
-                    <button type="submit" class="rounded-lg bg-[#104c40] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#09392f]">
+                    <button type="submit" class="rounded-lg solid px-6 py-2.5 text-sm font-semibold text-white">
                         Kirim Pendaftaran PPDB
                     </button>
                 </div>

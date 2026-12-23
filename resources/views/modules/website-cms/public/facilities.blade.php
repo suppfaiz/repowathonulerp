@@ -1,8 +1,8 @@
 <x-layouts.public :title="$facilityPage?->meta_title ?: 'Fasilitas Pesantren'" :metaDescription="$facilityPage?->meta_description">
-    <section class="bg-[#104c40] text-white border-b-2 border-b-[#966826]">
+    <section class="page-cover text-white">
         <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#f4d397]">Sarana &amp; Prasarana</p>
-            <h1 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-white">{{ $facilityPage?->title ?: 'Fasilitas Pesantren' }}</h1>
+            <p class="text-xs font-bold uppercase tracking-[0.16em] site-light">Sarana &amp; Prasarana</p>
+            <h1 class="mt-2 text-3xl sm:text-4xl font-bold text-white">{{ $facilityPage?->title ?: 'Fasilitas Pesantren' }}</h1>
             <p class="mt-2 max-w-2xl text-base text-slate-200 leading-relaxed">{{ $facilityPage?->subtitle ?: 'Sarana prasarana pendidikan, ibadah, dan pengasuhan santri.' }}</p>
         </div>
     </section>
@@ -22,8 +22,8 @@
         @if ($facilityPage && is_array($facilityPage->structured_items))
             <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
                 @foreach ($facilityPage->structured_items as $item)
-                    <div class="rounded-xl border border-[#E2E8F0] border-t-2 border-t-[#104c40] bg-white p-6">
-                        <h2 class="font-serif text-lg font-bold text-[#104c40]">{{ $item['title'] ?? '-' }}</h2>
+                    <div class="rounded-xl border border-[#E2E8F0] border-t-2 site-top-rule bg-white p-6">
+                        <h2 class="text-lg font-bold site-ink">{{ $item['title'] ?? '-' }}</h2>
                         <p class="mt-2 text-sm text-[#475569] leading-relaxed">{{ $item['description'] ?? '' }}</p>
                     </div>
                 @endforeach
