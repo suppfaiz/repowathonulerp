@@ -5,7 +5,7 @@
 @endphp
 
 <nav class="phone-dock lg:hidden" aria-label="Navigasi bawah">
-    <a href="{{ route('dashboard') }}" @if(request()->routeIs('dashboard')) aria-current="page" @endif>
+    <a wire:navigate href="{{ route('dashboard') }}" @if(request()->routeIs('dashboard')) aria-current="page" @endif>
         <x-icon name="house" /> Beranda
     </a>
     @foreach (['left', 'right'] as $side)
@@ -16,7 +16,7 @@
         @endif
         @if (isset($tabs[$side]))
             @php $tab = $tabs[$side]; @endphp
-            <a href="{{ route($tab['route']) }}" @if(request()->routeIs(...explode('|', $tab['active']))) aria-current="page" @endif>
+            <a wire:navigate href="{{ route($tab['route']) }}" @if(request()->routeIs(...explode('|', $tab['active']))) aria-current="page" @endif>
                 <x-icon :name="$tab['route'] === 'academic.schedules.index' ? 'calendar-days' : $tab['icon']" />
                 {{ $tab['short'] }}
             </a>
@@ -37,7 +37,7 @@
             <section class="menu-section">
                 <h3>{{ $section['group'] }}</h3>
                 @foreach ($section['items'] as $link)
-                    <a class="menu-link" href="{{ route($link['route']) }}" @if(request()->routeIs(...explode('|', $link['active']))) aria-current="page" @endif>
+                    <a wire:navigate class="menu-link" href="{{ route($link['route']) }}" @if(request()->routeIs(...explode('|', $link['active']))) aria-current="page" @endif>
                         <x-icon :name="$link['icon']" />
                         <span>{{ $link['label'] }}</span>
                         <x-icon name="chevron-right" />
@@ -68,7 +68,7 @@
             ['profile.mfa.edit', 'shield-check', 'Keamanan MFA'],
             ['home', 'globe', 'Website pondok'],
         ] as [$destination, $icon, $label])
-            <a href="{{ route($destination) }}" class="menu-link" @if ($destination === 'home') data-leave-erp @endif>
+            <a @if ($destination === 'profile.edit') wire:navigate @endif href="{{ route($destination) }}" class="menu-link" @if ($destination === 'home') data-leave-erp @endif>
                 <x-icon :name="$icon" /><span>{{ $label }}</span><x-icon name="chevron-right" />
             </a>
         @endforeach

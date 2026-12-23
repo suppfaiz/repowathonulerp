@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-C5Pp9yZI.css",
+    "file": "assets/app-g4R9v9Gw.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -47,13 +47,13 @@
     "src": "resources/images/dashboard-sky.svg"
   },
   "resources/js/app.js": {
-    "file": "assets/app-sZJG8bv8.js",
+    "file": "assets/app-Dd8g9VdR.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
   },
   "resources/js/mobile.js": {
-    "file": "assets/mobile-Cn2-b9CB.js",
+    "file": "assets/mobile-BtuEwjxL.js",
     "name": "mobile",
     "src": "resources/js/mobile.js",
     "isEntry": true

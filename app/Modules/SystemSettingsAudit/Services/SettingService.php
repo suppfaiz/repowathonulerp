@@ -7,7 +7,6 @@ use App\Modules\SystemSettingsAudit\Models\Setting;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 use RuntimeException;
@@ -32,11 +31,7 @@ class SettingService
     public function all(): array
     {
         try {
-            if (! Schema::hasTable('settings')) {
-                return [];
-            }
-
-            return Cache::remember(self::CACHE_KEY, now()->addMinutes(60), function (): array {
+            return Cache::memo()->remember(self::CACHE_KEY, now()->addMinutes(60), function (): array {
                 return Setting::query()
                     ->get(['key', 'value', 'value_type'])
                     ->mapWithKeys(fn (Setting $setting): array => [
@@ -138,7 +133,7 @@ class SettingService
             throw $e;
         }
 
-        Cache::forget(self::CACHE_KEY);
+        Cache::memo()->forget(self::CACHE_KEY);
         foreach ($obsolete as $path) {
             $this->privateStorageService->deleteIfExists($path);
         }

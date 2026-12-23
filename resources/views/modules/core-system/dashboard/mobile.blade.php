@@ -57,7 +57,7 @@
                 </div>
                 <div class="phone-shortcuts" data-preference="pondok.shortcuts.{{ $user->public_id }}">
                     @foreach ($items as $route => $item)
-                        <a href="{{ route($route) }}" data-route="{{ $route }}" @if($loop->index >= 8) hidden @endif>
+                        <a wire:navigate href="{{ route($route) }}" data-route="{{ $route }}" @if($loop->index >= 8) hidden @endif>
                             <span data-color="{{ $item['color'] }}"><x-icon :name="$item['icon']" /></span>
                             {{ $item['short'] }}
                         </a>
@@ -70,7 +70,7 @@
         <section class="phone-feed">
             <div class="phone-section-heading">
                 <h2>{{ $canAudit ? 'Aktivitas terbaru' : 'Pengumuman' }}</h2>
-                <a href="{{ route($canAudit ? 'system.audit-logs.index' : 'cms.public.announcements') }}" @unless($canAudit) data-leave-erp @endunless>
+                <a @if($canAudit) wire:navigate @endif href="{{ route($canAudit ? 'system.audit-logs.index' : 'cms.public.announcements') }}" @unless($canAudit) data-leave-erp @endunless>
                     Lihat semua <x-icon name="chevron-right" />
                 </a>
             </div>

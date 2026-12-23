@@ -1,7 +1,16 @@
 // Use native dialogs for focus containment, Escape, and focus return.
-const menu = document.querySelector('#app-menu');
+let currentMenu;
 
-if (menu) {
+function setupNavigation() {
+    const menu = document.querySelector('#app-menu');
+    if (!menu || currentMenu === menu) return;
+    currentMenu = menu;
+    const controller = new AbortController();
+    const { signal } = controller;
+    document.addEventListener('livewire:navigating', () => {
+        controller.abort();
+        currentMenu = null;
+    }, { once: true });
     const search = menu.querySelector('input');
     const sections = [...menu.querySelectorAll('.menu-section')];
     const mobile = window.matchMedia('(width < 64rem)');
@@ -15,7 +24,7 @@ if (menu) {
             }
         });
     });
-    window.addEventListener('pageshow', () => { transitions.disabled = false; });
+    window.addEventListener('pageshow', () => { transitions.disabled = false; }, { signal });
 
     function filterMenu() {
         const query = search.value.trim().toLowerCase();
@@ -44,8 +53,8 @@ if (menu) {
             if (event.clientY < bounds.top || event.clientX < bounds.left || event.clientX > bounds.right) sheet.close();
         });
         enableSwipeDismiss(sheet);
-        mobile.addEventListener('change', () => sheet.close());
-        window.addEventListener('pagehide', () => sheet.close());
+        mobile.addEventListener('change', () => sheet.close(), { signal });
+        window.addEventListener('pagehide', () => sheet.close(), { signal });
     }
 
     const grid = document.querySelector('.phone-shortcuts');
@@ -69,6 +78,22 @@ if (menu) {
         });
     });
 }
+
+setupNavigation();
+document.addEventListener('livewire:navigate', () => {
+    // Do not preserve an open dialog in the browser history snapshot.
+    document.querySelectorAll('dialog.phone-sheet[open]').forEach(sheet => sheet.close());
+});
+document.addEventListener('livewire:navigated', () => {
+    const changedPage = !currentMenu;
+    setupNavigation();
+    if (changedPage && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.querySelector('.erp-main')?.animate([
+            { opacity: 0.8, transform: 'translateY(4px)' },
+            { opacity: 1, transform: 'none' },
+        ], { duration: 140, easing: 'ease-out' });
+    }
+});
 
 function enableSwipeDismiss(sheet) {
     const handle = sheet.querySelector('.sheet-head');
