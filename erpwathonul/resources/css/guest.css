@@ -1,0 +1,163 @@
+.guest-page {
+    --accent: #2864d5;
+    --ink: #142b4b;
+    --muted: #60728a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 34px;
+    background: #f4f7fc;
+    color: var(--ink);
+    font: 400 .875rem/1.5 'Inter ERP', system-ui, sans-serif;
+}
+.guest-card {
+    width: min(100%, 1000px);
+    display: grid;
+    grid-template-columns: 46% 54%;
+    background: white;
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 24px 64px -24px #183a702b, 0 4px 12px -5px #102e5810, 0 0 0 1px #142b4b0c;
+}
+.guest-brand {
+    padding: clamp(34px, 4vw, 54px);
+    padding-bottom: clamp(252px, 30vw, 320px);
+    background:
+        url('../images/dashboard-sky.svg') right bottom / 103% auto no-repeat,
+        radial-gradient(ellipse at 75% 105%, #275d87 0%, transparent 65%),
+        #122b4b;
+    color: white;
+}
+.guest-brand img { width: 62px; height: 66px; object-fit: contain; }
+.guest-brand h1 {
+    font-size: clamp(1.65rem, 2.65vw, 2.125rem);
+    line-height: 1.21;
+    font-weight: 690;
+    letter-spacing: -.04em;
+    margin: 24px 0 11px;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+.guest-brand p { color: #c8d9ee; line-height: 1.65; }
+.guest-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px clamp(36px, 5vw, 68px);
+    min-width: 0;
+}
+.guest-panel h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -.038em;
+}
+.guest-panel > p { color: var(--muted); margin-top: 8px; }
+.guest-panel form { display: grid; gap: 21px; margin-top: 32px; }
+.guest-panel label { color: #263b57; font-weight: 550; }
+.guest-input { position: relative; display: flex; align-items: center; color: #788ba4; }
+.guest-input svg { width: 18px; height: 18px; stroke-width: 1.8; }
+.guest-input > svg { position: absolute; left: 15px; pointer-events: none; }
+.guest-input input {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #d4deeb;
+    border-radius: 11px;
+    height: 50px;
+    padding: 0 15px 0 43px;
+    color: var(--ink);
+    transition: box-shadow .16s, border-color .16s;
+}
+.guest-input input:has(+ button) { padding-right: 48px; }
+.guest-input input::placeholder { color: #78889f; }
+.guest-input input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px #2864d51a; }
+.guest-input:focus-within > svg { color: var(--accent); }
+.guest-input button {
+    position: absolute;
+    right: 2px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 9px;
+    color: #627694;
+}
+.guest-input button:hover { color: var(--accent); }
+.guest-panel button, .guest-options label, .guest-options input { cursor: pointer; }
+.guest-panel button[type=submit] {
+    width: 100%;
+    height: 50px;
+    background: var(--accent);
+    border: none;
+    border-radius: 11px;
+    box-shadow: 0 4px 10px -4px #245fc94d;
+    font-weight: 610;
+    font-size: .9375rem;
+}
+.guest-panel button[type=submit]:hover { background: #1e54bd; }
+.guest-panel button[type=submit]:active { background: #1c489e; }
+.guest-options, .guest-options label, .guest-back { display: flex; align-items: center; gap: 8px; font-size: .8125rem; }
+.guest-options { justify-content: space-between; flex-wrap: wrap; margin-block: -4px 2px; }
+.guest-options label { font-weight: 420; color: #50647e; }
+.guest-options input { width: 16px; height: 16px; accent-color: var(--accent); }
+.guest-options a { color: #245dc7; font-weight: 580; }
+.guest-back { margin: 26px auto 0; font-weight: 500; color: var(--muted); }
+.guest-panel a:hover { color: var(--accent); text-decoration: underline; }
+.guest-page footer { text-align: center; margin-top: 26px; color: var(--muted); font-size: .75rem; }
+.guest-page footer span + span::before { content: '·'; margin-inline: 8px; }
+
+@media (width < 52rem) {
+    .guest-page { padding: 24px; }
+    .guest-card { grid-template-columns: 1fr; max-width: 490px; }
+    .guest-brand {
+        padding: 26px 28px 38px;
+        background-size: 234px auto, cover, auto;
+    }
+    .guest-brand img { width: 44px; height: 47px; }
+    .guest-brand h1 { font-size: 1.35rem; margin: 14px 0 0; max-width: 63%; }
+    .guest-brand p { display: none; }
+    .guest-panel { padding: 30px 28px; }
+    .guest-panel h2 { font-size: 1.5rem; }
+    .guest-panel form { margin-top: 26px; gap: 19px; }
+    .guest-input input { font-size: 1rem; }
+    .guest-input input::placeholder { font-size: .875rem; }
+    .guest-page footer span { display: block; }
+    .guest-page footer span + span::before { content: none; }
+}
+@media (width < 34rem) {
+    .guest-page {
+        padding: 0;
+        background: white;
+        justify-content: start;
+        --gutter: clamp(18px, 6vw, 28px);
+    }
+    .guest-card { max-width: none; border-radius: 0; box-shadow: none; }
+    .guest-brand {
+        padding: calc(30px + env(safe-area-inset-top)) var(--gutter) 56px;
+        background-size: min(61vw, 260px) auto, cover, auto;
+        background-position: right bottom 12px, center, center;
+    }
+    .guest-panel {
+        border-radius: 24px 24px 0 0;
+        margin-top: -24px;
+        background: white;
+        padding: 31px var(--gutter) 36px;
+    }
+    .guest-page footer { margin-top: auto; padding: 0 12px calc(23px + env(safe-area-inset-bottom)); font-size: .7rem; }
+}
+@media (width < 23rem), (width < 34rem) and (height < 42rem) {
+    .guest-brand { padding-top: calc(18px + env(safe-area-inset-top)); padding-bottom: 42px; }
+    .guest-brand img { width: 36px; height: 38px; }
+    .guest-brand h1 { font-size: 1.125rem; margin-top: 10px; }
+    .guest-panel { padding-block: 22px; }
+    .guest-panel h2 { font-size: 1.375rem; }
+    .guest-panel form { gap: 16px; margin-top: 20px; }
+    .guest-back { margin-top: 20px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .guest-panel { animation: guest-enter .2s ease-out; }
+    @keyframes guest-enter { from { opacity: .6; translate: 0 4px; } }
+}

@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+@import './desktop.css';
+@import './guest.css';
+@import './students.css';
+@import './finance.css';
+
+@font-face {
+    font-family: 'Inter ERP';
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../fonts/inter-latin-wght-normal.woff2') format('woff2');
+}
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../app/Modules/**/*.php';
+@source '../../app/Support/**/*.php';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-navy-900: #142B4B;
+    --color-navy-950: #0F213A;
+    --color-navy-800: #1E3A5F;
+    --color-navy-100: #E6ECF4;
+    --color-navy-50: #F2F5F9;
+
+    --color-surface: #FFFFFF;
+    --color-surface-secondary: #F8FAFC;
+    --color-ink-primary: #111827;
+    --color-ink-secondary: #64748B;
+    --color-line: #E2E8F0;
+
+    --color-success: #16A34A;
+    --color-warning: #F59E0B;
+    --color-danger: #DC2626;
+}
+
+@layer base {
+    body {
+        background-color: #F8FAFC;
+        color: #111827;
+        -webkit-font-smoothing: antialiased;
+    }
+}
+
+.account-form input:not([type=checkbox], [type=hidden]) {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 13px;
+    border: 1px solid #d7e0ec;
+    border-radius: 10px;
+    font-size: .875rem;
+}
+.account-form input:focus-visible { outline: 2px solid #2864d5; outline-offset: 1px; }
+.account-form label, .account-form button, .system-actions button { cursor: pointer; }
+.account-form input[type=checkbox] { width: 16px; height: 16px; flex: none; accent-color: #2864d5; }
+.account-role {
+    display: flex;
+    gap: 10px;
+    padding: 13px 12px;
+    align-items: baseline;
+    border-radius: 10px;
+    border: 1px solid #dfe6f0;
+    font-size: .84375rem;
+    font-weight: 510;
+    color: #30435d;
+    overflow-wrap: anywhere;
+}
+.account-role input { align-self: flex-start; margin-top: 2px; }
+.account-role:hover { background: #f8fafc; }
+.account-role:has(:checked) { background: #edf4ff; border-color: #86aef4; color: #1e54bd; }
+.system-actions {
+    position: sticky;
+    bottom: var(--dock-height, 0px);
+    z-index: 5;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    background: white;
+    box-shadow: 0 -4px 14px -8px #142b4b1a;
+}
+.system-actions button[type=submit] { background: #2864d5; border-color: transparent; padding-block: 10px; }
+.system-actions button[type=submit]:hover { background: #1e54bd; }
+.account-form input { scroll-margin-block: 90px 160px; }
+@media (width < 40rem) {
+    .system-actions { gap: 6px; padding: 9px; bottom: calc(var(--dock-height) + 10px); }
+    .system-actions :is(a, button) { padding-inline: 11px; font-size: .8125rem; }
+    .system-actions [data-roles-count] { max-width: 68px; }
+    .system-list, .system-list tbody { display: block; }
+    .system-list thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    .system-list tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 16px 0; }
+    .system-list tbody td { grid-column: 1 / -1; padding: 0; text-align: left; overflow-wrap: anywhere; }
+    .system-list tbody td:nth-child(3) { grid-area: 1 / 2; }
+    .system-list tbody td:first-child { grid-area: 1 / 1; }
+    .system-list tbody td:last-child :is(a, button) { display: inline-flex; min-height: 38px; align-items: center; }
+    .system-list tbody td:last-child > div { flex-wrap: wrap; }
+}
