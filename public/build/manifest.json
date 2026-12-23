@@ -1,0 +1,67 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-C5Pp9yZI.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/css/mobile.css": {
+    "file": "assets/mobile-VNVFHHfM.css",
+    "src": "resources/css/mobile.css",
+    "isEntry": true,
+    "name": "mobile",
+    "names": [
+      "mobile.css"
+    ]
+  },
+  "resources/css/public.css": {
+    "file": "assets/public-4PcYgaIF.css",
+    "src": "resources/css/public.css",
+    "isEntry": true,
+    "name": "public",
+    "names": [
+      "public.css"
+    ]
+  },
+  "resources/fonts/inter-latin-wght-normal.woff2": {
+    "file": "assets/inter-latin-wght-normal-B-_oQOMI.woff2",
+    "src": "resources/fonts/inter-latin-wght-normal.woff2"
+  },
+  "resources/fonts/lora-latin-wght-italic.woff2": {
+    "file": "assets/lora-latin-wght-italic-DBI-iqMr.woff2",
+    "src": "resources/fonts/lora-latin-wght-italic.woff2"
+  },
+  "resources/fonts/lora-latin-wght-normal.woff2": {
+    "file": "assets/lora-latin-wght-normal-BiLcIKcI.woff2",
+    "src": "resources/fonts/lora-latin-wght-normal.woff2"
+  },
+  "resources/fonts/plus-jakarta-sans-latin-wght-normal.woff2": {
+    "file": "assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2",
+    "src": "resources/fonts/plus-jakarta-sans-latin-wght-normal.woff2"
+  },
+  "resources/images/dashboard-sky.svg": {
+    "file": "assets/dashboard-sky-CFSmBTCS.svg",
+    "src": "resources/images/dashboard-sky.svg"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-sZJG8bv8.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/mobile.js": {
+    "file": "assets/mobile-Cn2-b9CB.js",
+    "name": "mobile",
+    "src": "resources/js/mobile.js",
+    "isEntry": true
+  },
+  "resources/js/public.js": {
+    "file": "assets/public-TGsaamp_.js",
+    "name": "public",
+    "src": "resources/js/public.js",
+    "isEntry": true
+  }
+}

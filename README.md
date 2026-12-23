@@ -1,46 +1,28 @@
-# ERP Pondok Pesantren
+# ERP Wathonul di cPanel lewat Git
 
-Sistem Informasi & **Enterprise Resource Planning (ERP) Pondok Pesantren** terpadu berbasis **Laravel 12 Modular Monolith** yang dirancang ringan, aman, dan 100% kompatibel dengan **shared hosting cPanel** (tanpa Redis, Docker, VPS, Supervisor, maupun Node.js runtime di produksi).
+Gunakan branch **cpanel** untuk instalasi dan pembaruan. Dependensi produksi dan aset sudah dibangun. Fitur Git Version Control di hosting harus mengizinkan pemilihan branch dan Update from Remote. Jika tidak tersedia, minta penyedia hosting mengaktifkannya. Pengelola situs tidak perlu membuka Terminal.
 
-## Arsitektur 14 Modul (Phase 1–6 Lengkap)
+## Jika sudah terpasang melalui Git
 
-1. **Core System & Authentication (`CoreSystem`)** — Autentikasi, RBAC 11 peran kelembagaan, MFA TOTP + recovery codes, manajemen pengguna, dan dashboard adaptif per peran.
-2. **System Settings & Audit Log (`SystemSettingsAudit`)** — Pengaturan identitas/branding pondok, log audit permanen, penyimpanan privat tervalidasi MIME, dan backup terjadwal via cPanel Cron.
-3. **Master Data Santri (`MasterDataSantri`)** — Data induk santri dengan ULID permanen, wali santri multi-anak, unit pendidikan, dokumen privat, serta impor/ekspor `.xlsx` & PDF.
-4. **Master Data Guru & Pegawai (`MasterDataPegawai`)** — Manajemen asatidz, pegawai, dan pembina asrama.
-5. **Manajemen Akademik (`ManajemenAkademik`)** — Kalender tahun ajaran/semester, kurikulum & mapel, kelas/rombel, penugasan guru, jadwal pelajaran PDF, serta kenaikan kelas & kelulusan historis.
-6. **Rapor Online (`RaporOnline`)** — Skema komponen bobot 100%, input nilai terisolasi per penugasan guru, alur verifikasi hingga finalisasi/publikasi, revisi pasca-finalisasi teraudit, ekspor massal PDF chunked, serta verifikasi QR publik terbatas.
-7. **Website CMS (`WebsiteCms`)** — Website publik pesantren yang SEO-friendly (beranda, profil, sejarah, visi-misi, program, fasilitas, berita, pengumuman, galeri, kontak, dan `/sitemap.xml`).
-8. **PPDB Online (`PpdbOnline`)** — Portal pendaftaran santri baru, unggah berkas ke penyimpanan privat, lacak status dengan nomor registrasi & PIN, verifikasi panitia, dan konversi otomatis ke data Santri tanpa duplikasi.
-9. **Keuangan Pondok (`KeuanganPondok`)** — Jenis biaya, tagihan satuan/massal dengan potongan beasiswa, kasir manual Bendahara (`lockForUpdate()`), *void* teraudit, kuitansi PDF resmi, dan kontrak `PaymentGatewayDriverInterface` siap integrasi gateway eksternal.
-10. **Manajemen Asrama (`ManajemenAsrama`)** — Gedung terpisah Putra/Putri, kamar berkapasitas & musyrif, serta penempatan/perpindahan santri dengan penjagaan gender & kapasitas.
-11. **Absensi & Perizinan (`AbsensiPerizinan`)** — Absensi harian/sesi anti-duplikasi serta alur perizinan keluar/pulang dengan deteksi otomatis keterlambatan kembali.
-12. **Tahfidz & Kegiatan Keagamaan (`TahfidzKeagamaan`)** — Setoran hafalan *Ziyadah* & *Murojaah* (Juz 1–30, Surah, rentang ayat, mutu tajwid/kelancaran) dan agenda keagamaan pondok.
-13. **Reporting & Analytics (`ReportingAnalytics`)** — Ringkasan analitik lintas modul dengan ekspor CSV aman (anti *formula injection*) dan ringkasan PDF.
-14. **Portal Santri & Wali Santri (`PortalSantriWali`)** — Portal baca-saja multi-anak (`/portal/operasional`, `/academic/my`, `/report-cards/my`) dengan isolasi anti-IDOR di sisi server.
+1. Buat backup melalui **Sistem → Backup & Pemulihan** dan simpan salinan .env di tempat aman. Gunakan waktu sepi karena situs membaca langsung folder kerja Git.
+2. Buka **Git Version Control → Manage** dan pastikan **Checked-Out Branch** adalah **cpanel**. Pilih **Pull or Deploy → Update from Remote**. Cukup sampai di sini jika rilis tidak mengubah database. Situs menggunakan folder public dari repositori sehingga tidak perlu tombol Deploy HEAD Commit.
+3. Cek halaman /up, /login dan dashboard. Pertahankan .env, APP_KEY, database dan storage. Jangan mengimpor ulang database-awal.sql. Jika pembaruan membutuhkan perubahan skema, ikuti petunjuk migrasi khusus rilis sebelum membuka situs. Git tidak mengubah isi database.
 
-## Instalasi dan pembaruan langsung dari Git
+Jika pembaruan ditolak, periksa apakah file kode pernah diedit langsung di hosting. Simpan salinan sebelum menyelaraskan perubahan. Jangan menghapus folder aktif atau mengganti .env.
 
-Di Git Version Control, pilih branch [cpanel](https://github.com/suppfaiz/repowathonulerp/tree/cpanel). Branch ini berisi dependensi produksi dan hasil build. [Panduan cPanel tanpa ZIP](docs/cpanel-git.md) mencakup instalasi baru dan pembaruan melalui Update from Remote.
+## Instalasi pertama
 
-Untuk menerbitkan pembaruan dari komputer pengembang, sinkronkan origin terlebih dahulu dengan `git fetch origin`, lalu jalankan `bash scripts/build-cpanel.sh --git` dari commit main yang sudah diuji. Periksa rilis dan jalankan `git push origin cpanel`. Jangan mengubah riwayat rilis. Push ke main saja tidak memperbarui branch cpanel.
+1. Di cPanel pilih PHP 8.4.1+ dalam seri 8.4 atau PHP 8.5. Aktifkan PDO MySQL, mbstring, OpenSSL, tokenizer, ctype, fileinfo, DOM, XML, XMLReader, XMLWriter, ZIP dan GD.
+2. Pilih **Git Version Control → Create → Clone a Repository**. Isi Clone URL dengan `https://github.com/suppfaiz/repowathonulerp.git`. Pilih folder kosong di luar public_html, misalnya `/home/USER/pesantren-erp`. Ganti USER dengan nama akun cPanel.
+3. Di **Manage → Basic Information → Checked-Out Branch**, pilih **cpanel** dan klik **Update**. Periksa bahwa vendor/autoload.php dan public/build/manifest.json tersedia di File Manager. Bila clone awal menggunakan main, beralih ke cpanel sebelum menyiapkan domain.
+4. Di **Database Wizard**, buat database MySQL kosong dengan pengguna khusus dan beri hak akses ke database itu. Catat nama lengkap beserta awalan akun.
+5. Lewat **File Manager**, unduh **Mulai.html** dari folder repositori dan buka lokal di komputer. Isi domain, MySQL, sandi awal superadmin dan SMTP. Unduh pasangan database-awal.sql dan konfigurasi.env. Jangan membagikan keduanya.
+6. Di **phpMyAdmin**, pilih database kosong dan impor database-awal.sql satu kali. Di **File Manager**, aktifkan Show Hidden Files, unggah konfigurasi.env ke folder yang berisi artisan, lalu ubah namanya menjadi **.env** dan pilih izin 0600. Simpan salinan privat. Pastikan storage dan bootstrap/cache dapat ditulis PHP.
+7. Di **Domains**, arahkan Document Root ke `/home/USER/pesantren-erp/public`. Hanya folder public yang boleh disajikan ke web. Hindari membuat salinan public terpisah karena salinan itu tidak ikut diperbarui saat pull. Aktifkan AutoSSL dan Force HTTPS Redirect agar domain sesuai APP_URL.
+8. Buka /login, masuk sebagai superadmin, ganti sandi, aktifkan MFA dan uji email. Tinjau data contoh, periode akademik, biaya serta PPDB. Atur rekening resmi melalui **Keuangan → Rekonsiliasi**. Untuk backup otomatis, ikuti petunjuk **Sistem → Backup & Pemulihan** di menu Cron Jobs cPanel.
 
-## Alternatif paket ZIP tanpa Terminal
+## Jika sebelumnya memakai ZIP
 
-Ekstrak paket rilis di komputer dan buka `Mulai.html` secara lokal. Unggah hanya `aplikasi.zip` dan konfigurasi ke File Manager, lalu impor database awal di phpMyAdmin. Ikuti [panduan instalasi cPanel](docs/cpanel-deployment.md) untuk urutan lengkap.
+Clone ke folder baru yang kosong. Sebelum beralih, buat backup, hentikan sementara perubahan data dan salin .env lama serta isi storage/app/private ke lokasi yang sama di folder baru. Pertahankan APP_KEY dan database lama, periksa kompatibilitas skema serta izin file. Jangan jalankan Mulai.html atau impor SQL awal. Pindahkan Document Root dan jalur cron setelah siap. Simpan instalasi lama untuk pemulihan.
 
-Untuk pengembang, jalankan `bash scripts/build-cpanel.sh` dari commit bersih di komputer build dengan PHP 8.4.1+ atau 8.5, Composer 2, Node.js 22.12+ atau 24, npm, Python 3, MySQL 8/9 (termasuk mysqld, mysqldump, mysql dan mysqladmin), Bash, tar, zip dan unzip. Proses ini memakai MySQL sementara melalui socket lokal tanpa jaringan. Hasil ada di `dist/erp-wathonul-cpanel-<commit>.zip`. ZIP sumber GitHub tidak menyertakan dependensi maupun formulir yang sudah dibangun.
-
-## Panduan Cepat
-
-- **Instalasi & Pengujian Lokal**: [docs/local-setup.md](docs/local-setup.md)
-- **Deployment Produksi cPanel Shared Hosting**: [docs/cpanel-deployment.md](docs/cpanel-deployment.md)
-
-```bash
-composer install
-npm install && npm run build
-cp .env.example .env && php artisan key:generate
-# Isi SEED_ADMIN_PASSWORD di .env untuk membuat akun superadmin pertama
-php artisan migrate --seed
-php artisan test
-```
+Panduan menu tersedia di [dokumentasi Git Version Control cPanel](https://docs.cpanel.net/cpanel/files/git-version-control/).
