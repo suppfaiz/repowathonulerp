@@ -1,82 +1,62 @@
-# Deploy ERP Wathonul di cPanel
+# Instalasi ERP Wathonul di cPanel tanpa Terminal
 
-## 1. Siapkan rilis
+Paket ini untuk instalasi baru dengan database MySQL kosong. Tidak perlu SSH, Terminal, Composer, Node.js, migrasi manual, atau menjalankan perintah instalasi di hosting.
 
-Gunakan PHP **8.4.1 atau lebih baru di seri 8.4, atau PHP 8.5** untuk web, Terminal dan cron. Aktifkan PDO MySQL, mbstring, OpenSSL, tokenizer, ctype, fileinfo, DOM, XML, XMLReader, XMLWriter, ZIP dan GD. Gunakan database MySQL khusus aplikasi. Sediakan ruang untuk arsip privat dan salinan sementara SQL.
+## 1. Ekstrak paket di komputer
 
-Dari repositori bersih di komputer pengembang, jalankan perintah berikut memakai Bash, PHP, Composer 2, Node.js 22.12+ atau 24, npm, Python 3, tar, zip dan unzip.
+Ekstrak ZIP rilis di komputer pribadi. Di dalamnya ada tiga file.
 
-```bash
-php artisan test
-bash scripts/build-cpanel.sh
-```
+- Mulai.html — formulir offline untuk menyiapkan konfigurasi dan database.
+- aplikasi.zip — satu-satunya ZIP yang diunggah ke hosting. Biarkan dalam bentuk ZIP.
+- PANDUAN.txt — petunjuk ini.
 
-Skrip membangun `dist/erp-wathonul-<commit>.zip` dari HEAD dan mencetak SHA-256. Paket menyertakan vendor produksi, aset Vite, `.htaccess` dan `.env.production.example`. Database lokal, data privat, konfigurasi rahasia, cache lokal dan node_modules tidak dikemas. Cocokkan checksum sebelum mengekstrak. Server tidak membutuhkan Node.js atau Composer untuk paket ini.
+Jangan unggah Mulai.html atau seluruh ZIP rilis ke website. Jika situs sudah berjalan, baca bagian pembaruan di bawah.
 
-## 2. Siapkan domain dan direktori
+## 2. Siapkan hosting melalui menu cPanel
 
-1. Aktifkan AutoSSL dan Force HTTPS Redirect. Pilih satu domain resmi, misalnya `erp.pondokanda.sch.id`. Arahkan alias ke domain resmi di server web. Aplikasi menolak HTTP dan host selain yang ditulis di APP_URL. Jika menggunakan proksi, pastikan HTTPS diteruskan sampai origin.
-2. Unggah dan ekstrak ZIP di luar public_html, misalnya `/home/USER/pesantren-erp`. Arahkan Document Root ke `/home/USER/pesantren-erp/public`. Aktifkan penampilan berkas tersembunyi di File Manager.
-3. Pastikan PHP bisa menulis ke storage dan bootstrap/cache. Batasi akses .env ke pemilik akun (0600). Jangan gunakan izin 0777 atau menjalankan storage:link. Bukti transfer, dokumen santri dan backup dilayani melalui pemeriksaan otorisasi.
-4. Jika document root terkunci, gunakan subdomain yang mengizinkan direktori public. Alternatif untuk domain utama adalah menyalin **hanya isi public/** termasuk .htaccess ke public_html, mempertahankan direktori public asli untuk CLI dan menyesuaikan ketiga rujukan `__DIR__.'/../` di public_html/index.php menjadi `__DIR__.'/../pesantren-erp/`. Tambahkan `$app->usePublicPath(__DIR__);` sebelum `$app->handleRequest(...)`. Sinkronkan kedua salinan public setiap kali memperbarui aplikasi.
+1. Di MultiPHP Manager, pilih PHP 8.4.1 atau lebih baru dalam seri 8.4, atau PHP 8.5. Aktifkan PDO MySQL, mbstring, OpenSSL, tokenizer, ctype, fileinfo, DOM, XML, XMLReader, XMLWriter, ZIP dan GD.
+2. Di Database Wizard atau MySQL Database Wizard, buat database kosong dan pengguna khusus. Tambahkan pengguna ke database tersebut dengan All Privileges. Catat nama lengkap database dan pengguna, termasuk awalan akun cPanel.
+3. Tentukan domain ERP. Siapkan sertifikat di SSL/TLS Status dan aktifkan Force HTTPS Redirect di Domains. Gunakan satu domain resmi tanpa subfolder. Pastikan HTTPS diteruskan ke server jika memakai proksi.
+4. Siapkan alamat pengirim di Email Accounts jika ingin memakai fitur lupa sandi. Ambil host dan port dari Connect Devices.
 
-## 3. Instalasi baru
+## 3. Buat dua file di komputer
 
-Buat database kosong dan pengguna yang dibatasi ke database itu melalui MySQL Database Wizard. Dari direktori aplikasi, siapkan konfigurasi satu kali.
+Klik dua kali Mulai.html dan buka di Chrome atau Edge. Pastikan alamat dimulai dengan file://. Isi domain, data MySQL, email dan sandi sementara untuk akun superadmin. Isi juga email keluar agar pemulihan sandi berfungsi. Pilih TLS langsung untuk port 465 atau STARTTLS untuk port 587.
 
-```bash
-cp -n .env.production.example .env
-chmod 600 .env
-php artisan key:generate --force
-```
+Klik “Buat file instalasi”, lalu unduh kedua file. Jika browser menambahkan angka karena nama sama, gunakan pasangan hasil terakhir.
 
-Simpan salinan APP_KEY secara aman di luar server untuk pemulihan. Jangan mengganti kunci pada aplikasi yang sudah berisi data.
+- database-awal.sql berisi tabel, data dasar dan akun superadmin dengan sandi yang sudah di-hash.
+- konfigurasi.env berisi APP_KEY unik, pengaturan HTTPS, sesi, zona waktu Jakarta dan kredensial. Simpan salinan terenkripsi di tempat aman. Jangan mengirimkannya melalui chat.
 
-- Isi APP_URL dengan alamat HTTPS resmi tanpa subfolder. Gunakan APP_ENV=production, APP_DEBUG=false, APP_TIMEZONE=Asia/Jakarta dan DB_TIMEZONE="+07:00".
-- Isi DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD sesuai cPanel. Beri tanda kutip pada nilai yang mengandung spasi atau #.
-- Isi MAIL_HOST, MAIL_USERNAME, MAIL_PASSWORD dan MAIL_FROM_ADDRESS dari penyedia email. Gunakan MAIL_SCHEME=smtp dan port 587 untuk STARTTLS atau smtps dan port 465 untuk TLS langsung. Pengiriman produksi memerlukan TLS.
-- Isi SEED_ADMIN_EMAIL dengan email administrator dan SEED_ADMIN_PASSWORD dengan sandi sementara acak minimal 12 karakter. Jalankan seeder sebelum membuat cache konfigurasi.
+Setiap kali membuat file baru, kunci aplikasi berubah. Setelah instalasi, edit .env yang sudah ada untuk mengoreksi kredensial. Jangan membuat ulang APP_KEY.
 
-```bash
-php artisan config:clear
-php artisan migrate --force
-php artisan db:seed --force
-```
+## 4. Impor database di phpMyAdmin
 
-Kosongkan kembali SEED_ADMIN_PASSWORD dan SEED_ADMIN_EMAIL di .env. Jika admin belum terbentuk, isi ulang keduanya lalu jalankan `php artisan config:clear` dan `php artisan db:seed --class=InitialAdminSeeder --force`. Seeder mempertahankan akun administrator yang sudah ada.
+Pilih database baru di panel kiri. Pastikan masih kosong. Pilih Import → Choose File → database-awal.sql → Import. Tunggu pemberitahuan berhasil. Paket ini sudah memuat seluruh migrasi dan data awal.
 
-```bash
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
-```
+Jika impor terputus, periksa pesan kesalahan. Jangan mengimpor ulang ke database yang sudah terisi. Gunakan database baru yang kosong. Sesuaikan DB_DATABASE dan akses pengguna di .env jika nama database berubah.
 
-Jika Terminal/SSH tidak tersedia, gunakan fitur Cron Jobs cPanel untuk menjalankan perintah inisialisasi satu kali, lalu hapus tugas tersebut. Jangan memasukkan sandi ke baris perintah atau membuat skrip instalasi yang dapat dibuka publik. Kunci baru juga bisa dibuat di komputer tepercaya dengan `php artisan key:generate --show` lalu disalin ke .env melalui File Manager. Hindari impor database pengembangan yang berisi data pengguna.
+## 5. Pasang aplikasi di File Manager
 
-## 4. Verifikasi sebelum menerima pembayaran
+1. Buka Settings dan centang Show Hidden Files (dotfiles). Di direktori utama akun, buat folder pesantren-erp sejajar dengan public_html.
+2. Unggah aplikasi.zip ke pesantren-erp dan pilih Extract. Di dalamnya harus terlihat artisan, vendor, storage dan public. Hapus aplikasi.zip dari hosting sesudah ekstraksi berhasil.
+3. Unggah konfigurasi.env ke pesantren-erp, sejajar dengan artisan. Pilih Rename dan ubah nama tepat menjadi .env, tanpa akhiran lain. Atur Permissions ke 0600 (baca dan tulis hanya untuk pemilik).
+4. Pastikan storage dan bootstrap/cache dapat ditulis oleh PHP. Gunakan izin standar hosting, hindari 0777. Simpan bukti transfer, data privat, .env dan kode aplikasi di luar folder publik.
+5. Di Domains → Manage, arahkan Document Root ke pesantren-erp/public. Jangan arahkan ke folder pesantren-erp.
 
-1. Login di /login sebagai superadmin. Ganti sandi awal dan aktifkan MFA TOTP di profil. Uji email pemulihan kata sandi dengan akun sendiri.
-2. Buka **Keuangan → Rekonsiliasi** (`/finance/reconciliation`). Masukkan bank, nomor rekening dan nama pemilik sesuai dokumen resmi bendahara. Periksa ulang dari portal wali. Sistem menolak unggahan jika rekening belum diisi atau berubah.
-3. Di staging, uji tagihan anak tertaut, unggah bukti, tolak bukti dan uji persetujuan. Bendahara mencocokkan nominal, tanggal dan referensi dengan mutasi bank sebelum menyetujui. Pastikan wali lain tidak bisa melihat tagihan atau bukti tersebut.
-4. Periksa /up, beranda dan login melalui HTTPS. Pastikan .env tidak tersedia melalui web dan /dashboard mengarahkan pengunjung ke login. Uji unggah dokumen, impor/ekspor XLSX serta cetak PDF.
-5. Di **Cron Jobs**, pilih setiap menit dan sesuaikan jalur PHP CLI dengan versi yang sama seperti web.
+Jika Document Root domain utama terkunci, pilihan termudah adalah memakai subdomain yang mengizinkan folder public di atas. Alternatif untuk public_html kosong di direktori utama akun adalah menyalin hanya ISI pesantren-erp/public, termasuk .htaccess, ke public_html. Lewat Edit di File Manager, buka public_html/index.php. Ganti tiga awalan __DIR__.'/../ menjadi __DIR__.'/../pesantren-erp/ lalu tambahkan baris $app->usePublicPath(__DIR__); sebelum baris $app->handleRequest(...). Pertahankan folder public asli dan sinkronkan kedua salinan saat melakukan pembaruan.
 
-```text
-* * * * * /usr/local/bin/php /home/USER/pesantren-erp/artisan schedule:run >> /home/USER/pesantren-erp/storage/logs/cron.log 2>&1
-```
+## 6. Cek melalui browser
 
-Masukkan hanya bagian perintah jika kolom jadwal disediakan terpisah. Atur jadwal dan retensi di Pengaturan Pondok. Default backup harian pukul 02.00 WIB dengan retensi 14 hari. Jalankan pengujian awal dari direktori aplikasi.
+- Buka alamat HTTPS resmi diikuti /up, kemudian /login. Masuk dengan username superadmin dan sandi sementara yang dipilih. Ganti sandi, aktifkan MFA, dan uji penerimaan email lupa sandi.
+- Tinjau data contoh, artikel, kalender akademik, biaya, jadwal dan gelombang PPDB sebelum situs dibuka untuk umum. Konfirmasikan semua nominal kepada bendahara.
+- Buka Keuangan → Rekonsiliasi, isi bank, nomor rekening dan nama pemilik resmi. Periksa tampilan di akun wali yang terhubung. Uji dengan data simulasi sebelum menerima pembayaran. Cocokkan mutasi bank sebelum menyetujui bukti.
+- Buka Sistem → Backup & Pemulihan → Jalankan Backup Sekarang. Periksa riwayat dan unduh arsip. Simpan di penyimpanan terenkripsi terpisah dari hosting. Salinan APP_KEY juga diperlukan saat pemulihan.
+- Untuk backup otomatis, buka Cron Jobs di cPanel, pilih Once Per Minute dan salin teks dari kartu Backup otomatis di cPanel ke kolom Command. Sesuaikan lokasi PHP dengan penyedia hosting. Klik Add New Cron Job. Jadwal bawaan pukul 02.00 WIB dengan retensi 14 hari. Periksa riwayat setelah waktu tersebut. Backup manual tetap bisa dijalankan tanpa Cron Jobs.
 
-```bash
-php artisan schedule:list
-php artisan erp:backup-run --trigger=manual
-php artisan erp:check-production
-```
+## 7. Perbaikan dan pembaruan
 
-Perintah pemeriksaan keluar dengan kode 1 jika ada yang perlu diperbaiki. Pemeriksaan ini tidak mengirim email atau dana. Pastikan email benar-benar diterima, mutasi bank sesuai, sertifikat valid dan log menunjukkan backup terjadwal berhasil pada jadwal berikutnya. Setiap kali .env berubah, perbarui config:cache.
-
-## 5. Backup, pemulihan dan pembaruan
-
-- Unduh backup dari **Sistem → Backup & Pemulihan**. ZIP berisi data sensitif tanpa enkripsi tambahan. Simpan dalam penyimpanan terenkripsi terpisah dari server. Simpan APP_KEY terpisah dari ZIP.
-- Uji di database pemulihan kosong. Impor database.sql lewat phpMyAdmin dan salin isi private-files/ ke storage/app/private/. Gunakan APP_KEY asal, perbarui cache konfigurasi dan uji login, MFA, data santri, tagihan serta dokumen. SQL memuat perintah DROP TABLE. Jangan mengujinya pada database aktif.
-- Sebelum memperbarui instalasi aktif, buat backup dan simpan paket sebelumnya. Jalankan `php artisan down`, pertahankan .env, APP_KEY serta seluruh storage, lalu pasang kode dan vendor baru. Jalankan config:clear, migrate --force, config:cache, route:cache, view:cache, lalu `php artisan up`. Hindari migrate:fresh dan seeding ulang data awal. Jika pembaruan gagal, pulihkan paket sebelumnya bersama data dan berkas yang cocok.
+- Jika muncul 403, cocokkan APP_URL di .env dengan alamat HTTPS resmi. Jika muncul 500, cek versi PHP, akses database, nama .env serta izin folder. Lihat log privat di storage/logs dan jangan aktifkan debug publik.
+- Untuk menambahkan email setelah instalasi, edit MAIL_HOST, MAIL_PORT, MAIL_SCHEME, MAIL_USERNAME, MAIL_PASSWORD dan MAIL_FROM_ADDRESS di .env. Gunakan smtp untuk 587 atau smtps untuk 465. Pakai tanda kutip ganda untuk nilai yang memuat spasi atau #. Paket ini tidak menyertakan cache konfigurasi.
+- Untuk pemulihan, gunakan database kosong terpisah. Impor database.sql dari arsip backup melalui phpMyAdmin dan salin isi private-files ke storage/app/private. SQL pemulihan dapat menghapus tabel lama. Pakai APP_KEY asli dan uji hasil pemulihan terlebih dahulu.
+- Untuk situs yang sudah terpasang, pertahankan database, .env, APP_KEY dan storage. Jangan impor database-awal.sql. Jika rilis berikutnya mengubah struktur database, gunakan paket pembaruan khusus versi tersebut. Paket instalasi baru ini bukan paket migrasi data lama.

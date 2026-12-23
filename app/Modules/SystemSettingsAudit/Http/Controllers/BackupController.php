@@ -44,7 +44,7 @@ class BackupController extends Controller
             'backupEnabled' => (bool) $this->settings->get('backup.enabled', true),
             'retentionDays' => (int) $this->settings->get('backup.retention_days', 14),
             'scheduleTime' => (string) $this->settings->get('backup.schedule_time', '02:00'),
-            'cronCommand' => '* * * * * /usr/local/bin/php '.base_path('artisan').' schedule:run >> /dev/null 2>&1',
+            'cronCommand' => '/usr/local/bin/php '.escapeshellarg(base_path('artisan')).' schedule:run >> /dev/null 2>&1',
         ]);
     }
 

@@ -19,6 +19,12 @@ Sistem Informasi & **Enterprise Resource Planning (ERP) Pondok Pesantren** terpa
 13. **Reporting & Analytics (`ReportingAnalytics`)** — Ringkasan analitik lintas modul dengan ekspor CSV aman (anti *formula injection*) dan ringkasan PDF.
 14. **Portal Santri & Wali Santri (`PortalSantriWali`)** — Portal baca-saja multi-anak (`/portal/operasional`, `/academic/my`, `/report-cards/my`) dengan isolasi anti-IDOR di sisi server.
 
+## Instalasi cPanel tanpa Terminal
+
+Ekstrak paket rilis di komputer dan buka `Mulai.html` secara lokal. Unggah hanya `aplikasi.zip` dan konfigurasi ke File Manager, lalu impor database awal di phpMyAdmin. Ikuti [panduan instalasi cPanel](docs/cpanel-deployment.md) untuk urutan lengkap.
+
+Untuk pengembang, jalankan `bash scripts/build-cpanel.sh` dari commit bersih di komputer build dengan PHP 8.4.1+ atau 8.5, Composer 2, Node.js 22.12+ atau 24, npm, Python 3, MySQL 8/9 (termasuk mysqld, mysqldump, mysql dan mysqladmin), Bash, tar, zip dan unzip. Proses ini memakai MySQL sementara melalui socket lokal tanpa jaringan. Hasil ada di `dist/erp-wathonul-cpanel-<commit>.zip`. ZIP sumber GitHub tidak menyertakan dependensi maupun formulir yang sudah dibangun.
+
 ## Panduan Cepat
 
 - **Instalasi & Pengujian Lokal**: [docs/local-setup.md](docs/local-setup.md)

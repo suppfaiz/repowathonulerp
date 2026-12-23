@@ -6,9 +6,10 @@ if [ -n "$(git status --porcelain)" ]; then
     exit 1
 fi
 
+project="$PWD"
 revision=$(git rev-parse --short HEAD)
 mkdir -p dist
-output="$PWD/dist/erp-wathonul-$revision.zip"
+output="$PWD/dist/erp-wathonul-cpanel-$revision.zip"
 stage=$(mktemp -d)
 trap 'python3 -c "import shutil, sys; shutil.rmtree(sys.argv[1])" "$stage"' EXIT
 git archive HEAD -- app artisan bootstrap config database/factories database/migrations database/seeders \
@@ -33,6 +34,11 @@ git archive HEAD -- app artisan bootstrap config database/factories database/mig
     zip -q -r package.zip .env.production.example app artisan bootstrap composer.json composer.lock config database \
         public resources routes storage vendor -x 'bootstrap/cache/*.php' '*/.git/*' '*/.env' '*.sqlite' '*.log'
     unzip -tq package.zip
-    mv package.zip "$output"
+    mv package.zip aplikasi.zip
+    python3 "$project/scripts/cpanel/prepare.py" Mulai.html
+    cp "$project/docs/cpanel-deployment.md" PANDUAN.txt
+    zip -q -0 rilis.zip aplikasi.zip Mulai.html PANDUAN.txt
+    unzip -tq rilis.zip
+    mv rilis.zip "$output"
 )
 shasum -a 256 "$output"
