@@ -19,7 +19,13 @@ Sistem Informasi & **Enterprise Resource Planning (ERP) Pondok Pesantren** terpa
 13. **Reporting & Analytics (`ReportingAnalytics`)** — Ringkasan analitik lintas modul dengan ekspor CSV aman (anti *formula injection*) dan ringkasan PDF.
 14. **Portal Santri & Wali Santri (`PortalSantriWali`)** — Portal baca-saja multi-anak (`/portal/operasional`, `/academic/my`, `/report-cards/my`) dengan isolasi anti-IDOR di sisi server.
 
-## Instalasi cPanel tanpa Terminal
+## Instalasi dan pembaruan langsung dari Git
+
+Di Git Version Control, pilih branch [cpanel](https://github.com/suppfaiz/repowathonulerp/tree/cpanel). Branch ini berisi dependensi produksi dan hasil build. [Panduan cPanel tanpa ZIP](docs/cpanel-git.md) mencakup instalasi baru dan pembaruan melalui Update from Remote.
+
+Untuk menerbitkan pembaruan dari komputer pengembang, sinkronkan origin terlebih dahulu dengan `git fetch origin`, lalu jalankan `bash scripts/build-cpanel.sh --git` dari commit main yang sudah diuji. Periksa rilis dan jalankan `git push origin cpanel`. Jangan mengubah riwayat rilis. Push ke main saja tidak memperbarui branch cpanel.
+
+## Alternatif paket ZIP tanpa Terminal
 
 Ekstrak paket rilis di komputer dan buka `Mulai.html` secara lokal. Unggah hanya `aplikasi.zip` dan konfigurasi ke File Manager, lalu impor database awal di phpMyAdmin. Ikuti [panduan instalasi cPanel](docs/cpanel-deployment.md) untuk urutan lengkap.
 
