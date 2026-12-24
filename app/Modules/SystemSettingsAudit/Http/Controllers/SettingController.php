@@ -25,14 +25,27 @@ class SettingController extends Controller
         Gate::authorize('viewAny', Setting::class);
 
         return view('modules.system-settings-audit.settings.edit', [
+            'settings' => $this->settingService->all(),
+            'latestUpdatedAt' => $this->settingService->getLatestUpdatedAt(),
+        ] + $this->emailOptions($codes));
+    }
+
+    public function editEmail(EmailCodeService $codes): View
+    {
+        Gate::authorize('viewAny', Setting::class);
+
+        return view('modules.system-settings-audit.settings.email', $this->emailOptions($codes));
+    }
+
+    private function emailOptions(EmailCodeService $codes): array
+    {
+        return [
             'emailRequired' => EmailCodeService::enabled(),
             'testingEmail' => $codes->pending(request(), EmailCodeService::ACTIVATION)?->is(request()->user()) ?? false,
             'missingEmails' => User::query()->where('is_active', true)
                 ->where(fn ($query) => $query->whereNull('email')->orWhere('email', ''))->count(),
-            'settings' => $this->settingService->all(),
-            'latestUpdatedAt' => $this->settingService->getLatestUpdatedAt(),
             'canUpdate' => Gate::allows('update', Setting::class),
-        ]);
+        ];
     }
 
     public function update(UpdateSettingsRequest $request): RedirectResponse

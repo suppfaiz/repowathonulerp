@@ -172,4 +172,48 @@ class LoginEmailCodeTest extends TestCase
         $this->delete('/system/settings/email-code', ['current_password' => 'Password123!'])->assertRedirect('/system/settings');
         $this->assertFalse(EmailCodeService::enabled());
     }
+
+    public function test_global_otp_menu_respects_settings_permissions(): void
+    {
+        $this->seed(RolePermissionSeeder::class);
+        $this->enable();
+        $url = route('system.settings.email.edit');
+        $this->user->roles()->attach(Role::where('slug', 'wali-santri')->firstOrFail());
+        $this->actingAs($this->user)->get('/dashboard')->assertOk()->assertDontSee('OTP Email Global');
+        $this->get($url)->assertForbidden();
+        $this->delete($url, ['current_password' => 'Password123!'])->assertForbidden();
+
+        $viewer = User::factory()->create();
+        $viewer->roles()->attach(Role::where('slug', 'pengasuh')->firstOrFail());
+        $this->actingAs($viewer)->get($url)->assertOk()->assertSee('OTP aktif')
+            ->assertDontSee('Nonaktifkan OTP untuk semua akun')->assertDontSee('name="current_password"', false);
+        $this->delete($url, ['current_password' => 'Password123!'])->assertForbidden();
+        $this->assertTrue(EmailCodeService::enabled());
+    }
+
+    public function test_global_disable_requires_password_and_preserves_personal_authenticator(): void
+    {
+        $this->seed(RolePermissionSeeder::class);
+        $this->enable();
+        $admin = User::factory()->create();
+        $admin->roles()->attach(Role::where('slug', 'administrator-pondok')->firstOrFail());
+        $mfa = app(MfaService::class);
+        $mfa->enableMfa($this->user, $mfa->generateSecret());
+
+        $url = route('system.settings.email.edit');
+        $this->actingAs($admin)->get('/dashboard')->assertOk()->assertSee($url)->assertSee('OTP Email Global');
+        $this->get($url)->assertOk()->assertSee('OTP aktif')->assertSee('Nonaktifkan OTP untuk semua akun');
+        $this->from($url)->delete($url, ['current_password' => 'invalid'])->assertSessionHasErrors('current_password');
+        $this->assertTrue(EmailCodeService::enabled());
+        $this->from($url)->delete($url, ['current_password' => 'Password123!'])->assertRedirect($url);
+        $this->get($url)->assertOk()->assertSee('OTP nonaktif')->assertSee('Kirim kode uji')
+            ->assertDontSee('Nonaktifkan OTP untuk semua akun');
+        $this->assertFalse(EmailCodeService::enabled());
+
+        $this->post('/logout');
+        $this->post('/login', ['login' => $admin->username, 'password' => 'Password123!'])->assertRedirect('/dashboard');
+        $this->post('/logout');
+        $this->post('/login', ['login' => $this->user->username, 'password' => 'Password123!'])->assertRedirect('/mfa/challenge');
+        Mail::assertNothingSent();
+    }
 }

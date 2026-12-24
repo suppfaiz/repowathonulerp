@@ -26,8 +26,8 @@ Jika pembaruan ditolak, periksa apakah file kode pernah diedit langsung di hosti
 Fitur ini perlu diaktifkan satu kali oleh pengelola pengaturan. Pembaruan Git tidak langsung mengubah cara masuk.
 
 1. Pastikan akun admin dan pengguna aktif memiliki alamat email yang dapat diakses. Lengkapi alamat yang kosong di **Manajemen Pengguna**.
-2. Buka **Pengaturan Pondok → Verifikasi email saat masuk** dan klik **Kirim kode uji**. Jika pengiriman gagal, periksa pengaturan SMTP di `.env` lewat File Manager. Sesuaikan `MAIL_HOST`, `MAIL_USERNAME`, `MAIL_PASSWORD` dan `MAIL_FROM_ADDRESS` dengan akun email pengirim. Gunakan `MAIL_MAILER=smtp` serta pasangan `MAIL_SCHEME=smtp` dan `MAIL_PORT=587` untuk STARTTLS atau `MAIL_SCHEME=smtps` dan `MAIL_PORT=465` untuk TLS langsung sesuai layanan email.
-3. Masukkan kode yang diterima di email admin, lalu klik **Aktifkan untuk semua akun**. Pertahankan sesi admin dan coba masuk di jendela privat. Jika ada kendala, admin dapat menonaktifkan fitur dari menu yang sama dengan kata sandinya.
+2. Buka **Sistem & Keamanan → OTP Email Global** dan klik **Kirim kode uji**. Jika pengiriman gagal, periksa pengaturan SMTP di `.env` lewat File Manager. Sesuaikan `MAIL_HOST`, `MAIL_USERNAME`, `MAIL_PASSWORD` dan `MAIL_FROM_ADDRESS` dengan akun email pengirim. Gunakan `MAIL_MAILER=smtp` serta pasangan `MAIL_SCHEME=smtp` dan `MAIL_PORT=587` untuk STARTTLS atau `MAIL_SCHEME=smtps` dan `MAIL_PORT=465` untuk TLS langsung sesuai layanan email.
+3. Masukkan kode yang diterima di email admin, lalu klik **Aktifkan untuk semua akun**. Pertahankan sesi admin dan coba masuk di jendela privat. Untuk menonaktifkan OTP email, masukkan kata sandi admin di menu yang sama lalu klik **Nonaktifkan OTP untuk semua akun**. Perubahan berlaku saat login berikutnya dan tidak mengubah autentikator pribadi (TOTP).
 
 Kode berlaku 5 menit, sekali pakai. Pengiriman ulang tersedia setelah 60 detik. Gunakan kode terbaru di browser yang meminta kode. Ketika aktif, pilihan **Ingat saya** dinonaktifkan dan akun tanpa email tidak bisa masuk. Akun yang sudah memakai autentikator tetap memerlukan langkah tersebut sebelum verifikasi email.
 

@@ -18,7 +18,7 @@ class EmailVerificationSettingController extends Controller
         Gate::authorize('update', Setting::class);
         $codes->send($request, $request->user(), EmailCodeService::ACTIVATION);
 
-        return redirect()->route('system.settings.edit')->with('success', 'Kode uji dikirim ke alamat email akun Anda.');
+        return $this->success('Kode uji dikirim ke alamat email akun Anda.');
     }
 
     public function enable(Request $request, EmailCodeService $codes, SettingService $settings): RedirectResponse
@@ -32,7 +32,7 @@ class EmailVerificationSettingController extends Controller
             DB::table('users')->whereNotNull('remember_token')->update(['remember_token' => null]);
         });
 
-        return redirect()->route('system.settings.edit')->with('success', 'Verifikasi email wajib mulai login berikutnya untuk semua akun.');
+        return $this->success('OTP email diaktifkan untuk semua akun mulai login berikutnya.');
     }
 
     public function disable(Request $request, SettingService $settings): RedirectResponse
@@ -44,6 +44,16 @@ class EmailVerificationSettingController extends Controller
         $settings->update([EmailCodeService::SETTING => false], [], $request->user());
         $request->session()->forget('email_code.activation');
 
-        return redirect()->route('system.settings.edit')->with('success', 'Verifikasi email saat masuk dinonaktifkan.');
+        return $this->success('OTP email dinonaktifkan untuk semua akun mulai login berikutnya.');
+    }
+
+    private function success(string $message): RedirectResponse
+    {
+        // Both the dedicated menu and the general settings page host this form.
+        $route = url()->previous() === route('system.settings.email.edit')
+            ? 'system.settings.email.edit'
+            : 'system.settings.edit';
+
+        return redirect()->route($route)->with('success', $message);
     }
 }

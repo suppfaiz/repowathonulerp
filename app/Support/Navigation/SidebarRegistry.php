@@ -313,8 +313,15 @@ class SidebarRegistry
                     [
                         'label' => 'Pengaturan Pondok',
                         'route' => 'system.settings.edit',
-                        'active' => 'system.settings.*',
+                        'active' => 'system.settings.edit',
                         'icon' => 'settings',
+                        'permission' => 'settings.view',
+                    ],
+                    [
+                        'label' => 'OTP Email Global',
+                        'route' => 'system.settings.email.edit',
+                        'active' => 'system.settings.email.*',
+                        'icon' => 'mail',
                         'permission' => 'settings.view',
                     ],
                     [

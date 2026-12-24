@@ -43,6 +43,7 @@ class MobileNavigation
         'system.users.index' => ['Pengguna', 'blue'],
         'system.roles.index' => ['Peran', 'violet'],
         'system.settings.edit' => ['Pengaturan', 'teal'],
+        'system.settings.email.edit' => ['OTP Email', 'blue'],
         'system.audit-logs.index' => ['Log audit', 'orange'],
         'system.backups.index' => ['Backup', 'green'],
     ];

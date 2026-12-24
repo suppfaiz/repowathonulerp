@@ -16,6 +16,7 @@ Route::middleware(['auth', 'verified.active', 'mfa.verified', 'force.password.ch
     Route::put('/system/settings', [SettingController::class, 'update'])->name('system.settings.update');
 
     Route::prefix('/system/settings/email-code')->name('system.settings.email.')->group(function (): void {
+        Route::get('/', [SettingController::class, 'editEmail'])->name('edit');
         Route::post('/send', [EmailVerificationSettingController::class, 'send'])->name('send');
         Route::post('/', [EmailVerificationSettingController::class, 'enable'])->name('enable');
         Route::delete('/', [EmailVerificationSettingController::class, 'disable'])->middleware('throttle:5,15')->name('disable');
