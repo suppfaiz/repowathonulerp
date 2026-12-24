@@ -75,12 +75,16 @@
 
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <x-ui.card title="Backup otomatis di cPanel" subtitle="Opsional jika hanya memakai backup manual">
-            <p class="text-xs text-[#64748B]">
-                Buka <strong>Cron Jobs</strong>, pilih <em>Once Per Minute</em>, lalu salin teks di bawah ke kolom <strong>Command</strong>. Sesuaikan lokasi PHP dengan penyedia hosting.
-            </p>
-            <div class="mt-2 overflow-x-auto rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 font-mono text-xs text-[#111827]">
-                {{ $cronCommand }}
-            </div>
+            @if ($cronCommand)
+                <p class="text-xs text-[#64748B]">
+                    Buka <strong>Cron Jobs</strong>, pilih <em>Once Per Minute</em>, lalu salin teks di bawah ke kolom <strong>Command</strong>. Sesuaikan lokasi PHP dengan penyedia hosting.
+                </p>
+                <div class="mt-2 overflow-x-auto rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 font-mono text-xs text-[#111827]">
+                    {{ $cronCommand }}
+                </div>
+            @else
+                <p class="text-xs text-[#64748B]">Lokasi aplikasi memerlukan pengaturan khusus. Minta penyedia hosting mengatur jadwal Laravel di Cron Jobs. Backup manual tetap dapat digunakan.</p>
+            @endif
         </x-ui.card>
 
         <x-ui.card title="Panduan Pemulihan (Restore)" subtitle="Prosedur darurat cPanel">

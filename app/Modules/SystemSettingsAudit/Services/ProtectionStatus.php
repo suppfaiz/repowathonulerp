@@ -36,6 +36,21 @@ final class ProtectionStatus
 
     public function checks(ClamScanner $scanner): array
     {
+        // Optional diagnostics must not prevent access to backup history or recovery.
+        return [
+            'Antivirus ClamAV dapat dihubungi' => rescue(fn () => $scanner->available(), false),
+            'PHP mendukung ZIP AES-256' => rescue(fn () => EncryptedArchive::supported(), false),
+            'Mode produksi tanpa debug' => app()->isProduction() && ! config('app.debug'),
+            'HTTPS dan cookie sesi Secure, HttpOnly serta SameSite' => request()->isSecure()
+                && config('session.secure') && config('session.http_only') && in_array(config('session.same_site'), ['lax', 'strict'], true),
+            ...rescue(fn () => $this->filesystemChecks(), ['Lokasi dan izin berkas belum dapat diperiksa' => false]),
+            'Tidak ada backup lama tanpa penanda AES-256' => ! BackupLog::query()->where('status', 'completed')
+                ->where('file_path', 'not like', '%-aes256.zip')->exists(),
+        ];
+    }
+
+    private function filesystemChecks(): array
+    {
         $root = request()->server('DOCUMENT_ROOT');
         $root = $root ? realpath($root) : false;
         $env = base_path('.env');
@@ -48,21 +63,14 @@ final class ProtectionStatus
             }
         }
 
-        $privateMode = is_dir($private) ? fileperms($private) : false;
-        $envMode = is_file($env) ? fileperms($env) : false;
+        $privateMode = function_exists('fileperms') && is_dir($private) ? fileperms($private) : false;
+        $envMode = function_exists('fileperms') && is_file($env) ? fileperms($env) : false;
 
         return [
-            'Antivirus ClamAV dapat dihubungi' => $scanner->available(),
-            'PHP mendukung ZIP AES-256' => EncryptedArchive::supported(),
-            'Mode produksi tanpa debug' => app()->isProduction() && ! config('app.debug'),
-            'HTTPS dan cookie sesi Secure, HttpOnly serta SameSite' => request()->isSecure()
-                && config('session.secure') && config('session.http_only') && in_array(config('session.same_site'), ['lax', 'strict'], true),
             'Konfigurasi .env hanya dapat dibaca pemilik' => $envMode !== false && is_readable($env) && ($envMode & 0077) === 0,
             'Konfigurasi, dependensi dan data di luar folder web' => $separate,
             'Folder web tanpa tautan storage' => $root && ! is_link($root.'/storage') && ! is_dir($root.'/storage'),
             'Penyimpanan privat dapat ditulis dan tidak terbuka untuk semua pengguna' => $privateMode !== false && is_writable($private) && ($privateMode & 0007) === 0,
-            'Tidak ada backup lama tanpa penanda AES-256' => ! BackupLog::query()->where('status', 'completed')
-                ->where('file_path', 'not like', '%-aes256.zip')->exists(),
         ];
     }
 }

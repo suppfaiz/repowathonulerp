@@ -54,8 +54,19 @@ class BackupController extends Controller
             'backupEnabled' => (bool) $this->settings->get('backup.enabled', true),
             'retentionDays' => (int) $this->settings->get('backup.retention_days', 14),
             'scheduleTime' => (string) $this->settings->get('backup.schedule_time', '02:00'),
-            'cronCommand' => '/usr/local/bin/php '.escapeshellarg(base_path('artisan')).' schedule:run >> /dev/null 2>&1',
+            'cronCommand' => $this->cronCommand(),
         ]);
+    }
+
+    private function cronCommand(): ?string
+    {
+        // This is a copyable cPanel example only. Shared hosts can disable shell functions.
+        $artisan = base_path('artisan');
+        if (! preg_match('~\A/[A-Za-z0-9_./ -]+\z~', $artisan)) {
+            return null;
+        }
+
+        return "/usr/local/bin/php '{$artisan}' schedule:run >> /dev/null 2>&1";
     }
 
     public function run(Request $request): RedirectResponse
