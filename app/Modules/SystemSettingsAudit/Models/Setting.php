@@ -11,6 +11,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Setting extends Model
 {
+    public const DEFAULT_SHORT_NAME = 'Wathonnul Quran';
+
+    public const DEFAULT_NAME = 'Pondok Pesantren '.self::DEFAULT_SHORT_NAME;
+
     protected $table = 'settings';
 
     /**

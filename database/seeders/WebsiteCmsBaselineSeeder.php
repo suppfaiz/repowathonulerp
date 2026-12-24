@@ -22,7 +22,7 @@ class WebsiteCmsBaselineSeeder extends Seeder
                 'title' => 'Profil Pondok Pesantren',
                 'subtitle' => 'Membina Generasi Berilmu, Berakhlak Karimah, dan Mandiri',
                 'summary' => 'Lembaga pendidikan Islam terpadu yang memadukan kurikulum formal, diniyah salafiyah, dan program tahfidz Al-Qur\'an.',
-                'content' => '<p>Pondok Pesantren Wathonul berdiri sebagai pusat tafaqquh fid-din dan pembinaan karakter santri yang mengintegrasikan penguasaan kitab kuning, sains modern, bahasa Arab/Inggris, serta kemandirian hidup.</p>',
+                'content' => CmsPage::defaultProfile(),
                 'meta_title' => 'Profil Pondok Pesantren',
                 'meta_description' => 'Mengenal profil lengkap Pondok Pesantren, sistem pendidikan terpadu, dan pembinaan karakter santri.',
                 'sort_order' => 10,

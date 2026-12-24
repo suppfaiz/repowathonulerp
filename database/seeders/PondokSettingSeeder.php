@@ -13,8 +13,8 @@ class PondokSettingSeeder extends Seeder
     public function run(): void
     {
         $defaults = [
-            ['group' => 'pondok', 'key' => 'pondok.name', 'value' => 'Pondok Pesantren Wathonul Islam', 'value_type' => 'string'],
-            ['group' => 'pondok', 'key' => 'pondok.short_name', 'value' => 'PP Wathonul', 'value_type' => 'string'],
+            ['group' => 'pondok', 'key' => 'pondok.name', 'value' => Setting::DEFAULT_NAME, 'value_type' => 'string'],
+            ['group' => 'pondok', 'key' => 'pondok.short_name', 'value' => Setting::DEFAULT_SHORT_NAME, 'value_type' => 'string'],
             ['group' => 'pondok', 'key' => 'pondok.address', 'value' => 'Jl. Pesantren No. 1, Indonesia', 'value_type' => 'string'],
             ['group' => 'pondok', 'key' => 'pondok.phone', 'value' => '+62 811-0000-0000', 'value_type' => 'string'],
             ['group' => 'pondok', 'key' => 'pondok.email', 'value' => 'info@pesantren.test', 'value_type' => 'string'],

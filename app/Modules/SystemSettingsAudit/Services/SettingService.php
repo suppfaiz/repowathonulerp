@@ -31,7 +31,7 @@ class SettingService
     public function all(): array
     {
         try {
-            return Cache::memo()->remember(self::CACHE_KEY, now()->addMinutes(60), function (): array {
+            $settings = Cache::memo()->remember(self::CACHE_KEY, now()->addMinutes(60), function (): array {
                 return Setting::query()
                     ->get(['key', 'value', 'value_type'])
                     ->mapWithKeys(fn (Setting $setting): array => [
@@ -39,6 +39,16 @@ class SettingService
                     ])
                     ->all();
             });
+
+            // Git-only cPanel updates keep the original database and its cached seed values.
+            if (($settings['pondok.name'] ?? null) === 'Pondok Pesantren Wathonul Islam') {
+                $settings['pondok.name'] = Setting::DEFAULT_NAME;
+            }
+            if (($settings['pondok.short_name'] ?? null) === 'PP Wathonul') {
+                $settings['pondok.short_name'] = Setting::DEFAULT_SHORT_NAME;
+            }
+
+            return $settings;
         } catch (Throwable) {
             return [];
         }

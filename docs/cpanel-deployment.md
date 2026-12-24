@@ -1,4 +1,4 @@
-# Instalasi ERP Wathonul di cPanel tanpa Terminal
+# Instalasi ERP Wathonnul Quran di cPanel tanpa Terminal
 
 Paket ini untuk instalasi baru dengan database MySQL kosong. Tidak perlu SSH, Terminal, Composer, Node.js, migrasi manual, atau menjalankan perintah instalasi di hosting.
 

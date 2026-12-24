@@ -65,7 +65,7 @@ def make_schema(root, server):
         if dump.count("'" + value + "'") != 1:
             raise RuntimeError('Data admin awal tidak unik.')
         dump = dump.replace("'" + value + "'", marker)
-    return ("-- ERP Wathonul - hanya untuk database kosong\nSET NAMES utf8mb4;\n"
+    return ("-- ERP Wathonnul Quran - hanya untuk database kosong\nSET NAMES utf8mb4;\n"
             "SET time_zone='+07:00';\nSET FOREIGN_KEY_CHECKS=0;\n" + dump +
             "\nSET FOREIGN_KEY_CHECKS=1;\n")
 

@@ -3,6 +3,9 @@
 namespace Tests\Feature\WebsiteCms;
 
 use App\Modules\CoreSystem\Models\User;
+use App\Modules\SystemSettingsAudit\Models\Setting;
+use App\Modules\SystemSettingsAudit\Services\SettingService;
+use App\Modules\WebsiteCms\Models\CmsPage;
 use App\Modules\WebsiteCms\Models\CmsPost;
 use Database\Seeders\AcademicBaselineSeeder;
 use Database\Seeders\AcademicPermissionSeeder;
@@ -39,6 +42,7 @@ class PublicWebsiteAndSeoTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
+            ->assertSee('Pondok Pesantren Wathonnul Quran')
             ->assertSee('PPDB Online')
             ->assertSee('<meta name="description"', false)
             ->assertSee('<link rel="canonical"', false)
@@ -56,6 +60,28 @@ class PublicWebsiteAndSeoTest extends TestCase
             ->assertOk()
             ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
             ->assertSee('semarak-kajian-kitab-dan-wisuda-tahfidz-pondok');
+    }
+
+    public function test_existing_installations_display_the_corrected_name_without_writing_on_page_load(): void
+    {
+        Setting::where('key', 'pondok.name')->update(['value' => 'Pondok Pesantren Wathonul Islam']);
+        Setting::where('key', 'pondok.short_name')->update(['value' => 'PP Wathonul']);
+        CmsPage::where('section_key', 'profil')->update(['content' => CmsPage::defaultProfile('Pondok Pesantren Wathonul')]);
+
+        $this->get('/login')->assertOk()->assertSee('Pondok Pesantren Wathonnul Quran')->assertDontSee('Wathonul Islam');
+        $this->get('/profil')->assertOk()->assertSee('Pondok Pesantren Wathonnul Quran berdiri')->assertDontSee('Wathonul Islam');
+        $this->assertSame('Wathonnul Quran', app(SettingService::class)->get('pondok.short_name'));
+        $this->assertDatabaseHas('settings', ['key' => 'pondok.name', 'value' => 'Pondok Pesantren Wathonul Islam']);
+    }
+
+    public function test_custom_identity_and_profile_are_preserved(): void
+    {
+        Setting::where('key', 'pondok.name')->update(['value' => 'Pondok Pesantren Al Hikmah']);
+        Setting::where('key', 'pondok.short_name')->update(['value' => 'PP Al Hikmah']);
+        CmsPage::where('section_key', 'profil')->update(['content' => '<p>Sejarah Al Hikmah.</p>']);
+
+        $this->get('/profil')->assertOk()->assertSee('Pondok Pesantren Al Hikmah')->assertSee('Sejarah Al Hikmah.')->assertDontSee('Wathonnul Quran');
+        $this->assertSame('PP Al Hikmah', app(SettingService::class)->get('pondok.short_name'));
     }
 
     public function test_public_navigation_stays_separate_from_erp_for_visitors_and_signed_in_users(): void
