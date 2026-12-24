@@ -42,6 +42,7 @@ class PersonDocumentController extends Controller
     {
         Gate::authorize('view', $document);
 
+        abort_unless(str_starts_with($document->file_path, 'documents/'), 404);
         $this->documentService->recordDownload($document, $request->user());
 
         return $this->privateStorageService->streamPrivateFile(

@@ -56,7 +56,7 @@ class BrandingAssetController extends Controller
         };
 
         $path = $this->settingService->get($key);
-        if (! is_string($path) || $path === '') {
+        if (! is_string($path) || ! str_starts_with($path, 'branding/')) {
             abort(404);
         }
 

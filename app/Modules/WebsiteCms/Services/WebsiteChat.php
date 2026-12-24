@@ -3,18 +3,46 @@
 namespace App\Modules\WebsiteCms\Services;
 
 use Illuminate\Support\Carbon;
+
+use function Illuminate\Support\defer;
+
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class WebsiteChat
 {
+    public function pruneClosed(): int
+    {
+        if (! ChatSchema::ready()) {
+            return 0;
+        }
+
+        $expired = DB::table('website_chats')->whereNotNull('closed_at')
+            ->where('closed_at', '<=', now()->subDays(30));
+        $ids = (clone $expired)->orderBy('closed_at')->limit(500)->pluck('id');
+
+        // The foreign key deletes only messages belonging to these conversations.
+        return $ids->isEmpty() ? 0 : $expired->whereIn('id', $ids)->delete();
+    }
+
+    public static function scheduleCleanup(): void
+    {
+        // cPanel without cron. Keep cleanup work out of the page response.
+        defer(static function (): void {
+            if (Cache::add('website-chat-prune', true, now()->addHour())) {
+                app(self::class)->pruneClosed();
+            }
+        })->name('website-chat-prune');
+    }
+
     public function send(?string $id, string $body, ?int $adminId = null, ?string $name = null, bool $restart = false): string
     {
         return DB::transaction(function () use ($id, $body, $adminId, $name, $restart): string {
             if ($id !== null) {
                 $chat = DB::table('website_chats')->where('id', $id)->lockForUpdate()->first();
-                abort_if(! $chat, 404);
-                if ($chat->closed_at && $restart && $adminId === null) {
+                abort_if(! $chat && $adminId !== null, 404);
+                if (! $chat || ($chat->closed_at && $restart && $adminId === null)) {
                     $id = null;
                 } else {
                     abort_if($chat->closed_at !== null || $restart, 409, 'Status percakapan sudah berubah.');

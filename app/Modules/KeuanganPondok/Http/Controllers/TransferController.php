@@ -87,6 +87,7 @@ class TransferController extends Controller
     public function proof(TransferSubmission $transfer, PrivateStorageService $storage, AuditLogService $audit): StreamedResponse
     {
         $this->authorizeReviewer();
+        abort_unless(str_starts_with($transfer->proof_path, 'finance/transfers/'), 404);
         $audit->record('finance.proof_downloaded', 'finance', 'Mengunduh bukti transfer.', auditableType: TransferSubmission::class, auditableId: $transfer->public_id);
 
         return $storage->streamPrivateFile(

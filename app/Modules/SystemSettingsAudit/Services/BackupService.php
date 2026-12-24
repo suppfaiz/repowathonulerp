@@ -22,6 +22,7 @@ class BackupService
     public function __construct(
         private readonly AuditLogService $auditLogService,
         private readonly SettingService $settingService,
+        private readonly EncryptedArchive $archives,
     ) {
     }
 
@@ -41,29 +42,26 @@ class BackupService
         $tempSqlPath = null;
 
         try {
+            if (! EncryptedArchive::supported()) {
+                throw new RuntimeException('PHP hosting belum mendukung ZIP AES-256.');
+            }
             Storage::disk('local')->makeDirectory('backups');
 
-            $archiveName = sprintf('backups/backup-%s-%s.zip', now()->format('Ymd-His'), strtolower((string) Str::ulid()));
+            $archiveName = sprintf('backups/backup-%s-%s-aes256.zip', now()->format('Ymd-His'), strtolower((string) Str::ulid()));
             $archiveFullPath = Storage::disk('local')->path($archiveName);
 
             $tempSqlPath = tempnam(dirname($archiveFullPath), 'erp-db-');
-            if ($tempSqlPath === false) {
+            if ($tempSqlPath === false || realpath(dirname($tempSqlPath)) !== realpath(dirname($archiveFullPath))) {
                 throw new RuntimeException('Gagal membuat berkas sementara backup.');
             }
             $this->exportDatabaseToSqlFile($tempSqlPath);
 
-            $zip = new ZipArchive();
-            if ($zip->open($archiveFullPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
-                throw new RuntimeException('Gagal membuat arsip ZIP backup.');
-            }
-
-            if (! $zip->addFile($tempSqlPath, 'database.sql')) {
-                throw new RuntimeException('Gagal mengarsipkan database.');
-            }
-            $this->addPrivateFilesToZip($zip);
-            if (! $zip->close() || ! chmod($archiveFullPath, 0600)) {
-                throw new RuntimeException('Gagal menyelesaikan arsip privat.');
-            }
+            $this->archives->write($archiveFullPath, function (ZipArchive $zip) use ($tempSqlPath): void {
+                if (! $zip->addFile($tempSqlPath, 'database.sql')) {
+                    throw new RuntimeException('Gagal mengarsipkan database.');
+                }
+                $this->addPrivateFilesToZip($zip);
+            });
 
             $size = is_file($archiveFullPath) ? (int) filesize($archiveFullPath) : 0;
 
@@ -75,7 +73,7 @@ class BackupService
                 'file_path' => $archiveName,
                 'file_size_bytes' => $size,
                 'status' => 'completed',
-                'message' => 'Backup database dan berkas privat selesai.',
+                'message' => 'Backup ZIP AES-256 selesai.',
                 'expires_at' => now()->addDays($retentionDays),
             ]);
 
@@ -93,7 +91,7 @@ class BackupService
         } catch (Throwable $e) {
             $backupLog->update([
                 'status' => 'failed',
-                'message' => Str::limit($e->getMessage(), 1000, ''),
+                'message' => EncryptedArchive::supported() ? 'Backup gagal. Periksa kapasitas, izin penyimpanan, dan log server.' : 'PHP hosting belum mendukung ZIP AES-256.',
             ]);
 
             $this->auditLogService->record(
@@ -103,7 +101,7 @@ class BackupService
                 actor: $actor,
                 auditableType: BackupLog::class,
                 auditableId: (string) $backupLog->id,
-                newValues: ['error' => Str::limit($e->getMessage(), 300, '')],
+                newValues: ['exception' => $e::class],
             );
         } finally {
             if (is_string($tempSqlPath) && is_file($tempSqlPath)) {
@@ -125,7 +123,9 @@ class BackupService
         $count = 0;
         foreach ($expired as $log) {
             if ($log->file_path !== null && Storage::disk('local')->exists($log->file_path)) {
-                Storage::disk('local')->delete($log->file_path);
+                if (! str_starts_with($log->file_path, 'backups/') || ! Storage::disk('local')->delete($log->file_path)) {
+                    continue;
+                }
             }
 
             $log->update(['status' => 'pruned']);
@@ -252,7 +252,7 @@ class BackupService
             $fullPath = $fileInfo->getPathname();
             $relative = ltrim(str_replace('\\', '/', substr($fullPath, strlen($privateRoot))), '/');
 
-            if (str_starts_with($relative, 'backups/') || basename($relative) === '.gitkeep') {
+            if (str_starts_with($relative, 'backups/') || str_starts_with(basename($relative), '.')) {
                 continue;
             }
 

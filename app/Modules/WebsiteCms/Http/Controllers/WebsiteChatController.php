@@ -22,6 +22,8 @@ class WebsiteChatController extends Controller
 
     public function index(): View
     {
+        WebsiteChat::scheduleCleanup();
+
         return view('modules.website-cms.chat.inbox', ['ready' => ChatSchema::ready()]);
     }
 
@@ -41,7 +43,14 @@ class WebsiteChatController extends Controller
     public function visitor(Request $request): JsonResponse
     {
         // A visitor never chooses the conversation ID, even when signed into the ERP.
-        return $this->json(['thread' => $this->thread($request, $request->session()->get(self::SESSION_KEY))]);
+        try {
+            $thread = $this->thread($request, $request->session()->get(self::SESSION_KEY));
+        } catch (\Symfony\Component\HttpKernel\Exception\NotFoundHttpException) {
+            $request->session()->forget(self::SESSION_KEY);
+            $thread = null;
+        }
+
+        return $this->json(['thread' => $thread]);
     }
 
     public function send(Request $request): JsonResponse

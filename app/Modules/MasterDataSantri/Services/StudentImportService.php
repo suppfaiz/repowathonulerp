@@ -7,6 +7,7 @@ use App\Modules\MasterDataSantri\Models\EducationUnit;
 use App\Modules\MasterDataSantri\Models\Guardian;
 use App\Modules\MasterDataSantri\Models\Student;
 use App\Modules\SystemSettingsAudit\Services\AuditLogService;
+use App\Modules\SystemSettingsAudit\Services\UploadProtection;
 use App\Support\Spreadsheets\SpreadsheetSanitizer;
 use DateTimeImmutable;
 use DateTimeInterface;
@@ -56,6 +57,7 @@ class StudentImportService
 
     public function __construct(
         private readonly AuditLogService $auditLogService,
+        private readonly UploadProtection $protection,
         private readonly SpreadsheetSanitizer $sanitizer,
     ) {
     }
@@ -110,6 +112,11 @@ class StudentImportService
      */
     public function import(UploadedFile $file, User $actor): array
     {
+        try {
+            $this->protection->inspect($file->get(), 'import/santri');
+        } catch (\InvalidArgumentException $e) {
+            return ['ok' => false, 'created_students' => 0, 'linked_guardians' => 0, 'errors' => [$e->getMessage()]];
+        }
         $parsed = $this->parseSpreadsheet($file);
 
         if ($parsed['errors'] !== []) {

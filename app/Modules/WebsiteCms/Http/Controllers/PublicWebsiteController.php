@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Modules\WebsiteCms\Models\CmsPost;
 use App\Modules\WebsiteCms\Services\ChatSchema;
 use App\Modules\WebsiteCms\Services\PublicWebsiteService;
+use App\Modules\WebsiteCms\Services\WebsiteChat;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
@@ -22,6 +23,8 @@ class PublicWebsiteController extends Controller
 
     public function home(): View
     {
+        WebsiteChat::scheduleCleanup();
+
         return view('modules.website-cms.public.home', [
             ...$this->publicWebsiteService->homeData(),
             'chatReady' => ChatSchema::ready(),

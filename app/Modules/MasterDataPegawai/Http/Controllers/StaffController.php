@@ -132,6 +132,8 @@ class StaffController extends Controller
             abort(404);
         }
 
+        abort_unless(str_starts_with($staffMember->photo_path, 'staff/photos/'), 404);
+
         return $this->privateStorageService->streamPrivateFile($staffMember->photo_path);
     }
 

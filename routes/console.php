@@ -25,3 +25,6 @@ if ($backupEnabled) {
         ->dailyAt($scheduleTime)
         ->withoutOverlapping();
 }
+
+Schedule::call(fn () => app(\App\Modules\WebsiteCms\Services\WebsiteChat::class)->pruneClosed())
+    ->name('website-chat-prune')->hourly()->withoutOverlapping(10);

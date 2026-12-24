@@ -13,6 +13,23 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
  */
 class PrivateStorageService
 {
+    public function __construct(
+        private readonly DocumentVault $vault,
+        private readonly UploadProtection $protection,
+    ) {
+    }
+
+    private function readable(string $path): bool
+    {
+        if (! preg_match('~^[a-zA-Z0-9_/-]+[.][a-zA-Z0-9]+$~D', $path) || str_starts_with($path, '/')) {
+            return false;
+        }
+        $disk = Storage::disk('local');
+        $file = $disk->path($path);
+
+        return is_file($file) && realpath($file) === realpath($disk->path('')).DIRECTORY_SEPARATOR.$path;
+    }
+
     /**
      * @var array<string, list<string>>
      */
@@ -63,20 +80,23 @@ class PrivateStorageService
 
     public function readPrivateContents(string $relativePath): ?string
     {
-        if ($relativePath === '' || ! Storage::disk('local')->exists($relativePath)) {
-            return null;
-        }
-
-        return Storage::disk('local')->get($relativePath);
-    }
-
-    public function readPrivateAsDataUri(?string $relativePath): ?string
-    {
-        if ($relativePath === null || $relativePath === '' || ! Storage::disk('local')->exists($relativePath)) {
+        if (! $this->readable($relativePath)) {
             return null;
         }
 
         $contents = Storage::disk('local')->get($relativePath);
+
+        return is_string($contents) && $this->vault->protects($relativePath)
+            ? $this->vault->open($relativePath, $contents) : $contents;
+    }
+
+    public function readPrivateAsDataUri(?string $relativePath): ?string
+    {
+        if ($relativePath === null || ! Str::startsWith($relativePath, ['branding/', 'students/photos/', 'staff/photos/'])) {
+            return null;
+        }
+
+        $contents = $this->readPrivateContents($relativePath);
         if (! is_string($contents) || $contents === '') {
             return null;
         }
@@ -96,7 +116,7 @@ class PrivateStorageService
 
     public function streamPrivateFile(string $relativePath, ?string $downloadName = null, array $headers = []): StreamedResponse
     {
-        if (! Storage::disk('local')->exists($relativePath)) {
+        if (! $this->readable($relativePath)) {
             abort(404);
         }
 
@@ -104,7 +124,27 @@ class PrivateStorageService
             'X-Content-Type-Options' => 'nosniff',
         ], $headers);
 
+        if ($this->vault->protects($relativePath)) {
+            try {
+                $contents = $this->readPrivateContents($relativePath);
+            } catch (\Illuminate\Contracts\Encryption\DecryptException) {
+                abort(503, 'Tidak dapat membuka berkas privat. Hubungi administrator.');
+            }
+            abort_if($contents === null, 404);
+            $safeHeaders['Cache-Control'] = 'private, no-store';
+            $safeHeaders['Content-Type'] = (new \finfo(FILEINFO_MIME_TYPE))->buffer($contents) ?: 'application/octet-stream';
+            $safeHeaders['Content-Security-Policy'] = "default-src 'none'; sandbox";
+            $send = static function () use ($contents): void {
+                echo $contents;
+            };
+
+            return $downloadName === null
+                ? response()->stream($send, 200, $safeHeaders)
+                : response()->streamDownload($send, $downloadName, $safeHeaders);
+        }
+
         if ($downloadName !== null) {
+            $safeHeaders['Cache-Control'] = 'private, no-store';
             $safeHeaders = array_merge([
                 'Content-Security-Policy' => "default-src 'none'; sandbox",
             ], $safeHeaders);
@@ -154,18 +194,25 @@ class PrivateStorageService
 
         if (in_array($detectedMime, ['image/png', 'image/jpeg', 'image/webp'], true)) {
             $imageInfo = @getimagesize($realPath);
-            if ($imageInfo === false) {
-                throw new InvalidArgumentException('Berkas gambar rusak atau bukan gambar yang valid.');
+            if ($imageInfo === false || $imageInfo[0] * $imageInfo[1] > 25000000) {
+                throw new InvalidArgumentException('Gambar tidak valid atau melebihi 25 megapiksel.');
             }
         } elseif ($detectedMime === 'application/pdf' && ! str_starts_with(ltrim($contents), '%PDF-')) {
             throw new InvalidArgumentException('Header berkas PDF tidak valid.');
         }
 
+        $private = $this->vault->protects($directory.'/');
+        if (! preg_match('~^[a-zA-Z0-9_-]+$~D', $prefix)
+            || (! $private && ! in_array($directory, ['cms/media', 'branding'], true))) {
+            throw new InvalidArgumentException('Direktori unggahan tidak valid.');
+        }
+        $this->protection->inspect($contents, $directory);
         $extension = $allowedMimes[$detectedMime][0];
-        $filename = sprintf('%s-%s.%s', $prefix, strtolower((string) Str::ulid()), $extension);
+        $filename = sprintf('%s-%s.%s', $prefix, strtolower((string) Str::ulid()).($private ? '-sealed' : ''), $extension);
         $relativePath = $directory.'/'.$filename;
 
-        if (! Storage::disk('local')->put($relativePath, $contents)) {
+        $stored = $private ? $this->vault->seal($relativePath, $contents) : $contents;
+        if (! Storage::disk('local')->put($relativePath, $stored, 'private')) {
             throw new InvalidArgumentException('Berkas gagal disimpan. Periksa ruang penyimpanan dan izin direktori.');
         }
 
