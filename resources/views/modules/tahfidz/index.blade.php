@@ -53,7 +53,7 @@
                             @endforeach
                         </select>
                         <input type="text" name="notes" placeholder="Catatan tajwid / kelancaran..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
-                        <button type="submit" class="w-full rounded-xl bg-[#142B4B] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1e3d69]">
+                        <button type="submit" class="w-full rounded-xl bg-pondok-900 px-4 py-2 text-sm font-semibold text-white hover:bg-[#064735]">
                             Simpan Setoran Tahfidz
                         </button>
                     </form>
@@ -132,7 +132,7 @@
                                 <td class="px-4 py-2.5 text-slate-600">{{ $record->record_date?->format('d M Y') }}</td>
                                 <td class="px-4 py-2.5 font-medium text-slate-900">{{ $record->student?->full_name }}</td>
                                 <td class="px-4 py-2.5">
-                                    <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $record->record_type === 'ziyadah' ? 'bg-blue-50 text-blue-700' : 'bg-amber-50 text-amber-800' }}">
+                                    <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $record->record_type === 'ziyadah' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800' }}">
                                         {{ ucfirst($record->record_type) }}
                                     </span>
                                 </td>

@@ -41,7 +41,7 @@
                                 <option value="{{ $staff->id }}">{{ $staff->full_name }}</option>
                             @endforeach
                         </select>
-                        <button type="submit" class="w-full rounded-xl bg-[#142B4B] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1e3d69]">
+                        <button type="submit" class="w-full rounded-xl bg-pondok-900 px-4 py-2 text-sm font-semibold text-white hover:bg-[#064735]">
                             Simpan Gedung
                         </button>
                     </form>
@@ -137,7 +137,7 @@
                                         <option value="{{ $staff->id }}" @selected($building->supervisor_staff_id === $staff->id)>{{ $staff->full_name }}</option>
                                     @endforeach
                                 </select>
-                                <button type="submit" class="rounded-lg bg-[#142B4B] px-3 py-1.5 text-xs font-semibold text-white">Simpan Gedung</button>
+                                <button type="submit" class="rounded-lg bg-pondok-900 px-3 py-1.5 text-xs font-semibold text-white">Simpan Gedung</button>
                             </form>
                         @endcan
                     </div>
@@ -154,7 +154,7 @@
                     <div x-data="{ editing: false }" class="rounded-xl border border-slate-200 p-4">
                         <div class="flex items-center justify-between">
                             <span class="text-sm font-bold text-slate-900">{{ $room->name }}</span>
-                            <span class="rounded-full px-2 py-0.5 text-[11px] font-semibold {{ $room->building?->gender_policy === 'putra' ? 'bg-blue-50 text-blue-700' : 'bg-pink-50 text-pink-700' }}">
+                            <span class="rounded-full px-2 py-0.5 text-[11px] font-semibold {{ $room->building?->gender_policy === 'putra' ? 'bg-emerald-50 text-emerald-700' : 'bg-pink-50 text-pink-700' }}">
                                 {{ ucfirst($room->building?->gender_policy ?? '-') }}
                             </span>
                         </div>
@@ -166,7 +166,7 @@
                                     {{ $room->active_placements_count >= $room->capacity ? 'Penuh' : 'Tersedia' }}
                                 </span>
                                 @can('update', $room)
-                                    <button type="button" @click="editing = !editing" class="text-[#142B4B] hover:underline">Ubah</button>
+                                    <button type="button" @click="editing = !editing" class="text-pondok-900 hover:underline">Ubah</button>
                                 @endcan
                             </div>
                         </div>
@@ -186,7 +186,7 @@
                                         <option value="{{ $staff->id }}" @selected($room->musyrif_staff_id === $staff->id)>{{ $staff->full_name }}</option>
                                     @endforeach
                                 </select>
-                                <button type="submit" class="w-full rounded-lg bg-[#142B4B] px-3 py-1.5 text-xs font-semibold text-white">Simpan Kamar</button>
+                                <button type="submit" class="w-full rounded-lg bg-pondok-900 px-3 py-1.5 text-xs font-semibold text-white">Simpan Kamar</button>
                             </form>
                         @endcan
                     </div>

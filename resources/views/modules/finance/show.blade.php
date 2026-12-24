@@ -2,7 +2,7 @@
     <div class="space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-                <a href="{{ route('finance.index') }}" class="text-xs font-semibold text-[#142B4B] hover:underline">&larr; Kembali ke Keuangan Pondok</a>
+                <a href="{{ route('finance.index') }}" class="text-xs font-semibold text-pondok-900 hover:underline">&larr; Kembali ke Keuangan Pondok</a>
                 <h1 class="mt-1 text-xl font-bold text-slate-900">Tagihan {{ $invoice->invoice_number }}</h1>
                 <p class="text-sm text-slate-600">{{ $invoice->student?->full_name }} (NIS {{ $invoice->student?->nis }}) &middot; {{ $invoice->feeType?->name }}</p>
             </div>
@@ -103,7 +103,7 @@
                                         class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
                                 </div>
                                 <div class="md:col-span-2">
-                                    <button type="submit" class="rounded-xl bg-[#142B4B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1e3e6e]">
+                                    <button type="submit" class="rounded-xl bg-pondok-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#064735]">
                                         Simpan Pembayaran & Terbitkan Kuitansi
                                     </button>
                                 </div>

@@ -24,16 +24,16 @@
                     @csrf
                     <div>
                         <label for="unit-code" class="mb-1 block text-xs font-medium text-[#111827]">Kode Unit <span class="text-[#DC2626]">*</span></label>
-                        <input id="unit-code" name="code" type="text" required maxlength="20" value="{{ old('code') }}" placeholder="Contoh: MTs, MA, MADIN" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                        <input id="unit-code" name="code" type="text" required maxlength="20" value="{{ old('code') }}" placeholder="Contoh: MTs, MA, MADIN" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
                     </div>
                     <div>
                         <label for="unit-name" class="mb-1 block text-xs font-medium text-[#111827]">Nama Unit <span class="text-[#DC2626]">*</span></label>
-                        <input id="unit-name" name="name" type="text" required maxlength="120" value="{{ old('name') }}" placeholder="Madrasah Tsanawiyah" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                        <input id="unit-name" name="name" type="text" required maxlength="120" value="{{ old('name') }}" placeholder="Madrasah Tsanawiyah" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label for="unit-category" class="mb-1 block text-xs font-medium text-[#111827]">Kategori</label>
-                            <select id="unit-category" name="category" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none">
+                            <select id="unit-category" name="category" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none">
                                 <option value="formal" @selected(old('category') === 'formal')>Formal</option>
                                 <option value="diniyah" @selected(old('category') === 'diniyah')>Diniyah</option>
                                 <option value="tahfidz" @selected(old('category') === 'tahfidz')>Tahfidz</option>
@@ -41,15 +41,15 @@
                         </div>
                         <div>
                             <label for="unit-order" class="mb-1 block text-xs font-medium text-[#111827]">Urutan</label>
-                            <input id="unit-order" name="level_order" type="number" min="1" max="9999" value="{{ old('level_order', 100) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                            <input id="unit-order" name="level_order" type="number" min="1" max="9999" value="{{ old('level_order', 100) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
                         </div>
                     </div>
                     <div>
                         <label for="unit-desc" class="mb-1 block text-xs font-medium text-[#111827]">Keterangan</label>
-                        <input id="unit-desc" name="description" type="text" maxlength="255" value="{{ old('description') }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                        <input id="unit-desc" name="description" type="text" maxlength="255" value="{{ old('description') }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
                     </div>
                     <label class="inline-flex items-center gap-2 text-xs text-[#111827]">
-                        <input type="checkbox" name="is_active" value="1" checked class="rounded border-[#E2E8F0] text-[#142B4B]" />
+                        <input type="checkbox" name="is_active" value="1" checked class="rounded border-[#E2E8F0] text-pondok-900" />
                         Unit aktif untuk pendaftaran & penempatan baru
                     </label>
                     <x-ui.button type="submit" variant="primary" class="w-full justify-center">
@@ -71,7 +71,7 @@
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <div>
                                         <div class="flex items-center gap-2">
-                                            <span class="rounded bg-[#E6ECF4] px-2 py-0.5 font-mono text-xs font-semibold text-[#142B4B]">{{ $unit->code }}</span>
+                                            <span class="rounded bg-pondok-100 px-2 py-0.5 font-mono text-xs font-semibold text-pondok-900">{{ $unit->code }}</span>
                                             <span class="font-semibold text-sm text-[#111827]">{{ $unit->name }}</span>
                                             <x-ui.badge variant="neutral">{{ ucfirst($unit->category) }}</x-ui.badge>
                                             <x-ui.badge :variant="$unit->is_active ? 'success' : 'warning'">
@@ -122,7 +122,7 @@
                                         </div>
                                         <div class="flex items-end justify-between gap-2">
                                             <label class="inline-flex items-center gap-1.5 text-xs text-[#111827]">
-                                                <input type="checkbox" name="is_active" value="1" @checked($unit->is_active) class="rounded border-[#E2E8F0] text-[#142B4B]" />
+                                                <input type="checkbox" name="is_active" value="1" @checked($unit->is_active) class="rounded border-[#E2E8F0] text-pondok-900" />
                                                 Aktif
                                             </label>
                                             <x-ui.button type="submit" variant="primary" size="sm">Simpan</x-ui.button>

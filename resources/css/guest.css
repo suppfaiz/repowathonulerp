@@ -1,7 +1,7 @@
 .guest-page {
-    --accent: #2864d5;
-    --ink: #142b4b;
-    --muted: #60728a;
+    --accent: #08784d;
+    --ink: #114636;
+    --muted: #526b62;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -9,7 +9,7 @@
     min-height: 100vh;
     min-height: 100svh;
     padding: 34px;
-    background: #f4f7fc;
+    background: #f5f8f6;
     color: var(--ink);
     font: 400 .875rem/1.5 'Inter ERP', system-ui, sans-serif;
 }
@@ -20,15 +20,15 @@
     background: white;
     border-radius: 26px;
     overflow: hidden;
-    box-shadow: 0 24px 64px -24px #183a702b, 0 4px 12px -5px #102e5810, 0 0 0 1px #142b4b0c;
+    box-shadow: 0 24px 64px -24px #1146362b, 0 4px 12px -5px #05392910, 0 0 0 1px #1146360c;
 }
 .guest-brand {
     padding: clamp(34px, 4vw, 54px);
     padding-bottom: clamp(252px, 30vw, 320px);
     background:
         url('../images/dashboard-sky.svg') right bottom / 103% auto no-repeat,
-        radial-gradient(ellipse at 75% 105%, #275d87 0%, transparent 65%),
-        #122b4b;
+        radial-gradient(ellipse at 75% 105%, #107151 0%, transparent 65%),
+        #064735;
     color: white;
 }
 .guest-brand img { width: 62px; height: 66px; object-fit: contain; }
@@ -41,7 +41,7 @@
     text-wrap: balance;
     overflow-wrap: anywhere;
 }
-.guest-brand p { color: #c8d9ee; line-height: 1.65; }
+.guest-brand p { color: #cde9da; line-height: 1.65; }
 .guest-panel {
     display: flex;
     flex-direction: column;
@@ -57,14 +57,14 @@
 }
 .guest-panel > p { color: var(--muted); margin-top: 8px; }
 .guest-panel form { display: grid; gap: 21px; margin-top: 32px; }
-.guest-panel label { color: #263b57; font-weight: 550; }
-.guest-input { position: relative; display: flex; align-items: center; color: #788ba4; }
+.guest-panel label { color: #102e25; font-weight: 550; }
+.guest-input { position: relative; display: flex; align-items: center; color: #678478; }
 .guest-input svg { width: 18px; height: 18px; stroke-width: 1.8; }
 .guest-input > svg { position: absolute; left: 15px; pointer-events: none; }
 .guest-input input {
     width: 100%;
     min-width: 0;
-    border: 1px solid #d4deeb;
+    border: 1px solid #d4e2db;
     border-radius: 11px;
     height: 50px;
     padding: 0 15px 0 43px;
@@ -72,8 +72,8 @@
     transition: box-shadow .16s, border-color .16s;
 }
 .guest-input input:has(+ button) { padding-right: 48px; }
-.guest-input input::placeholder { color: #78889f; }
-.guest-input input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px #2864d51a; }
+.guest-input input::placeholder { color: #678478; }
+.guest-input input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px #08784d1a; }
 .guest-input:focus-within > svg { color: var(--accent); }
 .guest-input button {
     position: absolute;
@@ -83,7 +83,7 @@
     width: 44px;
     height: 44px;
     border-radius: 9px;
-    color: #627694;
+    color: #526b62;
 }
 .guest-input button:hover { color: var(--accent); }
 .guest-panel button, .guest-options label, .guest-options input { cursor: pointer; }
@@ -93,17 +93,17 @@
     background: var(--accent);
     border: none;
     border-radius: 11px;
-    box-shadow: 0 4px 10px -4px #245fc94d;
+    box-shadow: 0 4px 10px -4px #08784d4d;
     font-weight: 610;
     font-size: .9375rem;
 }
-.guest-panel button[type=submit]:hover { background: #1e54bd; }
-.guest-panel button[type=submit]:active { background: #1c489e; }
+.guest-panel button[type=submit]:hover { background: #056440; }
+.guest-panel button[type=submit]:active { background: #054a33; }
 .guest-options, .guest-options label, .guest-back { display: flex; align-items: center; gap: 8px; font-size: .8125rem; }
 .guest-options { justify-content: space-between; flex-wrap: wrap; margin-block: -4px 2px; }
-.guest-options label { font-weight: 420; color: #50647e; }
+.guest-options label { font-weight: 420; color: #526b62; }
 .guest-options input { width: 16px; height: 16px; accent-color: var(--accent); }
-.guest-options a { color: #245dc7; font-weight: 580; }
+.guest-options a { color: #08784d; font-weight: 580; }
 .guest-back { margin: 26px auto 0; font-weight: 500; color: var(--muted); }
 .guest-panel a:hover { color: var(--accent); text-decoration: underline; }
 .guest-page footer { text-align: center; margin-top: 26px; color: var(--muted); font-size: .75rem; }

@@ -6,11 +6,11 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-            <a href="{{ route('master-data.students.import.template', ['format' => 'xlsx']) }}" class="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-medium text-[#142B4B] hover:bg-[#F8FAFC]">
+            <a href="{{ route('master-data.students.import.template', ['format' => 'xlsx']) }}" class="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-medium text-pondok-900 hover:bg-[#F8FAFC]">
                 <x-icon name="download" class="h-4 w-4" />
                 Unduh Templat Excel (.xlsx)
             </a>
-            <a href="{{ route('master-data.students.import.template', ['format' => 'csv']) }}" class="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-medium text-[#142B4B] hover:bg-[#F8FAFC]">
+            <a href="{{ route('master-data.students.import.template', ['format' => 'csv']) }}" class="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-medium text-pondok-900 hover:bg-[#F8FAFC]">
                 <x-icon name="download" class="h-4 w-4" />
                 Unduh Templat CSV
             </a>

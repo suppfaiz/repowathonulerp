@@ -3,11 +3,11 @@
         <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
             <div class="md:col-span-2">
                 <label for="guardian-search" class="mb-1 block text-xs font-medium text-[#64748B]">Pencarian</label>
-                <input id="guardian-search" type="search" wire:model.live.debounce.300ms="search" placeholder="Cari nama wali, nomor HP/WA, NIK, atau email..." class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                <input id="guardian-search" type="search" wire:model.live.debounce.300ms="search" placeholder="Cari nama wali, nomor HP/WA, NIK, atau email..." class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
             </div>
             <div>
                 <label for="guardian-status" class="mb-1 block text-xs font-medium text-[#64748B]">Status</label>
-                <select id="guardian-status" wire:model.live="statusFilter" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none">
+                <select id="guardian-status" wire:model.live="statusFilter" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none">
                     <option value="">Semua Status</option>
                     <option value="active">Aktif</option>
                     <option value="inactive">Nonaktif</option>
@@ -49,12 +49,12 @@
                                         <span class="text-[#64748B]">Belum ditautkan</span>
                                     @endif
                                 </td>
-                                <td class="px-4 py-3 text-xs font-semibold text-[#142B4B]">
+                                <td class="px-4 py-3 text-xs font-semibold text-pondok-900">
                                     {{ $guardian->students_count }} santri
                                 </td>
                                 <td class="whitespace-nowrap px-4 py-3 text-right text-xs">
                                     <div class="inline-flex items-center gap-1.5">
-                                        <a href="{{ route('master-data.guardians.show', $guardian) }}" class="rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 font-medium text-[#142B4B] hover:bg-[#F8FAFC]">Detail</a>
+                                        <a href="{{ route('master-data.guardians.show', $guardian) }}" class="rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 font-medium text-pondok-900 hover:bg-[#F8FAFC]">Detail</a>
                                         @can('update', $guardian)
                                             <a href="{{ route('master-data.guardians.edit', $guardian) }}" class="rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 font-medium text-[#111827] hover:bg-[#F8FAFC]">Edit</a>
                                         @endcan

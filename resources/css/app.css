@@ -3,6 +3,7 @@
 @import './guest.css';
 @import './students.css';
 @import './finance.css';
+@import './chat.css';
 
 @font-face {
     font-family: 'Inter ERP';
@@ -22,11 +23,12 @@
     --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 
-    --color-navy-900: #142B4B;
-    --color-navy-950: #0F213A;
-    --color-navy-800: #1E3A5F;
-    --color-navy-100: #E6ECF4;
-    --color-navy-50: #F2F5F9;
+    --color-pondok-900: #114636;
+    --color-pondok-950: #053929;
+    --color-pondok-800: #064735;
+    --color-pondok-700: #08784d;
+    --color-pondok-100: #e3ece7;
+    --color-pondok-50: #eff5f1;
 
     --color-surface: #FFFFFF;
     --color-surface-secondary: #F8FAFC;
@@ -47,32 +49,37 @@
     }
 }
 
+/* Improve contrast of the transparent default emblem against forest green. */
+:is(.guest-brand, .desk-brand, .phone-brand) img[src$="/wathonul-quran.png"] {
+    filter: brightness(1.65) saturate(.82);
+}
+
 .account-form input:not([type=checkbox], [type=hidden]) {
     width: 100%;
     min-width: 0;
     padding: 10px 13px;
-    border: 1px solid #d7e0ec;
+    border: 1px solid #d4e2db;
     border-radius: 10px;
     font-size: .875rem;
 }
-.account-form input:focus-visible { outline: 2px solid #2864d5; outline-offset: 1px; }
+.account-form input:focus-visible { outline: 2px solid #08784d; outline-offset: 1px; }
 .account-form label, .account-form button, .system-actions button { cursor: pointer; }
-.account-form input[type=checkbox] { width: 16px; height: 16px; flex: none; accent-color: #2864d5; }
+.account-form input[type=checkbox] { width: 16px; height: 16px; flex: none; accent-color: #08784d; }
 .account-role {
     display: flex;
     gap: 10px;
     padding: 13px 12px;
     align-items: baseline;
     border-radius: 10px;
-    border: 1px solid #dfe6f0;
+    border: 1px solid #d4e2db;
     font-size: .84375rem;
     font-weight: 510;
-    color: #30435d;
+    color: #314e43;
     overflow-wrap: anywhere;
 }
 .account-role input { align-self: flex-start; margin-top: 2px; }
 .account-role:hover { background: #f8fafc; }
-.account-role:has(:checked) { background: #edf4ff; border-color: #86aef4; color: #1e54bd; }
+.account-role:has(:checked) { background: #e8f6ee; border-color: #90dfb6; color: #056440; }
 .system-actions {
     position: sticky;
     bottom: var(--dock-height, 0px);
@@ -85,10 +92,10 @@
     border-radius: 14px;
     border: 1px solid #e2e8f0;
     background: white;
-    box-shadow: 0 -4px 14px -8px #142b4b1a;
+    box-shadow: 0 -4px 14px -8px #1146361a;
 }
-.system-actions button[type=submit] { background: #2864d5; border-color: transparent; padding-block: 10px; }
-.system-actions button[type=submit]:hover { background: #1e54bd; }
+.system-actions button[type=submit] { background: #08784d; border-color: transparent; padding-block: 10px; }
+.system-actions button[type=submit]:hover { background: #056440; }
 .account-form input { scroll-margin-block: 90px 160px; }
 @media (width < 40rem) {
     .system-actions { gap: 6px; padding: 9px; bottom: calc(var(--dock-height) + 10px); }

@@ -19,7 +19,7 @@
                 @endif
             </div>
             <p class="mt-1 text-xs text-[#64748B]">
-                No. Registrasi: <span class="font-mono font-semibold text-[#142B4B]">{{ $applicant->registration_number }}</span> &bull;
+                No. Registrasi: <span class="font-mono font-semibold text-pondok-900">{{ $applicant->registration_number }}</span> &bull;
                 Unit Tujuan: <strong>{{ $applicant->educationUnit?->name }}</strong> &bull;
                 Gelombang: <strong>{{ $applicant->wave?->name }}</strong>
             </p>
@@ -90,7 +90,7 @@
                                 <x-ui.badge :tone="$doc->verification_status === 'approved' ? 'success' : ($doc->verification_status === 'rejected' ? 'danger' : 'neutral')">
                                     {{ $docStatuses[$doc->verification_status] ?? $doc->verification_status }}
                                 </x-ui.badge>
-                                <a href="{{ route('ppdb.admin.documents.download', $doc) }}" target="_blank" class="rounded-lg bg-[#142B4B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0F2038]">
+                                <a href="{{ route('ppdb.admin.documents.download', $doc) }}" target="_blank" class="rounded-lg bg-pondok-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#064735]">
                                     Unduh Privat
                                 </a>
                             </div>

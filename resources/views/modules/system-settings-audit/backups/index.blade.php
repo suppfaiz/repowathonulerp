@@ -148,7 +148,7 @@
                                         @can('download', $backup)
                                             <a
                                                 href="{{ route('system.backups.download', $backup) }}"
-                                                class="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-2.5 py-1.5 text-xs font-medium text-[#142B4B] hover:bg-[#F8FAFC]"
+                                                class="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-2.5 py-1.5 text-xs font-medium text-pondok-900 hover:bg-[#F8FAFC]"
                                             >
                                                 <x-icon name="download" class="h-3.5 w-3.5" />
                                                 Unduh ZIP

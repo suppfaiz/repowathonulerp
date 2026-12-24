@@ -85,7 +85,7 @@
                                                 <span class="block font-mono text-[11px] text-[#64748B]">{{ $enrollment->student?->nis }}</span>
                                             </td>
                                             <td class="px-3 py-2 text-center">
-                                                <input type="checkbox" name="promoted_enrollment_ids[]" value="{{ $enrollment->id }}" class="rounded border-[#E2E8F0] text-[#142B4B]" />
+                                                <input type="checkbox" name="promoted_enrollment_ids[]" value="{{ $enrollment->id }}" class="rounded border-[#E2E8F0] text-pondok-900" />
                                             </td>
                                             <td class="px-3 py-2 text-center">
                                                 <input type="checkbox" name="retained_enrollment_ids[]" value="{{ $enrollment->id }}" class="rounded border-[#E2E8F0] text-[#D97706]" />
@@ -133,9 +133,9 @@
                                     @foreach ($activeEnrollments as $enrollment)
                                         <tr>
                                             <td class="px-3 py-2">
-                                                <input type="checkbox" name="enrollment_ids[]" value="{{ $enrollment->id }}" class="rounded border-[#E2E8F0] text-[#142B4B]" />
+                                                <input type="checkbox" name="enrollment_ids[]" value="{{ $enrollment->id }}" class="rounded border-[#E2E8F0] text-pondok-900" />
                                             </td>
-                                            <td class="px-3 py-2 font-mono text-[#142B4B]">{{ $enrollment->student?->nis }}</td>
+                                            <td class="px-3 py-2 font-mono text-pondok-900">{{ $enrollment->student?->nis }}</td>
                                             <td class="px-3 py-2 font-medium text-[#111827]">{{ $enrollment->student?->full_name }}</td>
                                         </tr>
                                     @endforeach

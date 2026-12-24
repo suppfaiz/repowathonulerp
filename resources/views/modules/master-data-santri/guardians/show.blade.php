@@ -7,7 +7,7 @@
 
         <div class="flex items-center gap-2">
             @can('update', $guardian)
-                <a href="{{ route('master-data.guardians.edit', $guardian) }}" class="rounded-lg bg-[#142B4B] px-3 py-2 text-xs font-medium text-[#FFFFFF] hover:bg-[#0F213A]">Edit Wali</a>
+                <a href="{{ route('master-data.guardians.edit', $guardian) }}" class="rounded-lg bg-pondok-900 px-3 py-2 text-xs font-medium text-[#FFFFFF] hover:bg-pondok-950">Edit Wali</a>
             @endcan
             @can('delete', $guardian)
                 <form method="POST" action="{{ route('master-data.guardians.destroy', $guardian) }}">
@@ -43,7 +43,7 @@
                     @foreach ($guardian->students as $child)
                         <div class="flex items-center justify-between py-2.5 first:pt-0 last:pb-0">
                             <div>
-                                <a href="{{ route('master-data.students.show', $child) }}" class="font-semibold text-[#142B4B] hover:underline">{{ $child->full_name }}</a>
+                                <a href="{{ route('master-data.students.show', $child) }}" class="font-semibold text-pondok-900 hover:underline">{{ $child->full_name }}</a>
                                 <div class="text-xs text-[#64748B]">NIS {{ $child->nis }} • {{ $child->educationUnit?->code ?? '-' }} • {{ ucfirst($child->pivot->relationship_type) }}</div>
                             </div>
                             <x-ui.badge :variant="$child->status === 'aktif' ? 'success' : 'neutral'">{{ ucfirst($child->status) }}</x-ui.badge>

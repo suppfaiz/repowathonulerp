@@ -9,6 +9,7 @@ export default defineConfig({
                 'resources/css/app.css', 'resources/js/app.js',
                 'resources/css/mobile.css', 'resources/js/mobile.js',
                 'resources/css/public.css', 'resources/js/public.js',
+                'resources/js/chat.js',
             ],
             refresh: true,
         }),

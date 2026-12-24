@@ -3,7 +3,7 @@
     $selected = (array) old('role_ids', session()->hasOldInput('username') ? [] : $assignedRoleIds);
 @endphp
 <div>
-    <h1 class="text-2xl font-bold tracking-tight text-navy-900">{{ $creating ? 'Buat pengguna baru' : 'Edit pengguna' }}</h1>
+    <h1 class="text-2xl font-bold tracking-tight text-pondok-900">{{ $creating ? 'Buat pengguna baru' : 'Edit pengguna' }}</h1>
     <p class="mt-1 text-sm text-slate-500">Lengkapi data akun dan pilih minimal satu peran.</p>
 </div>
 <x-ui.form-errors />
@@ -56,7 +56,7 @@
         </x-ui.card>
         <x-ui.card title="Penetapan peran" x-data="{ expanded: false }">
             <x-slot:actions>
-                <button type="button" class="text-xs font-medium text-blue-700" @click="expanded = !expanded" :aria-expanded="expanded"
+                <button type="button" class="text-xs font-medium text-emerald-700" @click="expanded = !expanded" :aria-expanded="expanded"
                     x-text="expanded ? 'Sembunyikan deskripsi' : 'Lihat deskripsi'">Lihat deskripsi</button>
             </x-slot:actions>
             <fieldset id="role_ids" class="grid gap-2 sm:grid-cols-2">

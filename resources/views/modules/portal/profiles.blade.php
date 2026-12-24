@@ -1,6 +1,6 @@
 @php $title = auth()->user()->hasRole('wali-santri') ? 'Profil Anak' : 'Profil Santri'; @endphp
 <x-layouts.app :title="$title" :breadcrumbs="[['label' => $title]]">
-    <h1 class="text-xl font-bold text-navy-900">{{ $title }}</h1>
+    <h1 class="text-xl font-bold text-pondok-900">{{ $title }}</h1>
     @forelse ($students as $student)
         <x-ui.card :title="$student->full_name" :subtitle="$student->educationUnit?->name">
             <dl class="grid gap-4 text-sm sm:grid-cols-3">
@@ -15,7 +15,7 @@
                 @if ($student->documents->isNotEmpty())
                     <h3 class="mt-5 border-t border-slate-100 pt-4 text-sm font-semibold">Dokumen yang dibagikan</h3>
                     @foreach ($student->documents as $document)
-                        <a class="mt-3 flex items-center gap-2 text-sm text-blue-700" href="{{ route('master-data.documents.download', $document) }}">
+                        <a class="mt-3 flex items-center gap-2 text-sm text-emerald-700" href="{{ route('master-data.documents.download', $document) }}">
                             <x-icon name="download" class="size-4" /> {{ $document->title }}
                         </a>
                     @endforeach

@@ -15,7 +15,7 @@
         <div x-data="{ seconds: {{ max(0, session('email_code.login.resend_at') - now()->timestamp) }} }"
             x-init="const timer = setInterval(() => { if (seconds > 0) seconds--; else clearInterval(timer) }, 1000)">
             <p>Belum menerima kode? Periksa folder spam.</p>
-            <button class="mt-2 font-semibold text-[#245fd2] hover:underline disabled:opacity-50"
+            <button class="mt-2 font-semibold text-pondok-700 hover:underline disabled:opacity-50"
                 :disabled="seconds > 0" x-text="seconds > 0 ? 'Kirim ulang dalam ' + seconds + ' detik' : 'Kirim ulang kode'">Kirim ulang kode</button>
         </div>
     </form>

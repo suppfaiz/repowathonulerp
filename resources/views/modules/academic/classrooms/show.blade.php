@@ -2,7 +2,7 @@
     <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
             <div class="flex flex-wrap items-center gap-2">
-                <span class="rounded bg-[#E6ECF4] px-2 py-0.5 font-mono text-xs font-semibold text-[#142B4B]">{{ $classroom->code }}</span>
+                <span class="rounded bg-pondok-100 px-2 py-0.5 font-mono text-xs font-semibold text-pondok-900">{{ $classroom->code }}</span>
                 <h1 class="text-xl font-bold text-[#111827]">{{ $classroom->name }}</h1>
                 <x-ui.badge variant="info">{{ $classroom->educationUnit?->name }}</x-ui.badge>
                 <x-ui.badge variant="neutral">{{ \App\Modules\ManajemenAkademik\Models\Classroom::GENDER_POLICIES[$classroom->gender_policy] ?? $classroom->gender_policy }}</x-ui.badge>

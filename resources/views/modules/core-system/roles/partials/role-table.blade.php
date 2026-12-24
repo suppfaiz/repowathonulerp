@@ -6,7 +6,7 @@
                 type="search"
                 wire:model.live.debounce.300ms="search"
                 placeholder="Cari peran atau deskripsi..."
-                class="w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] py-2 pl-9 pr-3 text-sm focus:border-[#142B4B] focus:outline-none"
+                class="w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] py-2 pl-9 pr-3 text-sm focus:border-pondok-900 focus:outline-none"
             >
         </div>
         <span class="text-xs text-[#64748B]">Total: {{ $roles->count() }} peran</span>
@@ -48,7 +48,7 @@
                             </td>
                             <td class="whitespace-nowrap px-4 py-3 text-right">
                                 @can('update', $role)
-                                    <a href="{{ route('system.roles.edit', $role) }}" class="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#142B4B] hover:bg-[#F8FAFC]">
+                                    <a href="{{ route('system.roles.edit', $role) }}" class="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-pondok-900 hover:bg-[#F8FAFC]">
                                         <x-icon name="pencil" class="h-3.5 w-3.5" />
                                         Kelola Izin
                                     </a>

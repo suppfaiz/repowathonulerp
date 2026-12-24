@@ -37,25 +37,25 @@
                         @csrf
                         <div>
                             <label for="ay-code" class="mb-1 block text-xs font-medium text-[#111827]">Kode <span class="text-[#DC2626]">*</span></label>
-                            <input id="ay-code" name="code" type="text" required maxlength="30" value="{{ old('code') }}" placeholder="2027-2028" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                            <input id="ay-code" name="code" type="text" required maxlength="30" value="{{ old('code') }}" placeholder="2027-2028" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
                         </div>
                         <div>
                             <label for="ay-name" class="mb-1 block text-xs font-medium text-[#111827]">Nama Tahun Ajaran <span class="text-[#DC2626]">*</span></label>
-                            <input id="ay-name" name="name" type="text" required maxlength="100" value="{{ old('name') }}" placeholder="Tahun Ajaran 2027/2028" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                            <input id="ay-name" name="name" type="text" required maxlength="100" value="{{ old('name') }}" placeholder="Tahun Ajaran 2027/2028" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label for="ay-start" class="mb-1 block text-xs font-medium text-[#111827]">Tanggal Mulai <span class="text-[#DC2626]">*</span></label>
-                                <input id="ay-start" name="start_date" type="date" required value="{{ old('start_date') }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                                <input id="ay-start" name="start_date" type="date" required value="{{ old('start_date') }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
                             </div>
                             <div>
                                 <label for="ay-end" class="mb-1 block text-xs font-medium text-[#111827]">Tanggal Selesai <span class="text-[#DC2626]">*</span></label>
-                                <input id="ay-end" name="end_date" type="date" required value="{{ old('end_date') }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                                <input id="ay-end" name="end_date" type="date" required value="{{ old('end_date') }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
                             </div>
                         </div>
                         <div>
                             <label for="ay-notes" class="mb-1 block text-xs font-medium text-[#111827]">Catatan</label>
-                            <textarea id="ay-notes" name="notes" rows="2" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none">{{ old('notes') }}</textarea>
+                            <textarea id="ay-notes" name="notes" rows="2" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none">{{ old('notes') }}</textarea>
                         </div>
                         <x-ui.button type="submit" variant="primary" class="w-full justify-center">
                             <x-icon name="plus" class="h-4 w-4" />
@@ -69,7 +69,7 @@
                         @csrf
                         <div>
                             <label for="sem-year" class="mb-1 block text-xs font-medium text-[#111827]">Tahun Ajaran <span class="text-[#DC2626]">*</span></label>
-                            <select id="sem-year" name="academic_year_id" required class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none">
+                            <select id="sem-year" name="academic_year_id" required class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none">
                                 <option value="">Pilih tahun ajaran...</option>
                                 @foreach ($academicYears as $yearOption)
                                     <option value="{{ $yearOption->id }}" @selected((int) old('academic_year_id') === $yearOption->id)>
@@ -81,11 +81,11 @@
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label for="sem-code" class="mb-1 block text-xs font-medium text-[#111827]">Kode Semester <span class="text-[#DC2626]">*</span></label>
-                                <input id="sem-code" name="code" type="text" required maxlength="30" value="{{ old('code') }}" placeholder="2027-2028-GANJIL" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                                <input id="sem-code" name="code" type="text" required maxlength="30" value="{{ old('code') }}" placeholder="2027-2028-GANJIL" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
                             </div>
                             <div>
                                 <label for="sem-order" class="mb-1 block text-xs font-medium text-[#111827]">Urutan <span class="text-[#DC2626]">*</span></label>
-                                <select id="sem-order" name="term_order" required class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none">
+                                <select id="sem-order" name="term_order" required class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none">
                                     <option value="1" @selected((int) old('term_order', 1) === 1)>1 — Ganjil</option>
                                     <option value="2" @selected((int) old('term_order') === 2)>2 — Genap</option>
                                 </select>
@@ -93,16 +93,16 @@
                         </div>
                         <div>
                             <label for="sem-name" class="mb-1 block text-xs font-medium text-[#111827]">Nama Semester <span class="text-[#DC2626]">*</span></label>
-                            <input id="sem-name" name="name" type="text" required maxlength="100" value="{{ old('name') }}" placeholder="Semester Ganjil 2027/2028" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                            <input id="sem-name" name="name" type="text" required maxlength="100" value="{{ old('name') }}" placeholder="Semester Ganjil 2027/2028" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label for="sem-start" class="mb-1 block text-xs font-medium text-[#111827]">Tanggal Mulai <span class="text-[#DC2626]">*</span></label>
-                                <input id="sem-start" name="start_date" type="date" required value="{{ old('start_date') }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                                <input id="sem-start" name="start_date" type="date" required value="{{ old('start_date') }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
                             </div>
                             <div>
                                 <label for="sem-end" class="mb-1 block text-xs font-medium text-[#111827]">Tanggal Selesai <span class="text-[#DC2626]">*</span></label>
-                                <input id="sem-end" name="end_date" type="date" required value="{{ old('end_date') }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                                <input id="sem-end" name="end_date" type="date" required value="{{ old('end_date') }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
                             </div>
                         </div>
                         <x-ui.button type="submit" variant="primary" class="w-full justify-center">
@@ -126,7 +126,7 @@
                             <div class="flex flex-wrap items-start justify-between gap-3">
                                 <div>
                                     <div class="flex flex-wrap items-center gap-2">
-                                        <span class="rounded bg-[#E6ECF4] px-2 py-0.5 font-mono text-xs font-semibold text-[#142B4B]">{{ $year->code }}</span>
+                                        <span class="rounded bg-pondok-100 px-2 py-0.5 font-mono text-xs font-semibold text-pondok-900">{{ $year->code }}</span>
                                         <h2 class="text-base font-bold text-[#111827]">{{ $year->name }}</h2>
                                         <x-ui.badge :variant="$year->is_active ? 'success' : ($year->status === 'selesai' ? 'neutral' : 'warning')">
                                             {{ $year->is_active ? 'Aktif' : (\App\Modules\ManajemenAkademik\Models\AcademicYear::STATUSES[$year->status] ?? $year->status) }}
@@ -200,7 +200,7 @@
                                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                                     <div>
                                                         <div class="flex items-center gap-2">
-                                                            <span class="font-mono text-xs font-semibold text-[#142B4B]">{{ $semester->code }}</span>
+                                                            <span class="font-mono text-xs font-semibold text-pondok-900">{{ $semester->code }}</span>
                                                             <span class="text-sm font-semibold text-[#111827]">{{ $semester->name }}</span>
                                                             <x-ui.badge variant="neutral">Semester {{ $semester->term_order }}</x-ui.badge>
                                                             <x-ui.badge :variant="$semester->is_active ? 'success' : ($semester->status === 'selesai' ? 'neutral' : 'warning')">

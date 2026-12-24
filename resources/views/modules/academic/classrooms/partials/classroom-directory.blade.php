@@ -7,7 +7,7 @@
                     type="search"
                     wire:model.live.debounce.300ms="search"
                     placeholder="Contoh: 7A, Tahfidz, Ruang Abu Bakar..."
-                    class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none"
+                    class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none"
                 />
             </div>
             <div>
@@ -54,12 +54,12 @@
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <div class="flex flex-wrap items-center gap-1.5">
-                                <span class="rounded bg-[#E6ECF4] px-2 py-0.5 font-mono text-xs font-semibold text-[#142B4B]">{{ $classroom->code }}</span>
+                                <span class="rounded bg-pondok-100 px-2 py-0.5 font-mono text-xs font-semibold text-pondok-900">{{ $classroom->code }}</span>
                                 <x-ui.badge variant="info">{{ $classroom->educationUnit?->code }}</x-ui.badge>
                                 <x-ui.badge variant="neutral">{{ $genderPolicies[$classroom->gender_policy] ?? $classroom->gender_policy }}</x-ui.badge>
                             </div>
                             <h2 class="mt-2 text-base font-bold text-[#111827]">
-                                <a href="{{ route('academic.classrooms.show', $classroom) }}" class="hover:text-[#142B4B] hover:underline">
+                                <a href="{{ route('academic.classrooms.show', $classroom) }}" class="hover:text-pondok-900 hover:underline">
                                     {{ $classroom->name }}
                                 </a>
                             </h2>
@@ -82,7 +82,7 @@
                         </div>
                         <div class="flex items-center justify-between text-[#475569]">
                             <span>Okupansi Santri</span>
-                            <span class="font-semibold text-[#142B4B]">{{ $classroom->active_enrollments_count }} / {{ $classroom->capacity }} santri</span>
+                            <span class="font-semibold text-pondok-900">{{ $classroom->active_enrollments_count }} / {{ $classroom->capacity }} santri</span>
                         </div>
                     </div>
 

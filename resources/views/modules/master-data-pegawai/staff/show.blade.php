@@ -4,7 +4,7 @@
             @if ($staff->photo_path)
                 <img src="{{ route('master-data.staff.photo', $staff) }}" alt="Foto {{ $staff->full_name }}" class="h-20 w-20 rounded-xl border border-[#E2E8F0] object-cover" />
             @else
-                <div class="flex h-20 w-20 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-lg font-bold text-[#142B4B]">
+                <div class="flex h-20 w-20 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-lg font-bold text-pondok-900">
                     {{ strtoupper(substr($staff->full_name, 0, 2)) }}
                 </div>
             @endif
@@ -28,7 +28,7 @@
 
         <div class="flex flex-wrap items-center gap-2">
             @can('update', $staff)
-                <a href="{{ route('master-data.staff.edit', $staff) }}" class="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-medium text-[#142B4B] hover:bg-[#F8FAFC]">
+                <a href="{{ route('master-data.staff.edit', $staff) }}" class="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-medium text-pondok-900 hover:bg-[#F8FAFC]">
                     <x-icon name="pencil" class="h-3.5 w-3.5" />
                     Ubah Profil
                 </a>

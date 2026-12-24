@@ -1,10 +1,10 @@
 @media (width < 64rem) {
     .erp-app {
-        --phone-ink: #142b4b;
-        --phone-muted: #566982;
-        --phone-blue: #215eb9;
-        --phone-bg: #f4f7fc;
-        --phone-line: #e6ecf4;
+        --phone-ink: #114636;
+        --phone-muted: #526b62;
+        --phone-accent: #08784d;
+        --phone-bg: #f5f8f6;
+        --phone-line: #e3ece7;
         --dock-height: calc(69px + env(safe-area-inset-bottom));
         --pad: max(clamp(16px, 5vw, 24px), env(safe-area-inset-left), env(safe-area-inset-right));
         --card-pad: clamp(12px, 4.1vw, 16px);
@@ -22,7 +22,7 @@
         -webkit-tap-highlight-color: transparent;
     }
     .erp-app [hidden] { display: none; }
-    .erp-app :focus-visible { outline: 3px solid #5698ef; outline-offset: 2px; }
+    .erp-app :focus-visible { outline: 3px solid #2fa875; outline-offset: 2px; }
     .erp-main { padding-bottom: calc(var(--dock-height) + 24px); }
     .erp-module { padding: 20px var(--pad); }
     .erp-module h1 { font-size: 1.25rem; font-weight: 680; line-height: 1.3; letter-spacing: -.025em; }
@@ -41,7 +41,7 @@
     .phone-width { width: min(100%, 680px); margin-inline: auto; padding-inline: var(--pad); }
     .phone-sky {
         color: white;
-        background: radial-gradient(ellipse at 94% 74%,#346694,transparent 64%),linear-gradient(155deg,#112e55,#123d70);
+        background: radial-gradient(ellipse at 94% 74%,#107151,transparent 64%),linear-gradient(155deg,#063d2d,#07593f);
         border-radius: 0 0 28px 28px;
         overflow: hidden;
     }
@@ -69,7 +69,7 @@
     .phone-brand { min-width: 0; gap: 10px; flex: 1; }
     .phone-brand img { width: 40px; height: 40px; object-fit: contain; background: white; padding: 3px; border-radius: 12px; }
     .phone-brand strong { display: block; font-size: 1rem; font-weight: 660; letter-spacing: -.02em; line-height: 1.3; }
-    .phone-brand p { color: #cfdef3; margin-top: 2px; font-size: var(--caption); }
+    .phone-brand p { color: #cde9da; margin-top: 2px; font-size: var(--caption); }
     .phone-top button, .phone-bar :is(button,a), .sheet-head button {
         display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%;
     }
@@ -79,22 +79,22 @@
         background: #ffdf9e; color: #553c1b; font-size: var(--label); font-weight: 680; border-radius: 50%;
     }
     .phone-welcome { margin-top: 24px; position: relative; }
-    .phone-welcome p { font-size: var(--body); color: #dbe8f8; }
+    .phone-welcome p { font-size: var(--body); color: #cde9da; }
     .phone-welcome h1 {
         font-size: clamp(1.375rem, 6vw, 1.625rem); font-weight: 680; line-height: 1.22; letter-spacing: -.03em;
-        margin-top: 4px; max-width: 66%; text-wrap: balance; overflow-wrap: anywhere; text-shadow: 0 1px 4px #102e5440;
+        margin-top: 4px; max-width: 66%; text-wrap: balance; overflow-wrap: anywhere; text-shadow: 0 1px 4px #05392940;
     }
-    .phone-welcome span { gap: 5px; color: #c6e7ff; font-weight: 500; font-size: var(--label); margin-top: 6px; max-width: 64%; overflow-wrap: anywhere; }
+    .phone-welcome span { gap: 5px; color: #a8edc1; font-weight: 500; font-size: var(--label); margin-top: 6px; max-width: 64%; overflow-wrap: anywhere; }
     .phone-welcome span svg { flex-shrink: 0; }
     .phone-content { margin-top: -60px; position: relative; }
     .phone-card {
-        background: white; border-radius: 20px; border: 1px solid #e8eef6;
-        box-shadow: 0 4px 14px #18365806, 0 1px 3px #18365804;
+        background: white; border-radius: 20px; border: 1px solid #e3ece7;
+        box-shadow: 0 4px 14px #11463606, 0 1px 3px #11463604;
     }
-    .phone-overview { padding: 4px var(--card-pad) 16px; box-shadow: 0 6px 20px #193e7010; }
+    .phone-overview { padding: 4px var(--card-pad) 16px; box-shadow: 0 6px 20px #11463610; }
     .phone-section-heading { justify-content: space-between; gap: 8px; }
     .phone-section-heading h2, .sheet-head h2 { font-size: var(--title); letter-spacing: -.025em; font-weight: 660; line-height: 1.35; }
-    .phone-section-heading :is(button,a) { gap: 4px; color: var(--phone-blue); font-size: var(--label); font-weight: 570; min-height: 44px; min-width: 44px; justify-content: flex-end; }
+    .phone-section-heading :is(button,a) { gap: 4px; color: var(--phone-accent); font-size: var(--label); font-weight: 570; min-height: 44px; min-width: 44px; justify-content: flex-end; }
     .phone-section-heading :is(button,a) svg { width: 14px; height: 14px; stroke-width: 2.3; }
     .phone-overview h2 { font-size: 1rem; }
     .phone-stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); margin: 4px calc(6px - var(--card-pad)) 0; }
@@ -104,13 +104,13 @@
     .stat-line svg { width: 22px; height: 22px; flex: none; }
     .stat-line strong { color: var(--phone-ink); font-size: 1.375rem; font-weight: 680; letter-spacing: -.03em; line-height: 1.22; overflow-wrap: anywhere; }
     .stat-line .text-metric { font-size: var(--label); letter-spacing: -.01em; }
-    .erp-app [data-color="blue"] { --feature: #2567ce; --tint: #e5efff; }
+    .erp-app [data-color="blue"] { --feature: #08784d; --tint: #dbefe4; }
     .erp-app [data-color="green"] { --feature: #0b9067; --tint: #dcf6eb; }
     .erp-app [data-color="orange"] { --feature: #d76d1b; --tint: #ffefdd; }
     .erp-app [data-color="violet"] { --feature: #7f54ce; --tint: #efe9ff; }
     .erp-app [data-color="teal"] { --feature: #078594; --tint: #daf4f6; }
     .erp-app [data-color="rose"] { --feature: #cf4969; --tint: #ffe5ed; }
-    .erp-app [data-color="indigo"] { --feature: #535bc5; --tint: #e8eaff; }
+    .erp-app [data-color="indigo"] { --feature: #08784d; --tint: #dbefe4; }
     .erp-app [data-color="amber"] { --feature: #ac7211; --tint: #fff2cd; }
     .phone-content > section + section { margin-top: 16px; }
     .phone-shortcuts {
@@ -148,18 +148,18 @@
     .phone-dock {
         display: flex; position: fixed; inset: auto 0 0; z-index: 25;
         padding: 0 max(env(safe-area-inset-right), calc((100% - 680px) / 2)) env(safe-area-inset-bottom) max(env(safe-area-inset-left), calc((100% - 680px) / 2));
-        background: white; box-shadow: 0 -5px 24px #152e530c; border-top: 1px solid var(--phone-line);
+        background: white; box-shadow: 0 -5px 24px #1146360c; border-top: 1px solid var(--phone-line);
     }
     .phone-dock :is(a,button) {
         flex: 1; min-width: 0; height: 68px; display: flex; flex-direction: column; align-items: center; justify-content: center;
         gap: 5px; color: var(--phone-muted); font-size: var(--caption); font-weight: 500; line-height: 1.3; position: relative;
     }
     .phone-dock svg { width: 22px; height: 22px; stroke-width: 1.85; }
-    .phone-dock [aria-current] { color: #1e58ac; font-weight: 650; }
-    .phone-dock [aria-current] svg { fill: #deebff; stroke-width: 2.2; }
+    .phone-dock [aria-current] { color: #08784d; font-weight: 650; }
+    .phone-dock [aria-current] svg { fill: #dbefe4; stroke-width: 2.2; }
     .phone-dock .dock-menu span {
         display: grid; place-items: center; width: 48px; height: 48px; margin-top: -26px;
-        background: #164c94; border-radius: 16px; box-shadow: 0 4px 12px #1847832e; color: white;
+        background: #056440; border-radius: 16px; box-shadow: 0 4px 12px #1146362e; color: white;
     }
     .phone-dock .dock-menu svg { width: 23px; height: 23px; fill: none; }
 
@@ -168,10 +168,10 @@
         position: fixed; inset: auto 0 0; width: min(100%, 640px); max-width: 100%; margin: 0 auto;
         border-radius: 26px 26px 0 0; padding: 0; border: none; background: white; color: var(--phone-ink); overflow: hidden;
     }
-    .phone-sheet::backdrop { background: #071d3f75; }
+    .phone-sheet::backdrop { background: #05392975; }
     .sheet-frame { display: flex; flex-direction: column; max-height: 88dvh; padding-bottom: env(safe-area-inset-bottom); }
     .sheet-head::before {
-        content: ''; width: 40px; height: 4px; background: #d6dfeb; border-radius: 5px;
+        content: ''; width: 40px; height: 4px; background: #d4e2db; border-radius: 5px;
         position: absolute; top: 9px; left: calc(50% - 20px);
     }
     .sheet-head, .edit-actions { padding: 5px var(--pad) 7px; gap: 10px; justify-content: space-between; flex: none; }
@@ -181,26 +181,26 @@
     .sheet-scroll { padding: 0 var(--pad) 20px; overflow-y: auto; overscroll-behavior: contain; }
     .sheet-search { gap: 10px; padding: 0 14px; border-radius: 14px; margin: 0 var(--pad) 12px; background: var(--phone-bg); color: var(--phone-muted); }
     .sheet-search input { width: 100%; min-width: 0; height: 46px; color: var(--phone-ink); font-size: 16px; }
-    .sheet-search:focus-within { box-shadow: inset 0 0 0 2px var(--phone-blue); }
+    .sheet-search:focus-within { box-shadow: inset 0 0 0 2px var(--phone-accent); }
     .erp-app .sheet-search input:focus-visible { outline: none; }
     .menu-section h3 { color: var(--phone-muted); font-weight: 600; font-size: var(--label); padding: 16px 4px 4px; }
     .menu-link { gap: 12px; min-height: 52px; padding: 12px 4px; width: 100%; text-align: left; font-size: .9375rem; font-weight: 520; letter-spacing: -.01em; border-bottom: 1px solid var(--phone-line); }
-    .menu-link[aria-current], .menu-link[aria-pressed=true] { color: var(--phone-blue); }
+    .menu-link[aria-current], .menu-link[aria-pressed=true] { color: var(--phone-accent); }
     .menu-link > :last-child { margin-left: auto; }
-    .menu-link > svg:last-child { color: #8496ae; width: 16px; }
+    .menu-link > svg:last-child { color: #678478; width: 16px; }
     .menu-link:active, .sheet-head button:active, .metric-row.highlight { background: var(--phone-bg); }
     .menu-link.sign-out { border: none; color: #c33140; }
-    .menu-empty button { color: var(--phone-blue); font-weight: 700; height: 44px; }
+    .menu-empty button { color: var(--phone-accent); font-weight: 700; height: 44px; }
     .account-identity { gap: 12px; padding: 15px; margin: 4px 0 12px; border-radius: 16px; background: var(--phone-bg); overflow-wrap: anywhere; }
     .account-identity p, .edit-hint { color: var(--phone-muted); font-size: var(--label); margin-top: 4px; }
     .edit-hint { margin: 0 var(--pad) 10px; }
     .metric-row { cursor: auto; }
     .metric-row > strong { font-size: var(--label); max-width: 30%; text-align: right; }
-    .choice-number { min-width: 24px; height: 24px; border: 1px solid #c8d4e5; border-radius: 50%; display: grid; place-items: center; font-size: var(--caption); }
-    [aria-pressed=true] .choice-number { background: var(--phone-blue); color: white; border-color: transparent; }
+    .choice-number { min-width: 24px; height: 24px; border: 1px solid #d4e2db; border-radius: 50%; display: grid; place-items: center; font-size: var(--caption); }
+    [aria-pressed=true] .choice-number { background: var(--phone-accent); color: white; border-color: transparent; }
     .edit-actions { padding-block: 12px; border-top: 1px solid var(--phone-line); }
     .edit-actions button { min-height: 44px; font-size: var(--body); font-weight: 600; }
-    .edit-actions [data-save] { background: var(--phone-blue); color: white; border-radius: 12px; padding-inline: 17px; }
+    .edit-actions [data-save] { background: var(--phone-accent); color: white; border-radius: 12px; padding-inline: 17px; }
     .phone-sheet button:disabled { opacity: .55; cursor: default; }
 }
 @media (width < 23rem) {
@@ -257,7 +257,7 @@
         background: transparent;
         transition: background-color 160ms ease, display 170ms allow-discrete, overlay 170ms allow-discrete;
     }
-    .phone-sheet[open]::backdrop { background: #071d3f75; }
+    .phone-sheet[open]::backdrop { background: #05392975; }
     @starting-style {
         .phone-sheet[open] { opacity: 0; transform: translateY(24px); }
         .phone-sheet[open]::backdrop { background: transparent; }

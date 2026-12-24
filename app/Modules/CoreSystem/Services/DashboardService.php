@@ -20,6 +20,8 @@ use App\Modules\SystemSettingsAudit\Models\AuditLog;
 use App\Modules\SystemSettingsAudit\Models\BackupLog;
 use App\Modules\TahfidzKeagamaan\Models\TahfidzRecord;
 use App\Modules\WebsiteCms\Models\CmsPost;
+use App\Modules\WebsiteCms\Services\ChatSchema;
+use App\Modules\WebsiteCms\Services\WebsiteChat;
 
 /**
  * Provides lightweight, indexed role-adapted dashboard summary metrics.
@@ -326,6 +328,7 @@ class DashboardService
                 ->get(['public_id', 'title', 'published_at']);
 
         return [
+            'pendingChats' => $user->can('manage-website-chat') && ChatSchema::ready() ? WebsiteChat::pendingCount() : 0,
             'announcements' => $announcements,
             'isAdminViewer' => $isAdminViewer,
             'cards' => $cards,

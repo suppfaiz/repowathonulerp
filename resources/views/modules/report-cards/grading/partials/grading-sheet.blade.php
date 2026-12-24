@@ -46,7 +46,7 @@
         <x-ui.card>
             <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-3">
                 <div>
-                    <h2 class="text-base font-bold text-[#142B4B]">
+                    <h2 class="text-base font-bold text-pondok-900">
                         {{ $activeAssignment->subject?->name }} &bull; {{ $activeAssignment->classroom?->name }}
                     </h2>
                     <p class="text-xs text-[#64748B]">
@@ -113,7 +113,7 @@
                                             />
                                         </td>
                                     @endforeach
-                                    <td class="px-3 py-2.5 text-center font-bold text-[#142B4B]">
+                                    <td class="px-3 py-2.5 text-center font-bold text-pondok-900">
                                         {{ $score?->final_score !== null ? number_format((float) $score->final_score, 2) : '-' }}
                                     </td>
                                     <td class="px-3 py-2.5 text-center">

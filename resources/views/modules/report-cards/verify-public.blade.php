@@ -7,7 +7,7 @@
     <style>
         body { font-family: system-ui, -apple-system, sans-serif; background: #F8FAFC; color: #111827; margin: 0; padding: 24px 16px; }
         .card { max-width: 540px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(20, 43, 75, 0.06); }
-        .top { background: #142B4B; color: #FFFFFF; padding: 18px 20px; }
+        .top { background: #114636; color: #FFFFFF; padding: 18px 20px; }
         .top h1 { margin: 0; font-size: 16px; font-weight: 700; }
         .top p { margin: 4px 0 0; font-size: 12px; color: #CBD5E1; }
         .body { padding: 20px; }

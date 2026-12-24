@@ -188,6 +188,13 @@ class SidebarRegistry
                 'group' => 'Website CMS',
                 'items' => [
                     [
+                        'label' => 'Live Chat',
+                        'route' => 'cms.admin.chat.index',
+                        'active' => 'cms.admin.chat.*',
+                        'icon' => 'message-circle',
+                        'permission' => 'manage-website-chat',
+                    ],
+                    [
                         'label' => 'Halaman & Profil',
                         'route' => 'cms.admin.pages.index',
                         'active' => 'cms.admin.pages.*',

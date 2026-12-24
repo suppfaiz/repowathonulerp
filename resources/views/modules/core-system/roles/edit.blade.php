@@ -1,6 +1,6 @@
 @php $title = $role->exists ? 'Kelola izin '.$role->name : 'Tambah Peran'; @endphp
 <x-layouts.app :title="$title" :breadcrumbs="[['label' => 'Peran & Hak Akses', 'url' => route('system.roles.index')], ['label' => $title]]">
-    <h1 class="text-xl font-bold text-navy-900">{{ $title }}</h1>
+    <h1 class="text-xl font-bold text-pondok-900">{{ $title }}</h1>
     <x-ui.form-errors />
     <form method="POST" action="{{ $role->exists ? route('system.roles.update', $role) : route('system.roles.store') }}" class="space-y-6">
         @csrf
@@ -36,7 +36,7 @@
                                     name="permissions[]"
                                     value="{{ $permission->id }}"
                                     @checked(in_array($permission->id, (array) old('permissions', session()->hasOldInput() ? [] : $assignedIds)))
-                                    class="mt-0.5 rounded border-[#E2E8F0] text-[#142B4B] focus:ring-[#142B4B]"
+                                    class="mt-0.5 rounded border-[#E2E8F0] text-pondok-900 focus:ring-pondok-900"
                                 >
                                 <div>
                                     <p class="text-sm font-medium text-[#111827]">{{ $permission->name }}</p>

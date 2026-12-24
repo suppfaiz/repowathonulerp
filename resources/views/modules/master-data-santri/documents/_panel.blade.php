@@ -37,7 +37,7 @@
                         @can('view', $doc)
                             <a
                                 href="{{ route('master-data.documents.download', $doc) }}"
-                                class="inline-flex items-center gap-1 rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs font-medium text-[#142B4B] hover:bg-[#F1F5F9]"
+                                class="inline-flex items-center gap-1 rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs font-medium text-pondok-900 hover:bg-[#F1F5F9]"
                             >
                                 <x-icon name="download" class="h-3.5 w-3.5" />
                                 Unduh

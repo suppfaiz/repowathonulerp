@@ -31,12 +31,12 @@
 
             @if ($activeBatch)
                 <div class="mt-4 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 space-y-2">
-                    <div class="flex items-center justify-between text-xs font-semibold text-[#142B4B]">
+                    <div class="flex items-center justify-between text-xs font-semibold text-pondok-900">
                         <span>Progres Batch Aktif</span>
                         <span>{{ $activeBatch->processed_count }} / {{ $activeBatch->total_count }} ({{ $activeBatch->progressPercent() }}%)</span>
                     </div>
                     <div class="h-2 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
-                        <div class="h-full bg-[#142B4B] transition-all" style="width: {{ $activeBatch->progressPercent() }}%"></div>
+                        <div class="h-full bg-pondok-900 transition-all" style="width: {{ $activeBatch->progressPercent() }}%"></div>
                     </div>
 
                     @if ($activeBatch->status !== \App\Modules\RaporOnline\Models\ReportCardPdfBatch::STATUS_COMPLETED)
@@ -94,7 +94,7 @@
                                                 <x-ui.button type="submit" size="sm" variant="secondary">Proses Chunk</x-ui.button>
                                             </form>
                                         @elseif ($batch->archive_path)
-                                            <a href="{{ route('report-cards.batches.download', $batch) }}" class="inline-flex items-center rounded-lg bg-[#142B4B] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#0F2038]">Unduh ZIP</a>
+                                            <a href="{{ route('report-cards.batches.download', $batch) }}" class="inline-flex items-center rounded-lg bg-pondok-900 px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#064735]">Unduh ZIP</a>
                                         @else
                                             <span class="text-[#94A3B8]">Kedaluwarsa</span>
                                         @endif

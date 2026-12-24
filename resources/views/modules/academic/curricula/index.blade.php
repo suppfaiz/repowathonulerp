@@ -71,7 +71,7 @@
                                 </select>
                             </div>
                             <label class="inline-flex items-center gap-2 text-xs text-[#111827]">
-                                <input type="checkbox" name="is_active" value="1" checked class="rounded border-[#E2E8F0] text-[#142B4B]" />
+                                <input type="checkbox" name="is_active" value="1" checked class="rounded border-[#E2E8F0] text-pondok-900" />
                                 Kurikulum aktif digunakan
                             </label>
                             <x-ui.button type="submit" variant="primary" class="w-full justify-center">Simpan Kurikulum</x-ui.button>
@@ -141,7 +141,7 @@
                             <div class="flex flex-wrap items-start justify-between gap-2">
                                 <div>
                                     <div class="flex flex-wrap items-center gap-2">
-                                        <span class="rounded bg-[#E6ECF4] px-2 py-0.5 font-mono text-xs font-semibold text-[#142B4B]">{{ $curriculum->code }}</span>
+                                        <span class="rounded bg-pondok-100 px-2 py-0.5 font-mono text-xs font-semibold text-pondok-900">{{ $curriculum->code }}</span>
                                         <h2 class="text-base font-bold text-[#111827]">{{ $curriculum->name }}</h2>
                                         <x-ui.badge variant="info">{{ $tracks[$curriculum->track] ?? $curriculum->track }}</x-ui.badge>
                                         <x-ui.badge :variant="$curriculum->is_active ? 'success' : 'warning'">
@@ -177,7 +177,7 @@
                                         <tbody class="divide-y divide-[#E2E8F0]">
                                             @foreach ($curriculum->subjects as $subject)
                                                 <tr x-data="{ editingSubj: false }">
-                                                    <td class="py-2 pr-3 font-mono text-xs font-semibold text-[#142B4B]">{{ $subject->code }}</td>
+                                                    <td class="py-2 pr-3 font-mono text-xs font-semibold text-pondok-900">{{ $subject->code }}</td>
                                                     <td class="py-2 pr-3 font-medium text-[#111827]">
                                                         {{ $subject->name }}
                                                         @can('subjects.manage')

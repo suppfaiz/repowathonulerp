@@ -4,6 +4,7 @@ namespace App\Modules\WebsiteCms\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Modules\WebsiteCms\Models\CmsPost;
+use App\Modules\WebsiteCms\Services\ChatSchema;
 use App\Modules\WebsiteCms\Services\PublicWebsiteService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -21,7 +22,10 @@ class PublicWebsiteController extends Controller
 
     public function home(): View
     {
-        return view('modules.website-cms.public.home', $this->publicWebsiteService->homeData());
+        return view('modules.website-cms.public.home', [
+            ...$this->publicWebsiteService->homeData(),
+            'chatReady' => ChatSchema::ready(),
+        ]);
     }
 
     public function profile(): View

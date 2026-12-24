@@ -53,7 +53,7 @@
                 type="button"
                 @click="confirm()"
                 class="inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-xs font-medium text-[#FFFFFF] transition-colors"
-                :class="variant === 'primary' ? 'bg-[#142B4B] hover:bg-[#0F213A]' : 'bg-[#DC2626] hover:bg-[#B91C1C]'"
+                :class="variant === 'primary' ? 'bg-pondok-900 hover:bg-pondok-950' : 'bg-[#DC2626] hover:bg-[#B91C1C]'"
                 x-text="confirmLabel"
             ></button>
         </div>
