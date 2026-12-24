@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Modules\CoreSystem\Models\Permission;
 use App\Modules\CoreSystem\Models\Role;
+use App\Modules\Inventaris\Services\AssetSetup;
 use Illuminate\Database\Seeder;
 
 /**
@@ -176,5 +177,7 @@ class RolePermissionSeeder extends Seeder
             }
             $role->permissions()->syncWithoutDetaching($syncPayload);
         }
+
+        AssetSetup::installPermissions();
     }
 }

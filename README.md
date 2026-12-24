@@ -62,3 +62,11 @@ Dashboard pemegang izin melihat backup merangkum peristiwa selama 24 jam. Periks
 ### Retensi chat
 
 Sejak 30 hari setelah ditandai selesai, chat dan pesannya masuk antrean penghapusan permanen. Scheduler memproses maksimal 500 percakapan per jam. Tanpa cron, kunjungan ke beranda atau halaman admin Live Chat memicu pemeriksaan setelah respons, maksimal sekali per jam. Tanpa kunjungan maupun cron, pembersihan menunggu kunjungan berikutnya. Chat aktif tetap disimpan. Salinan dalam backup yang sudah ada mengikuti siklus retensi backup.
+
+## Aset Pondok
+
+Untuk instalasi lama, setelah **Update from Remote** pada branch **cpanel**, masuk sebagai Super Administrator. Buka **Master Data → Aset Pondok** dan klik **Aktifkan Inventaris** satu kali. ERP membuat tabel inventory_assets dan dua izin inventaris. Pengguna database memerlukan izin CREATE. Instalasi baru dari Mulai.html sudah menyertakan tabel dan izin ini. Jangan mengimpor ulang database awal ke instalasi lama.
+
+Super Administrator dan Administrator Pondok dapat mengelola inventaris. Bendahara dan Pengasuh dapat melihat detail serta mengekspor CSV. Sesuaikan izin di **Sistem & Keamanan → Peran & Hak Akses**. Izin kelola mencakup akses lihat. Portal santri dan wali tidak memperoleh akses inventaris.
+
+Gunakan kode unik per barang atau kelompok barang yang memiliki kondisi, lokasi, dan harga satuan sama. Jika kode kosong saat menambah aset, ERP membuatnya otomatis. Kosongkan harga yang belum diketahui. Ringkasan menjumlahkan harga satuan dikali jumlah unit untuk data yang memiliki harga. Filter berlaku pada ringkasan, daftar, dan ekspor CSV. Aset yang diarsipkan disimpan bersama riwayatnya dan dapat dipulihkan melalui tab Arsip.
