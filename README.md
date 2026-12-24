@@ -1,4 +1,4 @@
-# ERP Wathonul di cPanel lewat Git
+# ERP Wathonnul Quran di cPanel lewat Git
 
 Gunakan branch **cpanel** untuk instalasi dan pembaruan. Dependensi produksi dan aset sudah dibangun. Fitur Git Version Control di hosting harus mengizinkan pemilihan branch dan Update from Remote. Jika tidak tersedia, minta penyedia hosting mengaktifkannya. Pengelola situs tidak perlu membuka Terminal.
 

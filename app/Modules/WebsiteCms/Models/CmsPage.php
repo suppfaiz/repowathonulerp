@@ -3,6 +3,7 @@
 namespace App\Modules\WebsiteCms\Models;
 
 use App\Modules\CoreSystem\Models\User;
+use App\Modules\SystemSettingsAudit\Models\Setting;
 use App\Modules\WebsiteCms\Models\Concerns\HasPublicId;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -66,6 +67,21 @@ class CmsPage extends Model
             'sort_order' => 'integer',
             'published_at' => 'datetime',
         ];
+    }
+
+    public static function defaultProfile(string $name = Setting::DEFAULT_NAME): string
+    {
+        return '<p>'.e($name).' berdiri sebagai pusat tafaqquh fid-din dan pembinaan karakter santri yang mengintegrasikan penguasaan kitab kuning, sains modern, bahasa Arab/Inggris, serta kemandirian hidup.</p>';
+    }
+
+    public function getContentAttribute(?string $value): ?string
+    {
+        // Only replace the exact starter paragraph, never edited CMS copy.
+        if ($this->section_key === 'profil' && $value === self::defaultProfile('Pondok Pesantren Wathonul')) {
+            return self::defaultProfile();
+        }
+
+        return $value;
     }
 
     public function scopePublished(Builder $query): Builder
