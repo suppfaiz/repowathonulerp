@@ -9,7 +9,8 @@
         <div class="phone-width">
             <div class="phone-top">
                 <div class="phone-brand">
-                    <img src="{{ $hasLogo ? route('branding.asset', 'logo') : asset('images/pesantren/emblem.svg') }}" alt="" width="38" height="38">
+                    <img src="{{ $logoUrl }}" alt="" width="44" height="44"
+                        @if (empty($settings['branding.logo_path'])) style="background: transparent; padding: 0; border-radius: 0; width: 44px; height: 44px" @endif>
                     <div class="min-w-0">
                         <strong class="truncate">{{ $pondokShort }}</strong>
                         <p>{{ now($timezone)->locale('id')->translatedFormat('l, j F Y') }}</p>

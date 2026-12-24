@@ -9,7 +9,7 @@
     $settings = app(\App\Modules\SystemSettingsAudit\Services\SettingService::class)->all();
     $pondokShort = $settings['pondok.short_name'] ?? 'ERP Pesantren';
     $timezone = $settings['pondok.timezone'] ?? 'Asia/Jakarta';
-    $hasLogo = ! empty($settings['branding.logo_path']);
+    $logoUrl = ! empty($settings['branding.logo_path']) ? route('branding.asset', 'logo') : route('branding.emblem');
     $hasFavicon = ! empty($settings['branding.favicon_path']);
     $navigation = $user ? app(\App\Support\Navigation\SidebarRegistry::class)->forUser($user) : [];
     $mobile = app(\App\Support\Navigation\MobileNavigation::class)->fromSections($navigation);
@@ -44,9 +44,7 @@
     </script>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title }} — {{ $pondokShort }}</title>
-    @if ($hasFavicon)
-        <link rel="icon" href="{{ route('branding.asset', 'favicon') }}">
-    @endif
+    <link rel="icon" href="{{ $hasFavicon ? route('branding.asset', 'favicon') : route('branding.emblem') }}">
     @if (public_path() !== base_path('public'))
         {{-- On split cPanel installations the public copy can lag behind the Git release.
              Load these two small, import-free modules from the same release as the templates. --}}

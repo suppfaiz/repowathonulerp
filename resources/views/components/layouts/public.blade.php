@@ -12,7 +12,7 @@
     $pondokAddress = $settings['pondok.address'] ?? '';
     $pondokPhone = $settings['pondok.phone'] ?? '';
     $pondokEmail = $settings['pondok.email'] ?? '';
-    $hasLogo = ! empty($settings['branding.logo_path']);
+    $logoUrl = ! empty($settings['branding.logo_path']) ? route('branding.asset', 'logo') : route('branding.emblem');
     $hasFavicon = ! empty($settings['branding.favicon_path']);
     $resolvedDescription = $metaDescription ?: "Website resmi {$pondokName}. Informasi profil, program pendidikan, berita, galeri, pengumuman, dan Pendaftaran Santri Baru (PPDB Online).";
     $resolvedCanonical = $canonicalUrl ?: url()->current();
@@ -43,11 +43,7 @@
     <meta property="og:description" content="{{ $resolvedDescription }}">
     <meta property="og:type" content="{{ $ogType }}">
     <meta property="og:url" content="{{ $resolvedCanonical }}">
-    @if ($hasFavicon && Route::has('branding.asset'))
-        <link rel="icon" href="{{ route('branding.asset', 'favicon') }}">
-    @else
-        <link rel="icon" href="{{ asset('images/pesantren/emblem.svg') }}">
-    @endif
+    <link rel="icon" href="{{ $hasFavicon ? route('branding.asset', 'favicon') : route('branding.emblem') }}">
     @if (public_path() !== base_path('public'))
         {{-- The separate cPanel document root may still contain the previous public stylesheet. --}}
         @vite(['resources/css/app.css', 'resources/js/public.js'])
@@ -62,8 +58,7 @@
     <header class="site-header">
         <div class="site-width header-inner">
             <a href="{{ route('home') }}" class="brand" aria-label="{{ $pondokName }}">
-                <img src="{{ $hasLogo && Route::has('branding.asset') ? route('branding.asset', 'logo') : asset('images/pesantren/emblem.svg') }}"
-                    width="52" height="54" alt="">
+                <img src="{{ $logoUrl }}" width="46" height="46" alt="">
                 <span>
                     @if ($brandName !== $pondokName)
                         <small>Pondok Pesantren</small>

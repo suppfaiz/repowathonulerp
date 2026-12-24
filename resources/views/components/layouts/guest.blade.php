@@ -8,7 +8,7 @@
     $settings = app(\App\Modules\SystemSettingsAudit\Services\SettingService::class)->all();
     $pondokName = $settings['pondok.name'] ?? config('app.name', 'Pondok Pesantren');
     $pondokMotto = $settings['pondok.motto'] ?? '';
-    $emblem = asset('images/pesantren/emblem.svg');
+    $emblem = route('branding.emblem');
 @endphp
 
 <!DOCTYPE html>
