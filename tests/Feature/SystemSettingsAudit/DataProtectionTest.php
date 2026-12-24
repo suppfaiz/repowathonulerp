@@ -42,6 +42,20 @@ class DataProtectionTest extends TestCase
         return $user;
     }
 
+    public function test_backup_page_remains_available_when_the_host_blocks_optional_checks(): void
+    {
+        $this->mock(ClamScanner::class)->shouldReceive('available')->once()
+            ->andThrow(new \RuntimeException('Socket restricted by hosting'));
+
+        $this->actingAs($this->user('super-administrator'))->get('/system/backups')
+            ->assertOk()
+            ->assertSee('Jalankan Backup Sekarang')
+            ->assertSee('Riwayat Eksekusi Backup')
+            ->assertSee('schedule:run')
+            ->assertDontSee('Socket restricted by hosting')
+            ->assertViewHas('checks', fn (array $checks) => $checks['Antivirus ClamAV dapat dihubungi'] === false);
+    }
+
     public function test_private_bytes_are_encrypted_and_ppdb_conversion_rebinds_the_storage_path(): void
     {
         $storage = app(PrivateStorageService::class);
