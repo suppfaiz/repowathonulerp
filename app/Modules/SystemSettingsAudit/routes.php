@@ -7,6 +7,9 @@ use App\Modules\SystemSettingsAudit\Http\Controllers\EmailVerificationSettingCon
 use App\Modules\SystemSettingsAudit\Http\Controllers\SettingController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/images/pesantren/wathonul-quran.png', [BrandingAssetController::class, 'emblem'])
+    ->name('branding.emblem');
+
 Route::get('/branding/{asset}', [BrandingAssetController::class, 'show'])
     ->whereIn('asset', ['logo', 'favicon'])
     ->name('branding.asset');

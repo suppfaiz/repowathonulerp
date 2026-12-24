@@ -24,6 +24,20 @@ class SettingsAndUploadTest extends TestCase
         Storage::fake('local');
     }
 
+    public function test_default_emblem_is_transparent_and_available_with_a_separate_document_root(): void
+    {
+        $url = route('branding.emblem');
+        $this->get('/')->assertOk()->assertSee('src="'.$url.'"', false);
+        $this->get('/login')->assertOk()->assertSee('src="'.$url.'"', false);
+        $this->actingAs($this->createUserWithRole('administrator-pondok'))
+            ->get('/dashboard')->assertOk()->assertSee('src="'.$url.'"', false);
+
+        $this->app->usePublicPath(Storage::disk('local')->path('empty-public'));
+        $response = $this->get($url)->assertOk()->assertHeader('Content-Type', 'image/png');
+        $image = imagecreatefrompng($response->getFile()->getPathname());
+        $this->assertSame(127, imagecolorsforindex($image, imagecolorat($image, 0, 0))['alpha']);
+    }
+
     public function test_authorized_admin_can_update_pondok_settings_and_upload_valid_logo(): void
     {
         $admin = $this->createUserWithRole('administrator-pondok');
@@ -57,6 +71,7 @@ class SettingsAndUploadTest extends TestCase
         Storage::disk('local')->assertExists($logoPath);
 
         $this->get('/branding/logo')->assertOk();
+        $this->get('/')->assertOk()->assertSee('src="'.route('branding.asset', 'logo').'"', false);
 
         $audit = AuditLog::query()->where('event', 'setting.updated')->latest('created_at')->first();
         $this->assertNotNull($audit);

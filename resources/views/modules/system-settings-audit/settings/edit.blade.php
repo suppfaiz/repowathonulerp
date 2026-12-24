@@ -70,14 +70,13 @@
         <x-ui.card title="Branding & Logo Resmi" subtitle="Berkas disimpan aman di penyimpanan privat tanpa memerlukan symlink publik.">
             <div class="grid gap-6 sm:grid-cols-2">
                 <div class="space-y-3">
-                    @if (!empty($settings['branding.logo_path']))
-                        <img src="{{ route('branding.asset', 'logo') }}" alt="Logo Pondok" class="h-16 w-16 rounded-lg border border-[#E2E8F0] object-contain p-1">
-                        @if ($canUpdate)
-                            <label class="flex items-center gap-2 text-sm text-red-700">
-                                <input type="checkbox" name="remove_logo" value="1" @checked(old('remove_logo'))>
-                                Hapus logo dan gunakan ikon bawaan
-                            </label>
-                        @endif
+                    <img src="{{ !empty($settings['branding.logo_path']) ? route('branding.asset', 'logo') : route('branding.emblem') }}"
+                        alt="Logo Pondok" class="h-16 w-16 rounded-lg border border-[#E2E8F0] object-contain p-1">
+                    @if ($canUpdate && !empty($settings['branding.logo_path']))
+                        <label class="flex items-center gap-2 text-sm text-red-700">
+                            <input type="checkbox" name="remove_logo" value="1" @checked(old('remove_logo'))>
+                            Hapus logo dan gunakan logo bawaan
+                        </label>
                     @endif
                     <x-ui.form-field label="Unggah Logo Pondok (PNG/JPG/WebP, maks 2 MB)" name="logo">
                         <input id="logo" name="logo" type="file" accept="image/png,image/jpeg,image/webp" @disabled(!$canUpdate) class="block w-full text-xs text-[#64748B]">
@@ -85,14 +84,13 @@
                 </div>
 
                 <div class="space-y-3">
-                    @if (!empty($settings['branding.favicon_path']))
-                        <img src="{{ route('branding.asset', 'favicon') }}" alt="Favicon Pondok" class="h-10 w-10 rounded border border-[#E2E8F0] object-contain p-1">
-                        @if ($canUpdate)
-                            <label class="flex items-center gap-2 text-sm text-red-700">
-                                <input type="checkbox" name="remove_favicon" value="1" @checked(old('remove_favicon'))>
-                                Hapus favicon dan gunakan ikon bawaan
-                            </label>
-                        @endif
+                    <img src="{{ !empty($settings['branding.favicon_path']) ? route('branding.asset', 'favicon') : route('branding.emblem') }}"
+                        alt="Favicon Pondok" class="h-10 w-10 rounded border border-[#E2E8F0] object-contain p-1">
+                    @if ($canUpdate && !empty($settings['branding.favicon_path']))
+                        <label class="flex items-center gap-2 text-sm text-red-700">
+                            <input type="checkbox" name="remove_favicon" value="1" @checked(old('remove_favicon'))>
+                            Hapus favicon dan gunakan ikon bawaan
+                        </label>
                     @endif
                     <x-ui.form-field label="Unggah Favicon (PNG/ICO, maks 512 KB)" name="favicon">
                         <input id="favicon" name="favicon" type="file" accept="image/png,image/x-icon" @disabled(!$canUpdate) class="block w-full text-xs text-[#64748B]">

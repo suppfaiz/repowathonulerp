@@ -74,7 +74,8 @@ def render(sql):
     config = Path('.env.production.example').read_text().split('# Hanya untuk')[0].rstrip() + '\n'
     data = json.dumps({'sql': sql, 'env': config}).replace('<', r'\u003c')
     html = (source / 'setup.html').read_text()
-    html = html.replace('<!--EMBLEM-->', Path('public/images/pesantren/emblem.svg').read_text())
+    emblem = Path('public/images/pesantren/wathonul-quran.png').read_bytes()
+    html = html.replace('<!--EMBLEM-->', base64.b64encode(emblem).decode('ascii'))
     html = html.replace('/*BCRYPT*/', Path('node_modules/bcryptjs/umd/index.js').read_text())
     html = html.replace('/*DATA*/null', data)
     destination.write_text(html)

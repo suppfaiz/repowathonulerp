@@ -99,7 +99,7 @@ Lihat [rekaman navigasi HP](screenshots/navigasi-mobile.mp4). Contoh dengan data
 ### Website publik dan PPDB
 
 - Beranda, halaman PPDB, dan formulir memakai gelombang aktif yang sama. Jika beberapa gelombang aktif pada tanggal yang sama, sistem memilih gelombang yang terakhir dibuat. Formulir tersedia selama kuota belum penuh dan ada unit pendidikan aktif. Cek status tetap tersedia selama pendaftaran ditutup.
-- Logo dari pengaturan pondok menggantikan lambang bawaan di `public/images/pesantren/emblem.svg`. Foto beranda dan galeri bawaan memakai berkas WebP di direktori yang sama.
+- Logo dari pengaturan pondok menggantikan lambang bawaan di `public/images/pesantren/wathonul-quran.png`. Foto beranda dan galeri bawaan memakai berkas WebP di direktori yang sama.
 - Font Lora dan Plus Jakarta Sans disimpan bersama lisensinya di `resources/fonts`. Vite menyertakan font pada hasil build sehingga browser tidak perlu menghubungi layanan font eksternal.
 - Setelah mengubah aset, jalankan `npm run build`. Sertakan `public/build` dan `public/images/pesantren` saat deploy.
 

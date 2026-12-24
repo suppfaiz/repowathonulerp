@@ -16,7 +16,7 @@
     x-data="{ query: '', get term() { return this.query.trim().toLowerCase() }, matches(text) { return text.toLowerCase().includes(this.term) } }"
     @keydown.window="if ($event.key === '/' && !$event.metaKey && !$event.ctrlKey && !$event.altKey && $el.offsetWidth && !$event.target.closest('input, textarea, select, [contenteditable]')) { $event.preventDefault(); $refs.search.focus() }">
     <a wire:navigate href="{{ route('dashboard') }}" class="desk-brand">
-        <img src="{{ $hasLogo ? route('branding.asset', 'logo') : asset('images/pesantren/emblem.svg') }}" alt="" width="40" height="40">
+        <img src="{{ $logoUrl }}" alt="" width="44" height="44">
         <div class="min-w-0">
             <strong class="block truncate">{{ $pondokShort }}</strong>
             <span>ERP Pondok Pesantren</span>
