@@ -31,6 +31,29 @@ class WebsiteChatTest extends TestCase
         return $user;
     }
 
+    public function test_cleanup_only_removes_chats_closed_for_at_least_thirty_days_and_their_messages(): void
+    {
+        $this->freezeTime();
+        $chat = app(WebsiteChat::class);
+        $old = $chat->send(null, 'Selesai');
+        $chat->close($old, $chat->thread($old)['messages'][0]['id']);
+        $active = $chat->send(null, 'Aktif');
+        $this->travel(29)->days();
+        $recent = $chat->send(null, 'Baru selesai');
+        $chat->close($recent, $chat->thread($recent)['messages'][0]['id']);
+        $this->assertSame(0, $chat->pruneClosed());
+        $this->travel(1)->day();
+        $this->withSession(['website_chat_id' => $old])->get('/')->assertOk();
+        $this->assertDatabaseMissing('website_chats', ['id' => $old]);
+        $this->assertDatabaseMissing('website_chat_messages', ['chat_id' => $old]);
+        $this->assertDatabaseHas('website_chat_messages', ['chat_id' => $active]);
+        $this->assertDatabaseHas('website_chat_messages', ['chat_id' => $recent]);
+        $this->assertSame(0, $chat->pruneClosed());
+        $this->getJson('/chat')->assertOk()->assertJsonPath('thread', null);
+        $this->postJson('/chat', ['body' => 'Mulai lagi'])->assertOk();
+        $this->assertDatabaseCount('website_chats', 3);
+    }
+
     public function test_chat_is_scoped_to_the_visitor_session_and_only_an_admin_can_reply(): void
     {
         $this->get('/')->assertOk()->assertSee('data-open-chat', false);

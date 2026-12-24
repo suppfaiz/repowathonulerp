@@ -129,7 +129,7 @@ class StudentController extends Controller
     {
         Gate::authorize('viewPhoto', $student);
 
-        if (! $student->photo_path) {
+        if (! $student->photo_path || ! str_starts_with($student->photo_path, 'students/photos/')) {
             abort(404);
         }
 

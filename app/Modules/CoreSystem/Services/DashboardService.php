@@ -328,6 +328,7 @@ class DashboardService
                 ->get(['public_id', 'title', 'published_at']);
 
         return [
+            'securityAlerts' => $user->can('backups.view') ? \App\Modules\SystemSettingsAudit\Services\ProtectionStatus::alerts() : [],
             'pendingChats' => $user->can('manage-website-chat') && ChatSchema::ready() ? WebsiteChat::pendingCount() : 0,
             'announcements' => $announcements,
             'isAdminViewer' => $isAdminViewer,

@@ -67,6 +67,15 @@ class PpdbApplicantAdminController extends Controller
         $ppdbApplicantDocument->loadMissing('applicant');
         Gate::authorize('downloadDocument', $ppdbApplicantDocument->applicant);
 
+        abort_unless(str_starts_with($ppdbApplicantDocument->file_path, 'ppdb/documents/'), 404);
+        app(\App\Modules\SystemSettingsAudit\Services\AuditLogService::class)->record(
+            'ppdb.document_downloaded',
+            'ppdb',
+            'Unduhan berkas PPDB diizinkan.',
+            auditableType: PpdbApplicantDocument::class,
+            auditableId: (string) $ppdbApplicantDocument->id,
+        );
+
         return $this->privateStorage->streamPrivateFile(
             $ppdbApplicantDocument->file_path,
             $ppdbApplicantDocument->original_filename,

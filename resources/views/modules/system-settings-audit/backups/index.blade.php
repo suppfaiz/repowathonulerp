@@ -2,7 +2,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
             <h1 class="text-xl font-bold text-[#111827]">Backup &amp; Pemulihan Data</h1>
-            <p class="text-sm text-[#64748B]">Cadangan database dan berkas privat tersimpan aman di private storage tanpa akses web langsung.</p>
+            <p class="text-sm text-[#64748B]">Kelola cadangan database, berkas privat dan pemeriksaan keamanan hosting.</p>
         </div>
 
         @can('run', \App\Modules\SystemSettingsAudit\Models\BackupLog::class)
@@ -22,7 +22,7 @@
                     <div class="w-full max-w-md rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 shadow-lg">
                         <h3 class="text-base font-semibold text-[#111827]">Konfirmasi Backup Manual</h3>
                         <p class="mt-1.5 text-sm text-[#64748B]">
-                            Sistem akan mengekspor dump database dan berkas branding privat ke arsip ZIP terenkapsulasi di storage privat.
+                            Database dan berkas privat akan disimpan dalam arsip ZIP dengan enkripsi AES-256. Simpan kata sandi ZIP dan salinan .env secara terpisah.
                         </p>
                         <div class="mt-4 flex justify-end gap-2">
                             <x-ui.button type="button" variant="secondary" x-on:click="confirmBackup = false">
@@ -41,6 +41,8 @@
         @endcan
     </div>
 
+    @include('modules.system-settings-audit.backups.protection')
+
     <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
         <x-ui.card title="Jadwal Otomatis" subtitle="Konfigurasi Scheduler">
             <div class="flex items-center justify-between">
@@ -56,7 +58,7 @@
 
         <x-ui.card title="Retensi Arsip" subtitle="Pembersihan Otomatis">
             <div class="text-lg font-bold text-[#111827]">{{ $retentionDays }} Hari</div>
-            <div class="text-xs text-[#64748B]">Arsip melewati batas retensi otomatis dihapus dari private disk.</div>
+            <div class="text-xs text-[#64748B]">Arsip kedaluwarsa dihapus saat backup berikutnya berhasil.</div>
         </x-ui.card>
 
         <x-ui.card title="Backup Berhasil Terakhir" subtitle="Status Cadangan">
@@ -84,9 +86,9 @@
         <x-ui.card title="Panduan Pemulihan (Restore)" subtitle="Prosedur darurat cPanel">
             <ol class="list-decimal space-y-1 pl-4 text-xs text-[#64748B]">
                 <li>Unduh arsip <code>.zip</code> oleh Super Administrator atau salin berkas dari <code>storage/app/private/backups/</code>.</li>
-                <li>Ekstrak arsip: berkas <code>database.sql</code> berisi struktur &amp; seluruh data tabel.</li>
+                <li>Ekstrak di perangkat tepercaya dengan aplikasi yang mendukung ZIP AES-256 dan kata sandi saat backup dibuat.</li>
                 <li>Impor <code>database.sql</code> melalui <strong>phpMyAdmin</strong> pada cPanel ke database target.</li>
-                <li>Salin kembali isi direktori <code>private-files/</code> ke <code>storage/app/private/</code> jika aset branding/dokumen privat ikut dipulihkan.</li>
+                <li>Salin kembali isi direktori <code>private-files/</code> ke <code>storage/app/private/</code> tanpa mengubah nama atau jalur berkas. Gunakan kembali <code>APP_KEY</code> asli beserta kunci sebelumnya.</li>
             </ol>
         </x-ui.card>
     </div>

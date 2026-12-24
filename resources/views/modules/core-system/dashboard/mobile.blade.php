@@ -32,6 +32,7 @@
     </div>
 
     <div class="phone-width phone-content">
+        @include('modules.core-system.dashboard.security-notice')
         @include('modules.website-cms.chat.notice')
         <section class="phone-card phone-overview">
             <div class="phone-section-heading">

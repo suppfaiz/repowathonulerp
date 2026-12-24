@@ -6,6 +6,9 @@
                 <span data-pending aria-live="polite"></span>
             @endif
         </div>
+        @if ($ready)
+            <p class="text-xs text-[#64748B]">Percakapan dan pesan dihapus otomatis 30 hari setelah ditandai selesai.</p>
+        @endif
         @if (!$ready)
             <form class="wc-install" method="POST" action="{{ route('cms.admin.chat.activate') }}">
                 @csrf

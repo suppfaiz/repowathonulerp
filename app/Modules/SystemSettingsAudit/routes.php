@@ -28,6 +28,10 @@ Route::middleware(['auth', 'verified.active', 'mfa.verified', 'force.password.ch
     Route::get('/system/audit-logs', [AuditLogController::class, 'index'])->name('system.audit-logs.index');
 
     Route::get('/system/backups', [BackupController::class, 'index'])->name('system.backups.index');
+    Route::post('/system/backups/recovery-key', [BackupController::class, 'recoveryKey'])
+        ->middleware('throttle:5,15,backup-key')->name('system.backups.key');
+    Route::post('/system/backups/protect-existing', [BackupController::class, 'protectExisting'])
+        ->middleware('throttle:5,1,backup-protect')->name('system.backups.protect');
     Route::post('/system/backups/run', [BackupController::class, 'run'])->name('system.backups.run');
     Route::get('/system/backups/{backupLog}/download', [BackupController::class, 'download'])->name('system.backups.download');
 });

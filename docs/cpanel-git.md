@@ -42,3 +42,23 @@ Kode berlaku 5 menit, sekali pakai. Pengiriman ulang tersedia setelah 60 detik. 
 Clone ke folder baru yang kosong. Sebelum beralih, buat backup, hentikan sementara perubahan data dan salin .env lama serta isi storage/app/private ke lokasi yang sama di folder baru. Pertahankan APP_KEY dan database lama, periksa kompatibilitas skema serta izin file. Jangan jalankan Mulai.html atau impor SQL awal. Pindahkan Document Root dan jalur cron setelah siap. Simpan instalasi lama untuk pemulihan.
 
 Panduan menu tersedia di [dokumentasi Git Version Control cPanel](https://docs.cpanel.net/cpanel/files/git-version-control/).
+
+## Perlindungan data setelah pembaruan
+
+Rilis keamanan ini tidak membutuhkan tabel baru. Simpan salinan `.env` asli di tempat aman sebelum memperbarui. Jangan membuat ulang `APP_KEY`. Pilih **Update from Remote** di branch **cpanel**. Buka **Sistem & Keamanan → Backup & Pemulihan** sebagai Super Administrator.
+
+1. Tinjau **Perlindungan data**. Pastikan domain HTTPS, mode produksi tanpa debug, `.env` berizin 0600, dan folder aplikasi privat di luar semua document root. Hindari tautan dari folder web ke storage. Bila PHP berjalan sebagai pemilik akun, gunakan 0700 untuk `storage/app/private` dan pastikan masih bisa ditulis PHP. Pemeriksaan ERP hanya melihat konfigurasi yang dapat diakses proses PHP.
+2. **Unduh kata sandi ZIP** dengan konfirmasi kata sandi akun. Simpan di pengelola kata sandi, terpisah dari backup. Hapus salinan teks dari folder unduhan. Jalankan backup baru. Jika AES-256 tidak didukung, minta hosting mengaktifkan dukungan enkripsi dan dekripsi AES-256 pada ekstensi ZIP PHP. Proses akan gagal tanpa membuat arsip terbuka.
+3. Unduh dan uji arsip di perangkat tepercaya menggunakan aplikasi ZIP yang mendukung AES-256. Isi arsip terenkripsi, nama entri masih dapat terlihat. Arsip lama tetap dalam format asal hingga kedaluwarsa dan dibersihkan saat backup berikutnya berhasil. Simpan semua salinan di lokasi terbatas.
+4. Buka **Enkripsi dokumen lama** setelah menyimpan backup baru, kata sandi ZIP dan `.env`. Jalankan bertahap saat trafik rendah hingga antrean kosong. Proses menangani maksimal 10 berkas per klik. Periksa ruang disk karena berkas terenkripsi memerlukan ruang tambahan. Unggahan privat baru langsung dienkripsi. Gambar publik CMS dan logo tetap dapat ditampilkan.
+5. Untuk pemulihan, gunakan kata sandi ZIP saat arsip dibuat. Impor `database.sql` melalui phpMyAdmin ke database pemulihan. Kembalikan `private-files/` ke `storage/app/private/` dengan nama dan lokasi yang sama. Pulihkan `APP_KEY` serta `APP_PREVIOUS_KEYS` yang digunakan ketika berkas disimpan. Kata sandi ZIP saja tidak membuka dokumen terenkripsi.
+
+### Antivirus dan pemantauan
+
+Minta penyedia hosting memastikan ClamAV aktif, memperbarui definisi dan memberikan jalur socket Unix lokal clamd yang boleh diakses PHP. Isi `ERP_CLAMD_SOCKET` di `.env` melalui File Manager. Jangan isi alamat situs atau server eksternal. Periksa status koneksi di ERP. Pemindaian berlaku untuk unggahan berikutnya, termasuk impor santri. Jika pemindai tidak tersedia atau hasilnya tidak pasti, berkas yang lolos validasi diterima dan dicatat sebagai `upload.unscanned`. Pindai berkas tersebut sebelum dibuka. Deteksi positif menolak penyimpanan dan mencatat `upload.blocked`.
+
+Dashboard pemegang izin melihat backup merangkum peristiwa selama 24 jam. Periksa log audit untuk detail. Ambang peringatan adalah 5 kegagalan masuk atau kode email, 3 unduhan arsip, atau satu kejadian pembatasan login, unduhan kata sandi, kegagalan backup, unggahan ditolak atau tanpa hasil pemindaian.
+
+### Retensi chat
+
+Sejak 30 hari setelah ditandai selesai, chat dan pesannya masuk antrean penghapusan permanen. Scheduler memproses maksimal 500 percakapan per jam. Tanpa cron, kunjungan ke beranda atau halaman admin Live Chat memicu pemeriksaan setelah respons, maksimal sekali per jam. Tanpa kunjungan maupun cron, pembersihan menunggu kunjungan berikutnya. Chat aktif tetap disimpan. Salinan dalam backup yang sudah ada mengikuti siklus retensi backup.

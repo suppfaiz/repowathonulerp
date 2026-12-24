@@ -8,6 +8,7 @@ use App\Modules\MasterDataSantri\Models\PersonDocument;
 use App\Modules\MasterDataSantri\Models\Student;
 use App\Modules\PpdbOnline\Models\PpdbApplicant;
 use App\Modules\SystemSettingsAudit\Services\AuditLogService;
+use App\Modules\SystemSettingsAudit\Services\DocumentVault;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -19,6 +20,7 @@ use Illuminate\Validation\ValidationException;
 class PpdbConversionService
 {
     public function __construct(
+        private readonly DocumentVault $vault,
         private readonly AuditLogService $auditLogService,
     ) {
     }
@@ -61,8 +63,8 @@ class PpdbConversionService
                 $photoDoc = $locked->documents->firstWhere('category', 'pas_foto');
                 if ($photoDoc && Storage::disk('local')->exists($photoDoc->file_path)) {
                     $ext = pathinfo($photoDoc->file_path, PATHINFO_EXTENSION) ?: 'jpg';
-                    $targetPhoto = 'students/photos/ppdb-'.strtolower((string) Str::ulid()).'.'.$ext;
-                    Storage::disk('local')->copy($photoDoc->file_path, $targetPhoto);
+                    $targetPhoto = 'students/photos/ppdb-'.strtolower((string) Str::ulid()).'-sealed.'.$ext;
+                    $this->vault->copy($photoDoc->file_path, $targetPhoto);
                     $copiedPaths[] = $targetPhoto;
                     $photoPath = $targetPhoto;
                 }
@@ -121,8 +123,8 @@ class PpdbConversionService
                         : 'lainnya';
 
                     $ext = pathinfo($doc->file_path, PATHINFO_EXTENSION) ?: 'pdf';
-                    $targetDocPath = 'documents/ppdb-conv-'.strtolower((string) Str::ulid()).'.'.$ext;
-                    Storage::disk('local')->copy($doc->file_path, $targetDocPath);
+                    $targetDocPath = 'documents/ppdb-conv-'.strtolower((string) Str::ulid()).'-sealed.'.$ext;
+                    $this->vault->copy($doc->file_path, $targetDocPath);
                     $copiedPaths[] = $targetDocPath;
 
                     PersonDocument::query()->create([

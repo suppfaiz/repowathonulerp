@@ -49,6 +49,12 @@ class ProductionReadinessTest extends TestCase
         $this->assertSame(0600, fileperms($path) & 0777);
         $zip = new ZipArchive();
         $this->assertTrue($zip->open($path));
+        $this->assertFalse($zip->getFromName('database.sql'));
+        $this->assertFalse($zip->getFromName('private-files/finance/transfers/sample.pdf'));
+        foreach ([0, 1] as $index) {
+            $this->assertSame(ZipArchive::EM_AES_256, $zip->statIndex($index)['encryption_method']);
+        }
+        $this->assertTrue($zip->setPassword(\App\Modules\SystemSettingsAudit\Services\EncryptedArchive::password()));
         $this->assertStringContainsString('CREATE TABLE', $zip->getFromName('database.sql'));
         $this->assertSame('proof', $zip->getFromName('private-files/finance/transfers/sample.pdf'));
         $this->assertSame(2, $zip->numFiles);

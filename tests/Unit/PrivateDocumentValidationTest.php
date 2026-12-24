@@ -3,6 +3,7 @@
 namespace Tests\Unit;
 
 use App\Modules\SystemSettingsAudit\Services\PrivateStorageService;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use InvalidArgumentException;
@@ -10,6 +11,8 @@ use Tests\TestCase;
 
 class PrivateDocumentValidationTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_private_storage_rejects_spoofed_php_or_html_payloads(): void
     {
         Storage::fake('local');
