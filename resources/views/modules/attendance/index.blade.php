@@ -92,7 +92,7 @@
                 <div>{{ $students->links() }}</div>
                 @can('manage', \App\Modules\AbsensiPerizinan\Models\StudentAttendance::class)
                     @if ($students->isNotEmpty())
-                        <button type="submit" class="rounded-xl bg-[#142B4B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1e3d69]">
+                        <button type="submit" class="rounded-xl bg-pondok-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#064735]">
                             Simpan Absensi Sesi Ini
                         </button>
                     @endif

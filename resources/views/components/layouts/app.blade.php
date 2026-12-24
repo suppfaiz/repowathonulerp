@@ -22,7 +22,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" media="(max-width: 1023px)" content="{{ $dashboardSummary ? '#112e55' : '#ffffff' }}">
+    <meta name="theme-color" media="(max-width: 1023px)" content="{{ $dashboardSummary ? '#064735' : '#ffffff' }}">
     {{-- Register before the first paint, including when the Vite files are still loading. --}}
     <style id="mobile-transitions" media="screen and (width < 64rem) and (prefers-reduced-motion: no-preference)">
         @view-transition { navigation: auto; }
@@ -45,17 +45,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title }} — {{ $pondokShort }}</title>
     <link rel="icon" href="{{ $hasFavicon ? route('branding.asset', 'favicon') : route('branding.emblem') }}">
-    @if (public_path() !== base_path('public'))
-        {{-- On split cPanel installations the public copy can lag behind the Git release.
-             Load these two small, import-free modules from the same release as the templates. --}}
-        @vite(['resources/css/app.css', 'resources/css/mobile.css'])
-        @unless (request()->hasHeader('X-Livewire-Navigate'))
-            <script type="module">{!! file_get_contents(resource_path('js/app.js')) !!}</script>
-            <script type="module">{!! file_get_contents(resource_path('js/mobile.js')) !!}</script>
-        @endunless
-    @else
-        @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/css/mobile.css', 'resources/js/mobile.js'])
-    @endif
+    @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/css/mobile.css', 'resources/js/mobile.js'])
     @livewireStyles
 </head>
 <body class="erp-app min-h-screen bg-[#F8FAFC] text-[#111827] antialiased">
@@ -72,11 +62,11 @@
                 <div class="flex min-w-0 items-center gap-3">
                     {{-- Breadcrumbs --}}
                     <nav aria-label="Breadcrumb" class="flex min-w-0 items-center gap-1.5 text-xs sm:text-sm">
-                        <a wire:navigate href="{{ route('dashboard') }}" class="font-medium text-[#64748B] hover:text-[#142B4B]">Beranda</a>
+                        <a wire:navigate href="{{ route('dashboard') }}" class="font-medium text-[#64748B] hover:text-pondok-900">Beranda</a>
                         @foreach ($breadcrumbs as $crumb)
                             <x-icon name="chevron-right" class="h-4 w-4 shrink-0 text-[#64748B]" />
                             @if (!empty($crumb['url']))
-                                <a href="{{ $crumb['url'] }}" class="truncate font-medium text-[#64748B] hover:text-[#142B4B]">{{ $crumb['label'] }}</a>
+                                <a href="{{ $crumb['url'] }}" class="truncate font-medium text-[#64748B] hover:text-pondok-900">{{ $crumb['label'] }}</a>
                             @else
                                 <span class="truncate font-semibold text-[#111827]">{{ $crumb['label'] }}</span>
                             @endif

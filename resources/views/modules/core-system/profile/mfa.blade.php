@@ -27,7 +27,7 @@
                         @csrf
                         @method('DELETE')
                         <x-ui.form-field label="Konfirmasi Kata Sandi untuk Menonaktifkan MFA" name="current_password" required>
-                            <input id="current_password" name="current_password" type="password" required class="w-full rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-sm focus:border-[#142B4B] focus:outline-none">
+                            <input id="current_password" name="current_password" type="password" required class="w-full rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-sm focus:border-pondok-900 focus:outline-none">
                         </x-ui.form-field>
                         <x-ui.button type="submit" variant="danger">Nonaktifkan MFA</x-ui.button>
                     </form>
@@ -50,7 +50,7 @@
                             Pindai kode QR di samping menggunakan aplikasi autentikator Anda, lalu masukkan 6 digit kode verifikasi untuk mengaktifkan MFA.
                         </p>
                         <x-ui.form-field label="Kode Verifikasi 6 Digit" name="code" required>
-                            <input id="code" name="code" type="text" inputmode="numeric" required placeholder="123456" class="w-full rounded-lg border border-[#E2E8F0] px-3.5 py-2 font-mono text-sm tracking-widest focus:border-[#142B4B] focus:outline-none">
+                            <input id="code" name="code" type="text" inputmode="numeric" required placeholder="123456" class="w-full rounded-lg border border-[#E2E8F0] px-3.5 py-2 font-mono text-sm tracking-widest focus:border-pondok-900 focus:outline-none">
                         </x-ui.form-field>
                         <x-ui.button type="submit" class="w-full">Aktifkan MFA</x-ui.button>
                     </form>

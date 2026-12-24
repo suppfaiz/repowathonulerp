@@ -68,7 +68,7 @@
                     <div class="flex flex-wrap items-start justify-between gap-3">
                         <div>
                             <div class="flex flex-wrap items-center gap-2">
-                                <span class="font-mono text-xs font-semibold text-[#142B4B] bg-[#F8FAFC] border border-[#E2E8F0] rounded px-2 py-0.5">{{ $wave->code }}</span>
+                                <span class="font-mono text-xs font-semibold text-pondok-900 bg-[#F8FAFC] border border-[#E2E8F0] rounded px-2 py-0.5">{{ $wave->code }}</span>
                                 <h2 class="text-base font-bold text-[#111827]">{{ $wave->name }}</h2>
                                 @if ($wave->is_active)
                                     <x-ui.badge tone="success">Aktif</x-ui.badge>

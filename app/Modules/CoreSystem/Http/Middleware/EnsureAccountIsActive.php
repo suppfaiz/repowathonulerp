@@ -44,7 +44,10 @@ class EnsureAccountIsActive
                 ->with('error', 'Sesi Anda telah berakhir karena tidak ada aktivitas. Silakan masuk kembali.');
         }
 
-        $request->session()->put('last_activity_at', now()->timestamp);
+        // Background inbox refreshes must not keep an unattended admin session alive.
+        if (! $request->routeIs('cms.admin.chat.inbox')) {
+            $request->session()->put('last_activity_at', now()->timestamp);
+        }
 
         return $next($request);
     }

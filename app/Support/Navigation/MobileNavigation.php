@@ -37,6 +37,7 @@ class MobileNavigation
         'report-cards.schemes.index' => ['Skema nilai', 'amber'],
         'report-cards.batches.index' => ['Cetak rapor', 'teal'],
         'cms.admin.pages.index' => ['Website', 'blue'],
+        'cms.admin.chat.index' => ['Live Chat', 'green'],
         'cms.admin.posts.index' => ['Berita', 'rose'],
         'cms.admin.gallery.index' => ['Galeri', 'violet'],
         'ppdb.admin.waves.index' => ['Gelombang', 'orange'],

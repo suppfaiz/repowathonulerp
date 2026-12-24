@@ -8,7 +8,7 @@
             <a href="{{ route('profile.password.edit') }}" class="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-xs font-medium text-[#111827] hover:bg-[#F8FAFC]">
                 Ubah Kata Sandi
             </a>
-            <a href="{{ route('profile.mfa.edit') }}" class="rounded-lg bg-[#142B4B] px-3 py-2 text-xs font-medium text-[#FFFFFF] hover:bg-[#0F213A]">
+            <a href="{{ route('profile.mfa.edit') }}" class="rounded-lg bg-pondok-900 px-3 py-2 text-xs font-medium text-[#FFFFFF] hover:bg-pondok-950">
                 Pengaturan MFA
             </a>
         </div>
@@ -22,17 +22,17 @@
                     @method('PUT')
 
                     <x-ui.form-field label="Nama Lengkap" name="name" required>
-                        <input id="name" name="name" type="text" value="{{ old('name', $user->name) }}" required class="w-full rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-sm focus:border-[#142B4B] focus:outline-none">
+                        <input id="name" name="name" type="text" value="{{ old('name', $user->name) }}" required class="w-full rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-sm focus:border-pondok-900 focus:outline-none">
                     </x-ui.form-field>
 
                     <div class="grid gap-4 sm:grid-cols-2">
                         @php($emailRequired = \App\Modules\CoreSystem\Services\EmailCodeService::enabled())
                         <x-ui.form-field label="Email" name="email" :required="$emailRequired">
-                            <input id="email" name="email" type="email" @required($emailRequired) value="{{ old('email', $user->email) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-sm focus:border-[#142B4B] focus:outline-none">
+                            <input id="email" name="email" type="email" @required($emailRequired) value="{{ old('email', $user->email) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-sm focus:border-pondok-900 focus:outline-none">
                         </x-ui.form-field>
 
                         <x-ui.form-field label="Nomor Telepon / WhatsApp" name="phone">
-                            <input id="phone" name="phone" type="text" value="{{ old('phone', $user->phone) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-sm focus:border-[#142B4B] focus:outline-none">
+                            <input id="phone" name="phone" type="text" value="{{ old('phone', $user->phone) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-sm focus:border-pondok-900 focus:outline-none">
                         </x-ui.form-field>
                     </div>
 

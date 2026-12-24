@@ -34,7 +34,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#122b4b">
+    <meta name="theme-color" content="#064735">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title }} — {{ $pondokName }}</title>
     <meta name="description" content="{{ $resolvedDescription }}">
@@ -44,13 +44,7 @@
     <meta property="og:type" content="{{ $ogType }}">
     <meta property="og:url" content="{{ $resolvedCanonical }}">
     <link rel="icon" href="{{ $hasFavicon ? route('branding.asset', 'favicon') : route('branding.emblem') }}">
-    @if (public_path() !== base_path('public'))
-        {{-- The separate cPanel document root may still contain the previous public stylesheet. --}}
-        @vite(['resources/css/app.css', 'resources/js/public.js'])
-        <style>{!! file_get_contents(resource_path('css/public.css')) !!}</style>
-    @else
-        @vite(['resources/css/app.css', 'resources/css/public.css', 'resources/js/public.js'])
-    @endif
+    @vite(['resources/css/app.css', 'resources/css/public.css', 'resources/js/public.js'])
     <style>.public-site { --site-sky: url("{{ Vite::asset('resources/images/dashboard-sky.svg') }}"); }</style>
 </head>
 <body class="public-site flex min-h-screen flex-col antialiased">

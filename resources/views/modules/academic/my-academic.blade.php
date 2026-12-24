@@ -4,7 +4,7 @@
         <p class="text-sm text-[#64748B]">
             Penempatan kelas aktif, wali kelas, jadwal pelajaran mingguan, serta riwayat rombel santri.
             @if ($activeSemester)
-                &bull; Semester Aktif: <span class="font-semibold text-[#142B4B]">{{ $activeSemester->name }}</span>
+                &bull; Semester Aktif: <span class="font-semibold text-pondok-900">{{ $activeSemester->name }}</span>
             @endif
         </p>
     </div>
@@ -38,7 +38,7 @@
                                                 <div>
                                                     <div class="flex items-center gap-2">
                                                         <x-ui.badge variant="info">{{ $enrollment->educationUnit?->code }}</x-ui.badge>
-                                                        <span class="font-bold text-[#142B4B]">{{ $enrollment->classroom?->name }}</span>
+                                                        <span class="font-bold text-pondok-900">{{ $enrollment->classroom?->name }}</span>
                                                     </div>
                                                     <p class="mt-1 text-xs text-[#64748B]">
                                                         {{ $enrollment->academicYear?->name }}
@@ -46,7 +46,7 @@
                                                     </p>
                                                 </div>
                                                 @if (Route::has('academic.schedules.pdf') && auth()->user()->can('portal.schedules.export') && auth()->user()->can('portal.schedules.view'))
-                                                    <a href="{{ route('academic.schedules.pdf', ['classroom_id' => $enrollment->classroom_id]) }}" class="text-sm font-medium text-blue-700 hover:underline">
+                                                    <a href="{{ route('academic.schedules.pdf', ['classroom_id' => $enrollment->classroom_id]) }}" class="text-sm font-medium text-emerald-700 hover:underline">
                                                         Unduh PDF
                                                     </a>
                                                 @endif
@@ -59,7 +59,7 @@
                                                         @foreach ($slots as $slot)
                                                             <div class="flex items-center justify-between text-xs text-[#475569]">
                                                                 <span>
-                                                                    <strong class="text-[#142B4B]">{{ $slot->day_label }}</strong>
+                                                                    <strong class="text-pondok-900">{{ $slot->day_label }}</strong>
                                                                     {{ $slot->start_time }}–{{ $slot->end_time }}
                                                                     &bull; {{ $slot->subject?->name }}
                                                                 </span>

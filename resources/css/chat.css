@@ -1,0 +1,123 @@
+.wc {
+    --chat-primary: #08784d;
+    --chat-dark: #064735;
+    --chat-line: #dce9e1;
+    --chat-muted: #537064;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #18382c;
+    overflow-wrap: anywhere;
+}
+.wc [hidden] { display: none !important; }
+.wc button { cursor: pointer; font-weight: 600; }
+.wc button:disabled { opacity: .5; cursor: default; }
+.wc :focus-visible { outline: 3px solid #45bd88; outline-offset: 2px; }
+.wc-launch, .wc-head, .wc-compose > div, .wc-install button, .wc-title,
+.wc-tabs, .wc-row, .wc-list nav, .wc-end { display: flex; align-items: center; gap: 10px; }
+.wc button, .wc input, .wc textarea { font-family: inherit; }
+.wc-launch {
+    position: fixed; z-index: 35; right: clamp(16px,3vw,42px); bottom: calc(22px + env(safe-area-inset-bottom));
+    padding: 0 20px; height: 54px; border-radius: 30px; background: var(--chat-primary); color: white;
+    box-shadow: 0 5px 18px #00271833, inset 0 0 0 1px #ffffff55; transition: transform .18s, background .18s;
+}
+.wc-launch:hover { background: #066442; transform: translateY(-2px); }
+.wc-launch i { background: #ffd267; width: 14px; height: 14px; border: 2px solid white; border-radius: 50%; position: absolute; top: 1px; right: 2px; }
+.wc-panel, .wc-thread, .wc-list { flex-direction: column; min-width: 0; min-height: 0; }
+.wc-panel {
+    position: fixed; inset: auto clamp(16px,3vw,42px) calc(22px + env(safe-area-inset-bottom)) auto;
+    margin: 0; width: min(390px,100vw - 32px); height: min(555px,100dvh - 50px); padding: 0;
+    background: white; border: none; border-radius: 22px; color: inherit;
+    overflow: hidden; box-shadow: 0 16px 64px #00271838,0 2px 12px #00271812;
+}
+.wc-panel[open], .wc-thread, .wc-list { display: flex; }
+.wc-panel::backdrop { background: #071d152b; }
+body:has(.wc-panel[open]) { overflow: hidden; }
+.wc-head { padding: 15px 18px; border-bottom: 1px solid var(--chat-line); }
+.wc-head > div { min-width: 0; flex: 1; }
+.wc-head h2 { font-size: 15px; font-weight: 680; line-height: 1.35; }
+.wc-head p { font-size: 12px; margin-top: 2px; color: var(--chat-muted); }
+.wc-avatar, .wc-compose button, .wc-head button {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    width: 40px; height: 40px; border-radius: 50%; font-weight: 650;
+}
+.wc-avatar { color: var(--chat-primary); background: #e4f5eb; }
+.wc-widget .wc-head { background: linear-gradient(110deg,#064735,#08754c); color: white; border: none; }
+.wc-widget .wc-head p { color: #d6f6e4; }
+.wc-widget .wc-avatar, .wc-widget .wc-head button:hover { color: white; background: #ffffff20; }
+.wc-log { padding: 18px; overflow-y: auto; flex: 1; min-height: 0; overscroll-behavior: contain; background: #f3f8f5; }
+.wc-earlier { display: block; margin: 0 auto 12px; font-size: 12px; color: var(--chat-primary); }
+.wc-intro, .wc-bubble {
+    box-sizing: border-box; width: fit-content; max-width: 85%; border-radius: 15px 15px 15px 4px;
+    background: white; padding: 11px 14px; box-shadow: 0 1px 3px #0b4d3214; white-space: pre-wrap;
+}
+.wc-intro { white-space: normal; }
+.wc-intro strong { color: var(--chat-primary); }
+.wc-notice {
+    display: flex; align-items: center; gap: 10px; padding: 14px 17px; margin-bottom: 16px;
+    background: #e2f7ea; color: #085b3a; font-size: 14px; font-weight: 620;
+    border-radius: 15px; border: 1px solid #bce3ce;
+}
+.wc-notice:hover { background: #cdf3dc; }
+.wc-intro p { margin-top: 3px; }
+.wc-hint { max-width: 290px; margin: 16px auto; color: var(--chat-muted); font-size: 12px; text-align: center; }
+.wc-bubble + .wc-bubble { margin-top: 10px; }
+.wc-bubble time { display: block; font-size: 10.5px; color: var(--chat-muted); margin-top: 4px; text-align: right; }
+.wc-mine { margin-left: auto; background: var(--chat-primary); color: white; border-radius: 15px 15px 4px 15px; }
+.wc-mine time { color: #d8f7e9; }
+.wc-error { color: #a92e32; background: #fff3f1; font-size: 13px; padding: 10px 14px; }
+.wc-end { padding: 18px; color: var(--chat-muted); justify-content: center; flex-wrap: wrap; }
+.wc-end button, .wc-list nav button { color: var(--chat-primary); }
+.wc-compose { border-top: 1px solid var(--chat-line); padding: 12px 14px; background: white; }
+.wc-compose > div { align-items: flex-end; }
+.wc-compose :is(input,textarea) {
+    width: 100%; min-width: 0; border: 1px solid var(--chat-line); border-radius: 13px;
+    padding: 10px 12px; line-height: 22px; background: #f8fbf9; color: #16382a;
+}
+.wc-compose input { margin-bottom: 9px; }
+.wc-compose textarea { resize: none; max-height: 116px; min-height: 44px; flex: 1; }
+.wc-compose button, .wc-install button { width: 44px; height: 44px; border-radius: 13px; background: var(--chat-primary); color: white; }
+.wc-compose button:hover, .wc-install button:hover { background: var(--chat-dark); }
+.wc-title { margin-bottom: 18px; flex-wrap: wrap; }
+.wc-title h1 { font-size: 24px; letter-spacing: -.035em; font-weight: 700; }
+.wc-title span:not(:empty) { background: #def3e7; color: #07613e; font-size: 12px; padding: 5px 10px; border-radius: 20px; font-weight: 600; }
+.wc-install, .wc-inbox { border: 1px solid var(--chat-line); background: white; border-radius: 18px; overflow: hidden; }
+.wc-install, .wc-blank { text-align: center; padding: 40px 22px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.wc-install h2, .wc-blank h2 { font-size: 18px; font-weight: 650; margin-top: 14px; }
+.wc-install p, .wc-blank p { max-width: 350px; margin-top: 6px; color: var(--chat-muted); }
+.wc-install .wc-avatar, .wc-blank .wc-avatar { width: 58px; height: 58px; }
+.wc-install button { width: auto; margin-top: 22px; padding-inline: 20px; }
+.wc-inbox { display: grid; grid-template-columns: clamp(305px,32%,380px) minmax(0,1fr); grid-template-rows: minmax(0,1fr); height: clamp(460px,100dvh - 206px,780px); }
+.wc-list { border-right: 1px solid var(--chat-line); }
+.wc-list [data-chats] { flex: 1; overflow-y: auto; }
+.wc-list nav { justify-content: space-between; padding: 12px; font-size: 12px; }
+.wc-tabs { gap: 4px; padding: 14px 10px; border-bottom: 1px solid var(--chat-line); }
+.wc-tabs button { min-height: 38px; flex: auto; color: var(--chat-muted); font-size: 12px; border-radius: 10px; }
+.wc-tabs [aria-pressed=true], .wc-row[aria-current=true] { background: #e5f5ec; color: var(--chat-primary); }
+.wc-row { width: 100%; padding: 15px 14px; text-align: left; border-bottom: 1px solid #ecf2ef; }
+.wc-row:hover { background: #f3f9f5; }
+.wc-row[aria-current=true] .wc-avatar { background: white; }
+.wc-summary { min-width: 0; flex: 1; }
+.wc-summary > * { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.wc-summary span, .wc-stamp { font-size: 12px; font-weight: 450; color: var(--chat-muted); }
+.wc-stamp { font-size: 11px; text-align: right; }
+.wc-stamp i { display: block; font-style: normal; color: var(--chat-primary); font-weight: 700; }
+.wc-empty { padding: 35px 12px; color: var(--chat-muted); text-align: center; }
+.wc-head [data-close-chat] { width: auto; padding: 0 11px; border: 1px solid var(--chat-line); color: var(--chat-primary); border-radius: 10px; font-size: 12px; }
+.wc-head [data-back-chat] { display: none; }
+@media (width < 760px) {
+    .wc-launch { width: 54px; justify-content: center; padding: 0; }
+    .wc-launch span { display: none; }
+    .wc-panel { inset: auto 0 0; width: 100%; max-width: none; height: min(620px, 95dvh); border-radius: 22px 22px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+    .wc-compose :is(input,textarea) { font-size: 16px; }
+    .wc-inbox { grid-template-columns: 1fr; height: max(350px,100dvh - 236px - env(safe-area-inset-bottom)); }
+    .wc-list { border: 0; }
+    .wc-head { padding: 10px; gap: 6px; }
+    .wc-blank, .wc-selected .wc-list, .wc-thread .wc-avatar { display: none; }
+    .wc-head [data-back-chat] { display: inline-flex; }
+    .wc-thread .wc-head h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wc-log { padding: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .wc-panel[open] { animation: wc-in .18s ease-out; }
+    @keyframes wc-in { from { opacity: 0; transform: translateY(12px); } }
+}

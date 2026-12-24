@@ -1,7 +1,7 @@
 <div class="space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2 text-xs text-[#475569]">
-            <span class="font-semibold text-[#142B4B]">{{ $activeEnrollments->count() }} / {{ $classroom->capacity }}</span>
+            <span class="font-semibold text-pondok-900">{{ $activeEnrollments->count() }} / {{ $classroom->capacity }}</span>
             <span>santri aktif di rombel ini</span>
         </div>
         <div class="w-full sm:w-64">
@@ -9,7 +9,7 @@
                 type="search"
                 wire:model.live.debounce.300ms="search"
                 placeholder="Cari santri atau NIS di kelas ini..."
-                class="w-full rounded-lg border border-[#E2E8F0] px-3 py-1.5 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none"
+                class="w-full rounded-lg border border-[#E2E8F0] px-3 py-1.5 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none"
             />
         </div>
     </div>
@@ -58,10 +58,10 @@
                 <tbody class="divide-y divide-[#E2E8F0]">
                     @foreach ($activeEnrollments as $enrollment)
                         <tr>
-                            <td class="py-2 pr-3 font-mono text-xs font-semibold text-[#142B4B]">{{ $enrollment->student?->nis }}</td>
+                            <td class="py-2 pr-3 font-mono text-xs font-semibold text-pondok-900">{{ $enrollment->student?->nis }}</td>
                             <td class="py-2 pr-3 font-medium text-[#111827]">
                                 @if ($enrollment->student)
-                                    <a href="{{ route('master-data.students.show', $enrollment->student) }}" class="hover:text-[#142B4B] hover:underline">
+                                    <a href="{{ route('master-data.students.show', $enrollment->student) }}" class="hover:text-pondok-900 hover:underline">
                                         {{ $enrollment->student->full_name }}
                                     </a>
                                 @endif

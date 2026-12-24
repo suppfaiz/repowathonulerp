@@ -5,14 +5,14 @@
     @endphp
     <div class="finance mx-auto max-w-2xl">
         <h1 class="hidden text-2xl font-bold tracking-tight lg:block">Bayar tagihan</h1>
-        <section class="rounded-2xl bg-[#152f54] p-5 text-white lg:mt-5">
+        <section class="rounded-2xl bg-[#064735] p-5 text-white lg:mt-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h2 class="text-base font-semibold">{{ $invoice->feeType?->name }}</h2>
-                    <p class="mt-1 text-sm text-blue-100">{{ $invoice->student->full_name }} @if ($invoice->billing_period) · {{ $invoice->billing_period }} @endif</p>
+                    <p class="mt-1 text-sm text-emerald-100">{{ $invoice->student->full_name }} @if ($invoice->billing_period) · {{ $invoice->billing_period }} @endif</p>
                 </div>
                 <div>
-                    <p class="text-xs text-blue-100">Sisa tagihan</p>
+                    <p class="text-xs text-emerald-100">Sisa tagihan</p>
                     <strong class="text-2xl tracking-tight">Rp {{ number_format($invoice->remaining_balance, 0, ',', '.') }}</strong>
                 </div>
             </div>
@@ -40,7 +40,7 @@
                 <p class="mt-4 rounded-xl bg-rose-50 p-4 text-rose-800">Bukti ditolak. {{ $submission->rejection_reason }} Periksa data sebelum mengirim ulang bukti.</p>
             @endif
             <section class="fin-panel p-5">
-                <h2 class="mb-4 flex items-center gap-2 text-base font-semibold"><x-icon name="wallet" class="size-5 text-blue-700" /> Transfer ke {{ $bank['bank'] }}</h2>
+                <h2 class="mb-4 flex items-center gap-2 text-base font-semibold"><x-icon name="wallet" class="size-5 text-emerald-700" /> Transfer ke {{ $bank['bank'] }}</h2>
                 @foreach (['Nomor rekening' => $bank['number'], 'Kode bayar' => $invoice->invoice_number] as $label => $value)
                     <div class="flex items-center justify-between gap-2 border-t border-slate-100 py-3" x-data="{ copied: false, failed: false }">
                         <div>
@@ -53,7 +53,7 @@
                             x-text="copied ? 'Tersalin' : (failed ? 'Salin manual' : 'Salin')">Salin</button>
                     </div>
                 @endforeach
-                <p class="rounded-xl bg-blue-50 p-3 text-sm text-blue-900">Masukkan kode bayar di berita transfer. Setelah transfer berhasil, unggah buktinya di bawah.</p>
+                <p class="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">Masukkan kode bayar di berita transfer. Setelah transfer berhasil, unggah buktinya di bawah.</p>
             </section>
             <form class="fin-panel transfer-form" method="POST" enctype="multipart/form-data" action="{{ route('portal.billing.submit', $invoice) }}">
                 @csrf
@@ -80,6 +80,6 @@
                 <button type="submit" class="fin-button primary"><x-icon name="upload" /> Kirim bukti pembayaran</button>
             </form>
         @endif
-        <a class="mt-4 inline-flex items-center gap-2 py-2 text-sm font-medium text-blue-700" href="{{ $back }}"><x-icon name="arrow-left" class="size-4" /> Kembali ke Billing</a>
+        <a class="mt-4 inline-flex items-center gap-2 py-2 text-sm font-medium text-emerald-700" href="{{ $back }}"><x-icon name="arrow-left" class="size-4" /> Kembali ke Billing</a>
     </div>
 </x-layouts.app>

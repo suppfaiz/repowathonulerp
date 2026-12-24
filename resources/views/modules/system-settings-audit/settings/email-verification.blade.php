@@ -53,7 +53,7 @@
             @endif
         @endif
         @if (request()->routeIs('system.settings.edit'))
-            <a wire:navigate href="{{ route('system.settings.email.edit') }}" class="inline-flex items-center gap-2 font-semibold text-[#142B4B] hover:underline">
+            <a wire:navigate href="{{ route('system.settings.email.edit') }}" class="inline-flex items-center gap-2 font-semibold text-pondok-900 hover:underline">
                 Buka OTP Email Global <x-icon name="arrow-right" class="size-4" />
             </a>
         @endif

@@ -357,4 +357,7 @@
         </section>
     @endif
 
+    @if ($chatReady)
+        @include('modules.website-cms.chat.widget')
+    @endif
 </x-layouts.public>

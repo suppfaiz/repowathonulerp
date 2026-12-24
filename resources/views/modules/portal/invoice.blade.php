@@ -17,7 +17,7 @@
                 <p class="text-slate-500">{{ $payment->receipt_number }}</p>
                 <p class="font-semibold text-emerald-700">Dibayar Rp {{ number_format((float) $payment->amount, 0, ',', '.') }}</p>
             </div>
-            <a href="{{ route('portal.operational.receipt', $payment) }}" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-blue-50 px-3 font-semibold text-blue-700 hover:bg-blue-100 max-sm:w-full">
+            <a href="{{ route('portal.operational.receipt', $payment) }}" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-emerald-50 px-3 font-semibold text-emerald-700 hover:bg-emerald-100 max-sm:w-full">
                 <x-icon name="download" class="size-4" /> Unduh Kuitansi PDF
             </a>
         </div>

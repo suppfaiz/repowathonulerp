@@ -45,7 +45,7 @@
         @if ($selectedClassroom && $semesterId)
             <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-3">
                 <div class="text-xs text-[#64748B]">
-                    Aksi Massal Rombel <strong class="text-[#142B4B]">{{ $selectedClassroom->name }}</strong>
+                    Aksi Massal Rombel <strong class="text-pondok-900">{{ $selectedClassroom->name }}</strong>
                 </div>
                 <div class="flex flex-wrap gap-2">
                     <x-ui.button type="button" size="sm" variant="secondary" wire:click="initializeClassroomCards">Siapkan Draf Rapor</x-ui.button>
@@ -122,7 +122,7 @@
                                     <p class="font-medium text-[#111827]">{{ $card->classroom?->name }}</p>
                                     <p class="text-[#64748B]">{{ $card->educationUnit?->code }} &bull; {{ $card->semester?->name }}</p>
                                 </td>
-                                <td class="px-3 py-2.5 text-center font-bold text-[#142B4B]">
+                                <td class="px-3 py-2.5 text-center font-bold text-pondok-900">
                                     {{ $card->final_average !== null ? number_format((float) $card->final_average, 2) : '-' }}
                                 </td>
                                 <td class="px-3 py-2.5 text-center text-xs font-mono text-[#64748B]">
@@ -140,9 +140,9 @@
                                 </td>
                                 <td class="px-3 py-2.5 text-right">
                                     <div class="inline-flex items-center gap-2">
-                                        <a href="{{ route('report-cards.show', $card) }}" class="rounded-lg border border-[#E2E8F0] px-2.5 py-1 text-xs font-medium text-[#142B4B] hover:bg-[#F8FAFC]">Detail</a>
+                                        <a href="{{ route('report-cards.show', $card) }}" class="rounded-lg border border-[#E2E8F0] px-2.5 py-1 text-xs font-medium text-pondok-900 hover:bg-[#F8FAFC]">Detail</a>
                                         @can('exportPdf', $card)
-                                            <a href="{{ route('report-cards.pdf', $card) }}" target="_blank" class="rounded-lg bg-[#142B4B] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#0F2038]">PDF</a>
+                                            <a href="{{ route('report-cards.pdf', $card) }}" target="_blank" class="rounded-lg bg-pondok-900 px-2.5 py-1 text-xs font-medium text-white hover:bg-[#064735]">PDF</a>
                                         @endcan
                                     </div>
                                 </td>

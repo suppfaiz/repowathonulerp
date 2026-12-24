@@ -47,7 +47,7 @@
                     <div class="md:col-span-2">
                         <input type="text" name="reason" required placeholder="Alasan izin..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
                     </div>
-                    <button type="submit" class="rounded-xl bg-[#142B4B] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1e3d69]">
+                    <button type="submit" class="rounded-xl bg-pondok-900 px-4 py-2 text-sm font-semibold text-white hover:bg-[#064735]">
                         Kirim Pengajuan Izin
                     </button>
                 </form>
@@ -75,10 +75,10 @@
                         <div class="space-y-1">
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="font-bold text-slate-900">{{ $permission->permission_number }}</span>
-                                <span class="text-sm font-semibold text-[#142B4B]">{{ $permission->student?->full_name }}</span>
+                                <span class="text-sm font-semibold text-pondok-900">{{ $permission->student?->full_name }}</span>
                                 <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold
                                     {{ match ($permission->status) {
-                                        'approved' => 'bg-blue-50 text-blue-700',
+                                        'approved' => 'bg-emerald-50 text-emerald-700',
                                         'rejected' => 'bg-rose-50 text-rose-700',
                                         'returned' => $permission->is_late ? 'bg-amber-50 text-amber-800' : 'bg-emerald-50 text-emerald-700',
                                         default => 'bg-slate-100 text-slate-700',
@@ -116,7 +116,7 @@
                                     <form method="POST" action="{{ route('permissions.return', $permission) }}" class="flex items-center gap-2">
                                         @csrf
                                         <input type="datetime-local" name="actual_returned_at" value="{{ now()->format('Y-m-d\TH:i') }}" class="rounded-lg border border-slate-300 px-2 py-1 text-xs">
-                                        <button type="submit" class="rounded-lg bg-[#142B4B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1e3d69]">
+                                        <button type="submit" class="rounded-lg bg-pondok-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#064735]">
                                             Catat Kembali
                                         </button>
                                     </form>

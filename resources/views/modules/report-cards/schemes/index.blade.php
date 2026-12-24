@@ -93,7 +93,7 @@
 
                         <div class="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 space-y-2">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-semibold text-[#142B4B]">Komponen Nilai</span>
+                                <span class="text-xs font-semibold text-pondok-900">Komponen Nilai</span>
                                 <span
                                     class="rounded-full px-2 py-0.5 text-[11px] font-semibold"
                                     :class="totalWeight === 100 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'"
@@ -110,12 +110,12 @@
                                 </div>
                             </template>
 
-                            <button type="button" @click="components.push({ code: '', name: '', weight_percent: 0 })" class="text-xs font-medium text-[#142B4B] hover:underline">+ Tambah Komponen</button>
+                            <button type="button" @click="components.push({ code: '', name: '', weight_percent: 0 })" class="text-xs font-medium text-pondok-900 hover:underline">+ Tambah Komponen</button>
                         </div>
 
                         <div class="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 space-y-2">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-semibold text-[#142B4B]">Skala Predikat (0.00–100.00)</span>
+                                <span class="text-xs font-semibold text-pondok-900">Skala Predikat (0.00–100.00)</span>
                             </div>
 
                             <template x-for="(pred, pidx) in predicates" :key="pidx">
@@ -143,7 +143,7 @@
                     <div class="flex flex-wrap items-start justify-between gap-3">
                         <div>
                             <div class="flex flex-wrap items-center gap-2">
-                                <span class="font-mono text-xs font-semibold text-[#142B4B] bg-[#F8FAFC] border border-[#E2E8F0] rounded px-2 py-0.5">{{ $scheme->code }}</span>
+                                <span class="font-mono text-xs font-semibold text-pondok-900 bg-[#F8FAFC] border border-[#E2E8F0] rounded px-2 py-0.5">{{ $scheme->code }}</span>
                                 <h2 class="text-base font-bold text-[#111827]">{{ $scheme->name }}</h2>
                                 @if ($scheme->is_active)
                                     <x-ui.badge tone="success">Aktif</x-ui.badge>
@@ -178,7 +178,7 @@
                                 @foreach ($scheme->components as $component)
                                     <li class="flex items-center justify-between border-b border-[#F1F5F9] pb-1 last:border-b-0 last:pb-0">
                                         <span><span class="font-mono text-[#64748B]">{{ $component->code }}</span> — {{ $component->name }}</span>
-                                        <span class="font-semibold text-[#142B4B]">{{ $component->weight_percent }}%</span>
+                                        <span class="font-semibold text-pondok-900">{{ $component->weight_percent }}%</span>
                                     </li>
                                 @endforeach
                             </ul>
@@ -189,7 +189,7 @@
                             <ul class="space-y-1 text-xs">
                                 @foreach ($scheme->predicates as $predicate)
                                     <li class="flex items-center justify-between border-b border-[#F1F5F9] pb-1 last:border-b-0 last:pb-0">
-                                        <span><strong class="text-[#142B4B]">{{ $predicate->letter }}</strong> ({{ $predicate->description }})</span>
+                                        <span><strong class="text-pondok-900">{{ $predicate->letter }}</strong> ({{ $predicate->description }})</span>
                                         <span class="font-mono text-[#64748B]">{{ number_format((float) $predicate->min_score, 2) }}–{{ number_format((float) $predicate->max_score, 2) }}</span>
                                     </li>
                                 @endforeach

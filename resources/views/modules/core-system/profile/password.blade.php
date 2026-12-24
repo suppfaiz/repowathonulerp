@@ -6,15 +6,15 @@
                 @method('PUT')
 
                 <x-ui.form-field label="Kata Sandi Saat Ini" name="current_password" required>
-                    <input id="current_password" name="current_password" type="password" required class="w-full rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-sm focus:border-[#142B4B] focus:outline-none">
+                    <input id="current_password" name="current_password" type="password" required class="w-full rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-sm focus:border-pondok-900 focus:outline-none">
                 </x-ui.form-field>
 
                 <x-ui.form-field label="Kata Sandi Baru" name="password" required>
-                    <input id="password" name="password" type="password" required class="w-full rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-sm focus:border-[#142B4B] focus:outline-none">
+                    <input id="password" name="password" type="password" required class="w-full rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-sm focus:border-pondok-900 focus:outline-none">
                 </x-ui.form-field>
 
                 <x-ui.form-field label="Konfirmasi Kata Sandi Baru" name="password_confirmation" required>
-                    <input id="password_confirmation" name="password_confirmation" type="password" required class="w-full rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-sm focus:border-[#142B4B] focus:outline-none">
+                    <input id="password_confirmation" name="password_confirmation" type="password" required class="w-full rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-sm focus:border-pondok-900 focus:outline-none">
                 </x-ui.form-field>
 
                 <div class="flex justify-end gap-2">

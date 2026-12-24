@@ -28,45 +28,45 @@
         <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
             <div>
                 <label for="nis" class="mb-1 block text-xs font-medium text-[#111827]">NIS <span class="text-[#DC2626]">*</span></label>
-                <input id="nis" name="nis" type="text" required maxlength="40" value="{{ old('nis', $student?->nis) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                <input id="nis" name="nis" type="text" required maxlength="40" value="{{ old('nis', $student?->nis) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
             </div>
             <div>
                 <label for="nisn" class="mb-1 block text-xs font-medium text-[#111827]">NISN (Opsional)</label>
-                <input id="nisn" name="nisn" type="text" maxlength="20" value="{{ old('nisn', $student?->nisn) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                <input id="nisn" name="nisn" type="text" maxlength="20" value="{{ old('nisn', $student?->nisn) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
             </div>
             <div>
                 <label for="nik" class="mb-1 block text-xs font-medium text-[#111827]">NIK Santri (Opsional)</label>
-                <input id="nik" name="nik" type="text" maxlength="30" value="{{ old('nik', $student?->nik) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                <input id="nik" name="nik" type="text" maxlength="30" value="{{ old('nik', $student?->nik) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
             </div>
 
             <div class="md:col-span-2">
                 <label for="full_name" class="mb-1 block text-xs font-medium text-[#111827]">Nama Lengkap <span class="text-[#DC2626]">*</span></label>
-                <input id="full_name" name="full_name" type="text" required maxlength="150" value="{{ old('full_name', $student?->full_name) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                <input id="full_name" name="full_name" type="text" required maxlength="150" value="{{ old('full_name', $student?->full_name) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
             </div>
             <div>
                 <label for="nickname" class="mb-1 block text-xs font-medium text-[#111827]">Nama Panggilan</label>
-                <input id="nickname" name="nickname" type="text" maxlength="60" value="{{ old('nickname', $student?->nickname) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                <input id="nickname" name="nickname" type="text" maxlength="60" value="{{ old('nickname', $student?->nickname) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
             </div>
 
             <div>
                 <label for="gender" class="mb-1 block text-xs font-medium text-[#111827]">Jenis Kelamin <span class="text-[#DC2626]">*</span></label>
-                <select id="gender" name="gender" required class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none">
+                <select id="gender" name="gender" required class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none">
                     <option value="L" @selected(old('gender', $student?->gender) === 'L')>Laki-laki (Putra)</option>
                     <option value="P" @selected(old('gender', $student?->gender) === 'P')>Perempuan (Putri)</option>
                 </select>
             </div>
             <div>
                 <label for="birth_place" class="mb-1 block text-xs font-medium text-[#111827]">Tempat Lahir</label>
-                <input id="birth_place" name="birth_place" type="text" maxlength="100" value="{{ old('birth_place', $student?->birth_place) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                <input id="birth_place" name="birth_place" type="text" maxlength="100" value="{{ old('birth_place', $student?->birth_place) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
             </div>
             <div>
                 <label for="birth_date" class="mb-1 block text-xs font-medium text-[#111827]">Tanggal Lahir <span class="text-[#DC2626]">*</span></label>
-                <input id="birth_date" name="birth_date" type="date" required value="{{ old('birth_date', $student?->birth_date?->format('Y-m-d')) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                <input id="birth_date" name="birth_date" type="date" required value="{{ old('birth_date', $student?->birth_date?->format('Y-m-d')) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
             </div>
 
             <div>
                 <label for="education_unit_id" class="mb-1 block text-xs font-medium text-[#111827]">Unit Pendidikan <span class="text-[#DC2626]">*</span></label>
-                <select id="education_unit_id" name="education_unit_id" required class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none">
+                <select id="education_unit_id" name="education_unit_id" required class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none">
                     @foreach ($units as $unit)
                         <option value="{{ $unit->id }}" @selected((int) old('education_unit_id', $student?->education_unit_id) === $unit->id)>
                             {{ $unit->code }} — {{ $unit->name }}
@@ -76,11 +76,11 @@
             </div>
             <div>
                 <label for="entry_year" class="mb-1 block text-xs font-medium text-[#111827]">Tahun Masuk <span class="text-[#DC2626]">*</span></label>
-                <input id="entry_year" name="entry_year" type="number" required min="1950" max="2100" value="{{ old('entry_year', $student?->entry_year ?? now()->year) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                <input id="entry_year" name="entry_year" type="number" required min="1950" max="2100" value="{{ old('entry_year', $student?->entry_year ?? now()->year) }}" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
             </div>
             <div>
                 <label for="status" class="mb-1 block text-xs font-medium text-[#111827]">Status Santri <span class="text-[#DC2626]">*</span></label>
-                <select id="status" name="status" required class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none">
+                <select id="status" name="status" required class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none">
                     @foreach (\App\Modules\MasterDataSantri\Models\Student::STATUSES as $status)
                         <option value="{{ $status }}" @selected(old('status', $student?->status ?? 'aktif') === $status)>
                             {{ ucfirst($status) }}
@@ -91,15 +91,15 @@
 
             <div>
                 <label for="current_class_label" class="mb-1 block text-xs font-medium text-[#111827]">Penempatan Kelas Saat Ini</label>
-                <input id="current_class_label" name="current_class_label" type="text" maxlength="80" value="{{ old('current_class_label', $student?->current_class_label) }}" placeholder="Mis. VII-A" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                <input id="current_class_label" name="current_class_label" type="text" maxlength="80" value="{{ old('current_class_label', $student?->current_class_label) }}" placeholder="Mis. VII-A" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
             </div>
             <div>
                 <label for="current_dormitory_label" class="mb-1 block text-xs font-medium text-[#111827]">Penempatan Asrama / Kamar</label>
-                <input id="current_dormitory_label" name="current_dormitory_label" type="text" maxlength="80" value="{{ old('current_dormitory_label', $student?->current_dormitory_label) }}" placeholder="Mis. Al-Fatih 03" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none" />
+                <input id="current_dormitory_label" name="current_dormitory_label" type="text" maxlength="80" value="{{ old('current_dormitory_label', $student?->current_dormitory_label) }}" placeholder="Mis. Al-Fatih 03" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none" />
             </div>
             <div>
                 <label for="user_id" class="mb-1 block text-xs font-medium text-[#111827]">Tautan Akun Portal Santri</label>
-                <select id="user_id" name="user_id" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none">
+                <select id="user_id" name="user_id" class="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none">
                     <option value="">— Belum Ditautkan —</option>
                     @foreach ($availableUsers as $account)
                         <option value="{{ $account->id }}" @selected((int) old('user_id', $student?->user_id) === $account->id)>

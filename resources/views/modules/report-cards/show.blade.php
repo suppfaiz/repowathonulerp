@@ -24,21 +24,21 @@
                 Kelas: <strong>{{ $reportCard->classroom?->name }}</strong> &bull;
                 {{ $reportCard->academicYear?->name }} ({{ $reportCard->semester?->name }})
                 @if ($reportCard->document_number)
-                    &bull; No. Dokumen: <span class="font-mono text-[#142B4B]">{{ $reportCard->document_number }}</span>
+                    &bull; No. Dokumen: <span class="font-mono text-pondok-900">{{ $reportCard->document_number }}</span>
                 @endif
             </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
             @can('exportPdf', $reportCard)
-                <a href="{{ route('report-cards.pdf', $reportCard) }}" target="_blank" class="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-semibold text-[#142B4B] hover:bg-[#F8FAFC]">
+                <a href="{{ route('report-cards.pdf', $reportCard) }}" target="_blank" class="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-semibold text-pondok-900 hover:bg-[#F8FAFC]">
                     <x-icon name="printer" class="h-4 w-4" />
                     Unduh PDF
                 </a>
             @endcan
 
             @if ($reportCard->verification_token && $reportCard->isLocked())
-                <a href="{{ route('report-cards.verify-qr', $reportCard->verification_token) }}" target="_blank" class="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-semibold text-[#142B4B] hover:bg-[#F8FAFC]">
+                <a href="{{ route('report-cards.verify-qr', $reportCard->verification_token) }}" target="_blank" class="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-semibold text-pondok-900 hover:bg-[#F8FAFC]">
                     <x-icon name="qr-code" class="h-4 w-4" />
                     Halaman QR Publik
                 </a>
@@ -90,7 +90,7 @@
                                             <p class="mt-1 italic">{{ $ss->competency_notes }}</p>
                                         @endif
                                     </td>
-                                    <td class="px-3 py-2.5 text-center font-bold text-[#142B4B]">
+                                    <td class="px-3 py-2.5 text-center font-bold text-pondok-900">
                                         {{ $ss->final_score !== null ? number_format((float) $ss->final_score, 2) : '-' }}
                                     </td>
                                     <td class="px-3 py-2.5 text-center">
@@ -103,7 +103,7 @@
                                 </tr>
                             @endforelse
                         </tbody>
-                        <tfoot class="bg-[#F8FAFC] text-xs font-bold text-[#142B4B]">
+                        <tfoot class="bg-[#F8FAFC] text-xs font-bold text-pondok-900">
                             <tr>
                                 <td colspan="2" class="px-3 py-2 text-right">Rata-rata Akhir Rapor</td>
                                 <td class="px-3 py-2 text-center">{{ $reportCard->final_average !== null ? number_format((float) $reportCard->final_average, 2) : '-' }}</td>
@@ -159,7 +159,7 @@
                     <div class="space-y-2 text-xs">
                         @foreach ($reportCard->revisions as $rev)
                             <div class="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3">
-                                <div class="flex items-center justify-between font-semibold text-[#142B4B]">
+                                <div class="flex items-center justify-between font-semibold text-pondok-900">
                                     <span>Revisi #{{ $rev->revision_number }} — {{ $rev->field_label }}</span>
                                     <span class="text-[#64748B]">{{ $rev->revised_at?->format('d M Y H:i') }}</span>
                                 </div>

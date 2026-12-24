@@ -66,7 +66,7 @@
                         <tr>
                             <td class="py-2 pr-3 text-xs text-[#475569]">{{ $assignment->semester?->name }}</td>
                             <td class="py-2 pr-3 font-medium text-[#111827]">
-                                <span class="font-mono text-xs text-[#142B4B]">{{ $assignment->subject?->code }}</span>
+                                <span class="font-mono text-xs text-pondok-900">{{ $assignment->subject?->code }}</span>
                                 {{ $assignment->subject?->name }}
                             </td>
                             <td class="py-2 pr-3 text-sm text-[#111827]">{{ $assignment->teacher?->staffMember?->full_name }}</td>

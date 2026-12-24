@@ -7,7 +7,7 @@
 
         <div class="flex flex-wrap items-center gap-2">
             @can('create', \App\Modules\MasterDataPegawai\Models\StaffMember::class)
-                <a href="{{ route('master-data.staff.create') }}" class="inline-flex items-center gap-2 rounded-lg bg-[#142B4B] px-4 py-2 text-sm font-medium text-[#FFFFFF] hover:bg-[#0F213A]">
+                <a href="{{ route('master-data.staff.create') }}" class="inline-flex items-center gap-2 rounded-lg bg-pondok-900 px-4 py-2 text-sm font-medium text-[#FFFFFF] hover:bg-pondok-950">
                     <x-icon name="plus" class="h-4 w-4" />
                     Tambah Guru / Pegawai
                 </a>

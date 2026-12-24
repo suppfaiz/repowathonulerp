@@ -31,6 +31,7 @@
         </button>
     </div>
 
+    @include('modules.website-cms.chat.notice')
     <section class="desk-highlights" aria-label="Ringkasan" style="--columns: {{ $highlights->count() }}">
         @foreach ($highlights as $card)
             @include('modules.core-system.dashboard.metric', ['featured' => true])

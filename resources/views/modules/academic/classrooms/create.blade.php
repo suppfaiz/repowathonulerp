@@ -91,7 +91,7 @@
                 </div>
 
                 <label class="inline-flex items-center gap-2 text-xs text-[#111827]">
-                    <input type="checkbox" name="is_active" value="1" checked class="rounded border-[#E2E8F0] text-[#142B4B]" />
+                    <input type="checkbox" name="is_active" value="1" checked class="rounded border-[#E2E8F0] text-pondok-900" />
                     Kelas aktif dibuka untuk penempatan santri
                 </label>
 

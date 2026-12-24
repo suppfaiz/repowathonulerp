@@ -32,7 +32,7 @@
                 </div>
                 <div class="rounded-2xl border border-slate-200 bg-white p-4">
                     <div class="text-xs font-medium text-slate-500">Asrama & Musyrif</div>
-                    <div class="mt-1 text-base font-bold text-[#142B4B]">
+                    <div class="mt-1 text-base font-bold text-pondok-900">
                         {{ $activePlacement ? ($activePlacement->room?->building?->name.' / '.$activePlacement->room?->name) : ($selectedStudent->current_dormitory_label ?? 'Belum ditempatkan') }}
                     </div>
                     <div class="text-xs text-slate-500">Musyrif: {{ $activePlacement?->room?->musyrif?->full_name ?? '-' }}</div>

@@ -44,7 +44,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-5">
                     <div>
                         <h2 class="text-base font-semibold">{{ $invoice->student?->full_name }} · {{ $invoice->feeType?->name }}</h2>
-                        <a class="text-sm text-blue-700" href="{{ route('finance.invoices.show', $invoice) }}">{{ $invoice->invoice_number }}</a>
+                        <a class="text-sm text-emerald-700" href="{{ route('finance.invoices.show', $invoice) }}">{{ $invoice->invoice_number }}</a>
                         {{ $invoice->billing_period ? ' · '.$invoice->billing_period : '' }}
                     </div>
                     <strong class="text-xl">Rp {{ number_format((float) $transfer->amount, 0, ',', '.') }}</strong>
@@ -68,7 +68,7 @@
                 @elseif ($status === 'pending')
                     <div class="border-t border-slate-100 bg-slate-50">
                         <details @if ($retry && old('decision') === 'approve') open @endif>
-                            <summary class="px-5 py-4 font-semibold text-blue-700">Cocokkan mutasi bank</summary>
+                            <summary class="px-5 py-4 font-semibold text-emerald-700">Cocokkan mutasi bank</summary>
                             <form method="POST" action="{{ route('finance.reconciliation.review', $transfer) }}" class="transfer-form !pt-0" onsubmit="return confirm('Dana sudah masuk ke rekening pondok dan data mutasi sesuai? Pembayaran akan dicatat dan kuitansi diterbitkan.')">
                                 @csrf
                                 <input type="hidden" name="_transfer" value="{{ $transfer->public_id }}">

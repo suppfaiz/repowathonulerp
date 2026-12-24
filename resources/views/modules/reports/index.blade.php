@@ -12,7 +12,7 @@
                         Ekspor CSV Aman
                     </a>
                     <a href="{{ route('reports.export-pdf', request()->query()) }}" target="_blank"
-                        class="rounded-xl bg-[#142B4B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1e3d69]">
+                        class="rounded-xl bg-pondok-900 px-4 py-2 text-xs font-semibold text-white hover:bg-[#064735]">
                         Unduh Ringkasan PDF
                     </a>
                 </div>
@@ -47,7 +47,7 @@
             </div>
             <div class="rounded-2xl border border-slate-200 bg-white p-4">
                 <div class="text-xs font-medium text-slate-500">Okupansi Asrama</div>
-                <div class="mt-1 text-xl font-bold text-[#142B4B]">{{ $summary['dormitory']['occupancy_rate'] }}%</div>
+                <div class="mt-1 text-xl font-bold text-pondok-900">{{ $summary['dormitory']['occupancy_rate'] }}%</div>
                 <div class="text-xs text-slate-500 mt-1">{{ $summary['dormitory']['occupied_beds'] }} / {{ $summary['dormitory']['total_capacity'] }} tempat tidur terisi</div>
             </div>
             <div class="rounded-2xl border border-slate-200 bg-white p-4">
@@ -57,7 +57,7 @@
             </div>
             <div class="rounded-2xl border border-slate-200 bg-white p-4">
                 <div class="text-xs font-medium text-slate-500">Tahfidz & Keagamaan</div>
-                <div class="mt-1 text-xl font-bold text-indigo-700">{{ $summary['tahfidz']['ziyadah'] + $summary['tahfidz']['murojaah'] }} Setoran</div>
+                <div class="mt-1 text-xl font-bold text-emerald-700">{{ $summary['tahfidz']['ziyadah'] + $summary['tahfidz']['murojaah'] }} Setoran</div>
                 <div class="text-xs text-slate-500 mt-1">Ziyadah {{ $summary['tahfidz']['ziyadah'] }} &middot; Murojaah {{ $summary['tahfidz']['murojaah'] }} &middot; {{ $summary['tahfidz']['activities'] }} Kegiatan</div>
             </div>
         </div>

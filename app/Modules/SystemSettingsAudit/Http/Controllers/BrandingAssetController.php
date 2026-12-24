@@ -16,6 +16,27 @@ class BrandingAssetController extends Controller
     ) {
     }
 
+    public function buildAsset(string $file): BinaryFileResponse
+    {
+        $manifest = base_path('public/build/manifest.json');
+        abort_unless(is_file($manifest), 404);
+        $entries = json_decode(file_get_contents($manifest), true, flags: JSON_THROW_ON_ERROR);
+        abort_unless(in_array('assets/'.$file, array_column($entries, 'file'), true), 404);
+        $type = match (pathinfo($file, PATHINFO_EXTENSION)) {
+            'css' => 'text/css',
+            'js' => 'text/javascript',
+            'svg' => 'image/svg+xml',
+            'woff2' => 'font/woff2',
+            default => abort(404),
+        };
+
+        return response()->file(base_path('public/build/assets/'.$file), [
+            'Content-Type' => $type,
+            'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => 'public, max-age=31536000, immutable',
+        ]);
+    }
+
     // A separate cPanel document root may still contain only the previous logo.
     public function emblem(): BinaryFileResponse
     {

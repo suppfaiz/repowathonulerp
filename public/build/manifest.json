@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-DPXej0ow.css",
+    "file": "assets/app-CR8rKR4g.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -9,7 +9,7 @@
     ]
   },
   "resources/css/mobile.css": {
-    "file": "assets/mobile-VNVFHHfM.css",
+    "file": "assets/mobile-DLkil2Gl.css",
     "src": "resources/css/mobile.css",
     "isEntry": true,
     "name": "mobile",
@@ -18,7 +18,7 @@
     ]
   },
   "resources/css/public.css": {
-    "file": "assets/public-DFw8-QHO.css",
+    "file": "assets/public-D8r7zSVd.css",
     "src": "resources/css/public.css",
     "isEntry": true,
     "name": "public",
@@ -31,13 +31,19 @@
     "src": "resources/fonts/inter-latin-wght-normal.woff2"
   },
   "resources/images/dashboard-sky.svg": {
-    "file": "assets/dashboard-sky-CFSmBTCS.svg",
+    "file": "assets/dashboard-sky-BiQZYzxi.svg",
     "src": "resources/images/dashboard-sky.svg"
   },
   "resources/js/app.js": {
     "file": "assets/app-Dd8g9VdR.js",
     "name": "app",
     "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/chat.js": {
+    "file": "assets/chat-6qxmC6Uu.js",
+    "name": "chat",
+    "src": "resources/js/chat.js",
     "isEntry": true
   },
   "resources/js/mobile.js": {

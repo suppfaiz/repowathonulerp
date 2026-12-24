@@ -16,7 +16,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#122b4b">
+    <meta name="theme-color" content="#064735">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title }} — {{ $pondokName }}</title>
     <link rel="icon" href="{{ !empty($settings['branding.favicon_path']) ? route('branding.asset', 'favicon') : $emblem }}">

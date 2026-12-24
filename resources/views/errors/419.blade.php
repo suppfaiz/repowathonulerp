@@ -8,11 +8,11 @@
 <body style="margin:0;background:#FAF9F6;font-family:system-ui,-apple-system,sans-serif;color:#111827;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;">
     <div style="max-width:480px;width:100%;background:#FFFFFF;border:1px solid #E2E8F0;border-top:4px solid #B48A3E;border-radius:12px;padding:32px;text-align:center;">
         <p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#B48A3E;">Kode 419</p>
-        <h1 style="margin:0 0 10px;font-size:22px;color:#142B4B;">Sesi Formulir Kedaluwarsa</h1>
+        <h1 style="margin:0 0 10px;font-size:22px;color:#114636;">Sesi Formulir Kedaluwarsa</h1>
         <p style="margin:0 0 22px;font-size:14px;color:#475569;line-height:1.6;">
             Demi keamanan, sesi halaman telah berakhir karena tidak ada aktivitas. Muat ulang halaman lalu kirim ulang formulir Anda.
         </p>
-        <a href="{{ url()->previous() }}" style="display:inline-block;background:#142B4B;color:#FFFFFF;text-decoration:none;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:600;">
+        <a href="{{ url()->previous() }}" style="display:inline-block;background:#114636;color:#FFFFFF;text-decoration:none;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:600;">
             Muat Ulang Halaman
         </a>
     </div>

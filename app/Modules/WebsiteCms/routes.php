@@ -5,10 +5,13 @@ use App\Modules\WebsiteCms\Http\Controllers\CmsMediaController;
 use App\Modules\WebsiteCms\Http\Controllers\CmsPageAdminController;
 use App\Modules\WebsiteCms\Http\Controllers\CmsPostAdminController;
 use App\Modules\WebsiteCms\Http\Controllers\PublicWebsiteController;
+use App\Modules\WebsiteCms\Http\Controllers\WebsiteChatController;
 use Illuminate\Support\Facades\Route;
 
 // Public SEO-friendly Website CMS routes
 Route::get('/', [PublicWebsiteController::class, 'home'])->name('home');
+Route::get('/chat', [WebsiteChatController::class, 'visitor'])->middleware('throttle:90,1,chat-read:')->name('chat.visitor');
+Route::post('/chat', [WebsiteChatController::class, 'send'])->middleware('throttle:15,1,chat-send:')->name('chat.send');
 Route::get('/profil', [PublicWebsiteController::class, 'profile'])->name('cms.public.profile');
 Route::get('/program', [PublicWebsiteController::class, 'programs'])->name('cms.public.programs');
 Route::get('/fasilitas', [PublicWebsiteController::class, 'facilities'])->name('cms.public.facilities');
@@ -27,6 +30,14 @@ Route::middleware(['auth', 'verified.active', 'mfa.verified', 'force.password.ch
     ->prefix('admin/cms')
     ->name('cms.admin.')
     ->group(function (): void {
+        Route::prefix('chat')->name('chat.')->middleware('can:manage-website-chat')->group(function (): void {
+            Route::get('/', [WebsiteChatController::class, 'index'])->name('index');
+            Route::post('/activate', [WebsiteChatController::class, 'activate'])->name('activate');
+            Route::get('/inbox', [WebsiteChatController::class, 'inbox'])->name('inbox');
+            Route::post('/{id}/reply', [WebsiteChatController::class, 'reply'])->whereUlid('id')->name('reply');
+            Route::post('/{id}/close', [WebsiteChatController::class, 'close'])->whereUlid('id')->name('close');
+        });
+
         Route::get('/pages', [CmsPageAdminController::class, 'index'])->name('pages.index');
         Route::put('/pages/{cmsPage:public_id}', [CmsPageAdminController::class, 'update'])->name('pages.update');
 

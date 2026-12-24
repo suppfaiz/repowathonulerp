@@ -10,14 +10,14 @@
                         type="search"
                         wire:model.live.debounce.300ms="search"
                         placeholder="Cari nama, NIP/NIY, NUPTK, jabatan..."
-                        class="w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] py-2 pl-9 pr-3 text-sm text-[#111827] placeholder-[#64748B] focus:border-[#142B4B] focus:outline-none"
+                        class="w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] py-2 pl-9 pr-3 text-sm text-[#111827] placeholder-[#64748B] focus:border-pondok-900 focus:outline-none"
                     />
                 </div>
             </div>
 
             <div>
                 <label for="staff-category" class="mb-1 block text-xs font-medium text-[#64748B]">Kategori SDM</label>
-                <select id="staff-category" wire:model.live="personnelCategoryFilter" class="w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none">
+                <select id="staff-category" wire:model.live="personnelCategoryFilter" class="w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none">
                     <option value="">Semua Kategori</option>
                     @foreach (\App\Modules\MasterDataPegawai\Models\StaffMember::PERSONNEL_CATEGORIES as $key => $label)
                         <option value="{{ $key }}">{{ $label }}</option>
@@ -27,7 +27,7 @@
 
             <div>
                 <label for="staff-status" class="mb-1 block text-xs font-medium text-[#64748B]">Status Kepegawaian</label>
-                <select id="staff-status" wire:model.live="employmentStatusFilter" class="w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none">
+                <select id="staff-status" wire:model.live="employmentStatusFilter" class="w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none">
                     <option value="">Semua Status</option>
                     @foreach (\App\Modules\MasterDataPegawai\Models\StaffMember::EMPLOYMENT_STATUSES as $key => $label)
                         <option value="{{ $key }}">{{ $label }}</option>
@@ -37,7 +37,7 @@
 
             <div>
                 <label for="staff-unit" class="mb-1 block text-xs font-medium text-[#64748B]">Unit Penugasan</label>
-                <select id="staff-unit" wire:model.live="unitFilter" class="w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm text-[#111827] focus:border-[#142B4B] focus:outline-none">
+                <select id="staff-unit" wire:model.live="unitFilter" class="w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm text-[#111827] focus:border-pondok-900 focus:outline-none">
                     <option value="">Semua Unit</option>
                     @foreach ($units as $unit)
                         <option value="{{ $unit->id }}">{{ $unit->code }} — {{ $unit->name }}</option>
@@ -63,7 +63,7 @@
                         @foreach (['xlsx' => 'Excel', 'csv' => 'CSV', 'pdf' => 'PDF'] as $fmt => $lbl)
                             <a
                                 href="{{ route('master-data.staff.export', ['format' => $fmt, 'search' => $search, 'personnel_category' => $personnelCategoryFilter, 'employment_status' => $employmentStatusFilter, 'unit_id' => $unitFilter]) }}"
-                                class="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-medium text-[#142B4B] hover:bg-[#F8FAFC]"
+                                class="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-medium text-pondok-900 hover:bg-[#F8FAFC]"
                             >
                                 <x-icon name="download" class="h-3.5 w-3.5" />
                                 {{ $lbl }}
@@ -137,7 +137,7 @@
                             </td>
                             <td class="whitespace-nowrap px-4 py-3 text-right">
                                 <div class="inline-flex items-center gap-2">
-                                    <a href="{{ route('master-data.staff.show', $staff) }}" class="text-xs font-medium text-[#142B4B] hover:underline">Detail</a>
+                                    <a href="{{ route('master-data.staff.show', $staff) }}" class="text-xs font-medium text-pondok-900 hover:underline">Detail</a>
                                     @can('update', $staff)
                                         @if (! $staff->trashed())
                                             <a href="{{ route('master-data.staff.edit', $staff) }}" class="text-xs font-medium text-[#0D9488] hover:underline">Ubah</a>

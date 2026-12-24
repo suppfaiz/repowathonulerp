@@ -18,7 +18,7 @@
                     @endphp
                     <a
                         href="{{ route('report-cards.my', ['student' => $student->public_id]) }}"
-                        class="rounded-xl border px-3.5 py-2 text-xs font-semibold transition {{ $isActive ? 'border-[#142B4B] bg-[#142B4B] text-white' : 'border-[#E2E8F0] bg-white text-[#142B4B] hover:bg-[#F8FAFC]' }}"
+                        class="rounded-xl border px-3.5 py-2 text-xs font-semibold transition {{ $isActive ? 'border-pondok-900 bg-pondok-900 text-white' : 'border-[#E2E8F0] bg-white text-pondok-900 hover:bg-[#F8FAFC]' }}"
                     >
                         {{ $student->full_name }} ({{ $student->educationUnit?->code ?? 'Santri' }})
                     </a>
@@ -30,7 +30,7 @@
             <x-ui.card>
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h2 class="text-base font-bold text-[#142B4B]">{{ $activeStudent->full_name }}</h2>
+                        <h2 class="text-base font-bold text-pondok-900">{{ $activeStudent->full_name }}</h2>
                         <p class="text-xs text-[#64748B]">
                             NIS: <span class="font-mono">{{ $activeStudent->nis }}</span> &bull;
                             Unit Utama: <strong>{{ $activeStudent->educationUnit?->name ?? '-' }}</strong>
@@ -62,7 +62,7 @@
                     </div>
 
                     @can('exportPdf', $card)
-                    <a href="{{ route('report-cards.pdf', $card) }}" target="_blank" class="inline-flex items-center gap-1.5 rounded-lg bg-[#142B4B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0F2038]">
+                    <a href="{{ route('report-cards.pdf', $card) }}" target="_blank" class="inline-flex items-center gap-1.5 rounded-lg bg-pondok-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#064735]">
                         <x-icon name="download" class="h-4 w-4" />
                         Unduh PDF Rapor
                     </a>
@@ -83,13 +83,13 @@
                             @foreach ($card->subjectScores as $ss)
                                 <tr>
                                     <td class="px-3 py-2 font-medium text-[#111827]">{{ $ss->subject?->name }}</td>
-                                    <td class="px-3 py-2 text-center font-bold text-[#142B4B]">{{ $ss->final_score !== null ? number_format((float) $ss->final_score, 2) : '-' }}</td>
+                                    <td class="px-3 py-2 text-center font-bold text-pondok-900">{{ $ss->final_score !== null ? number_format((float) $ss->final_score, 2) : '-' }}</td>
                                     <td class="px-3 py-2 text-center"><x-ui.badge tone="info">{{ $ss->predicate_letter ?? '-' }}</x-ui.badge></td>
                                     <td class="px-3 py-2 text-xs text-[#64748B]">{{ $ss->competency_notes ?: ($ss->predicate_description ?? '-') }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
-                        <tfoot class="bg-[#F8FAFC] text-xs font-bold text-[#142B4B]">
+                        <tfoot class="bg-[#F8FAFC] text-xs font-bold text-pondok-900">
                             <tr>
                                 <td class="px-3 py-2">Rata-rata Nilai Akhir</td>
                                 <td class="px-3 py-2 text-center">{{ $card->final_average !== null ? number_format((float) $card->final_average, 2) : '-' }}</td>
@@ -103,7 +103,7 @@
 
                 @if ($card->homeroom_notes)
                     <div class="mt-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs text-[#111827]">
-                        <strong class="text-[#142B4B]">Catatan Wali Kelas:</strong> {{ $card->homeroom_notes }}
+                        <strong class="text-pondok-900">Catatan Wali Kelas:</strong> {{ $card->homeroom_notes }}
                     </div>
                 @endif
             </x-ui.card>

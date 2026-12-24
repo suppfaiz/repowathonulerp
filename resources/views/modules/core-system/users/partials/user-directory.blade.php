@@ -6,18 +6,18 @@
                 type="search" aria-label="Cari pengguna"
                 wire:model.live.debounce.300ms="search"
                 placeholder="Cari nama, username, atau email..."
-                class="w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] py-2 pl-9 pr-3 text-sm focus:border-[#142B4B] focus:outline-none"
+                class="w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] py-2 pl-9 pr-3 text-sm focus:border-pondok-900 focus:outline-none"
             >
         </div>
 
-        <select aria-label="Filter peran" wire:model.live="roleFilter" class="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm focus:border-[#142B4B] focus:outline-none">
+        <select aria-label="Filter peran" wire:model.live="roleFilter" class="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm focus:border-pondok-900 focus:outline-none">
             <option value="">Semua Peran</option>
             @foreach ($roles as $role)
                 <option value="{{ $role->slug }}">{{ $role->name }}</option>
             @endforeach
         </select>
 
-        <select aria-label="Filter status" wire:model.live="statusFilter" class="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm focus:border-[#142B4B] focus:outline-none">
+        <select aria-label="Filter status" wire:model.live="statusFilter" class="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm focus:border-pondok-900 focus:outline-none">
             <option value="">Semua Status</option>
             <option value="active">Aktif</option>
             <option value="inactive">Nonaktif</option>
@@ -83,7 +83,7 @@
                                 <div class="inline-flex items-center gap-2">
                                     @unless ($row->trashed())
                                         @can('update', $row)
-                                            <a href="{{ route('system.users.edit', $row) }}" class="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-navy-900 hover:bg-slate-50">Edit</a>
+                                            <a href="{{ route('system.users.edit', $row) }}" class="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-pondok-900 hover:bg-slate-50">Edit</a>
                                         @endcan
                                         @can('deactivate', $row)
                                             @include('modules.core-system.users.partials.action', [

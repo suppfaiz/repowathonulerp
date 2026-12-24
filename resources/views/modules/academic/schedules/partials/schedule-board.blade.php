@@ -103,7 +103,7 @@
                                 <div class="flex items-start justify-between gap-2">
                                     <div>
                                         <div class="flex items-center gap-1.5">
-                                            <span class="rounded bg-[#142B4B] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-white">
+                                            <span class="rounded bg-pondok-900 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-white">
                                                 {{ $slot->start_time }}–{{ $slot->end_time }}
                                             </span>
                                             <span class="font-semibold text-[#111827]">{{ $slot->subject?->name }}</span>
@@ -117,7 +117,7 @@
                                     </div>
                                     @can('schedules.manage')
                                         <div class="flex items-center gap-1">
-                                            <button type="button" @click="editingSlot = !editingSlot" class="text-[11px] font-medium text-[#142B4B] hover:underline">Ubah</button>
+                                            <button type="button" @click="editingSlot = !editingSlot" class="text-[11px] font-medium text-pondok-900 hover:underline">Ubah</button>
                                             <form method="POST" action="{{ route('academic.schedules.destroy', $slot) }}" onsubmit="return confirm('Hapus slot jadwal ini?')">
                                                 @csrf
                                                 @method('DELETE')

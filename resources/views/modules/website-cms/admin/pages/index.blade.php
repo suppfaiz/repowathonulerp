@@ -24,7 +24,7 @@
 
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
                         <div class="flex items-center gap-2">
-                            <span class="rounded bg-[#F8FAFC] border border-[#E2E8F0] px-2 py-0.5 font-mono text-xs font-semibold text-[#142B4B]">{{ $page->section_key }}</span>
+                            <span class="rounded bg-[#F8FAFC] border border-[#E2E8F0] px-2 py-0.5 font-mono text-xs font-semibold text-pondok-900">{{ $page->section_key }}</span>
                             <h2 class="text-base font-bold text-[#111827]">{{ $page->title }}</h2>
                         </div>
                         <div class="flex items-center gap-2">

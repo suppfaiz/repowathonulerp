@@ -21,6 +21,12 @@ Jika pembaruan ditolak, periksa apakah file kode pernah diedit langsung di hosti
 7. Di **Domains**, arahkan Document Root ke `/home/USER/pesantren-erp/public`. Hanya folder public yang boleh disajikan ke web. Hindari membuat salinan public terpisah karena salinan itu tidak ikut diperbarui saat pull. Aktifkan AutoSSL dan Force HTTPS Redirect agar domain sesuai APP_URL.
 8. Buka /login, masuk sebagai superadmin, ganti sandi, aktifkan MFA dan uji email. Tinjau data contoh, periode akademik, biaya serta PPDB. Atur rekening resmi melalui **Keuangan → Rekonsiliasi**. Untuk backup otomatis, ikuti petunjuk **Sistem → Backup & Pemulihan** di menu Cron Jobs cPanel.
 
+## Live Chat di beranda
+
+Setelah **Update from Remote**, masuk sebagai Super Administrator atau Administrator Pondok dengan izin mengelola halaman CMS. Buka **Website CMS → Live Chat**. Jika muncul tombol **Aktifkan Live Chat**, klik sekali untuk membuat dua tabel chat. Instalasi baru sudah menyertakan tabel tersebut. Jangan impor ulang database.
+
+Uji lewat beranda di jendela privat. Klik ikon chat, kirim pesan, lalu balas lewat kotak masuk ERP. Percakapan diperbarui tiap beberapa detik saat jendelanya aktif. Pengunjung perlu memakai browser dan sesi yang sama untuk melihat balasan. Admin dapat memfilter pesan yang belum dibalas dan menandai percakapan selesai. Riwayat tetap tersimpan di database.
+
 ## Kode email saat masuk
 
 Fitur ini perlu diaktifkan satu kali oleh pengelola pengaturan. Pembaruan Git tidak langsung mengubah cara masuk.
