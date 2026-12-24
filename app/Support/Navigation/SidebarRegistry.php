@@ -101,6 +101,13 @@ class SidebarRegistry
                         'permission' => 'education-units.view',
                     ],
                     [
+                        'label' => 'Aset Pondok',
+                        'route' => 'assets.index',
+                        'active' => 'assets.*',
+                        'icon' => 'package',
+                        'permission' => 'view-asset-register',
+                    ],
+                    [
                         'label' => 'Impor Santri',
                         'route' => 'master-data.students.import.form',
                         'active' => 'master-data.students.import.*',

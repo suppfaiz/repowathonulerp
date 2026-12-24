@@ -2,6 +2,7 @@
 
 use App\Modules\AbsensiPerizinan\AbsensiPerizinanServiceProvider;
 use App\Modules\CoreSystem\CoreSystemServiceProvider;
+use App\Modules\Inventaris\InventarisServiceProvider;
 use App\Modules\KeuanganPondok\KeuanganPondokServiceProvider;
 use App\Modules\ManajemenAkademik\ManajemenAkademikServiceProvider;
 use App\Modules\ManajemenAsrama\ManajemenAsramaServiceProvider;
@@ -26,6 +27,7 @@ return [
     RaporOnlineServiceProvider::class,
     WebsiteCmsServiceProvider::class,
     PpdbOnlineServiceProvider::class,
+    InventarisServiceProvider::class,
     KeuanganPondokServiceProvider::class,
     ManajemenAsramaServiceProvider::class,
     AbsensiPerizinanServiceProvider::class,

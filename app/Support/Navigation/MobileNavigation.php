@@ -31,6 +31,7 @@ class MobileNavigation
         'academic.calendar.index' => ['Kalender', 'rose'],
         'academic.curricula.index' => ['Kurikulum', 'indigo'],
         'master-data.guardians.index' => ['Wali santri', 'teal'],
+        'assets.index' => ['Aset', 'green'],
         'master-data.education-units.index' => ['Unit', 'violet'],
         'master-data.students.import.form' => ['Impor', 'blue'],
         'academic.progression.index' => ['Kelulusan', 'green'],
